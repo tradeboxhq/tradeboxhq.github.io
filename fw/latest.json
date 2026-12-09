@@ -1,8 +1,8 @@
 {
- "build": 970,
- "name": "9.7",
- "notes": "v9.7: rows show what you made in the timeframe",
- "size": 1711312,
- "sha256": "346c44887c36b625e1b51dfc44569142570f23fce31e3fee8e4ddfc2f3187eb0",
- "sig": "MEQCIHPd0X94NgfueHOHsgpPk8YpeqFZ+IyWu+htvzdGVw+QAiBJoZyWbHwhDua5o0EqXcQJwpUyMsnKUhpq0pDAn9ds6w=="
+ "build": 980,
+ "name": "9.8",
+ "notes": "v9.8: sells stay in the charts as cash; total % fixed",
+ "size": 1712272,
+ "sha256": "3bf0f7d8549c1e35400c49c780edd63df6068e7bc3c4727775a1da14e9174ef8",
+ "sig": "MEYCIQCiTaAA1B0GSxNCmex7p6JHfwgBUx+k5loMYSLU71EPxQIhALalDXMFXY/fW35OB0oEkAQQ38fM7sYTnEAjI7uyvHZ7"
 }
