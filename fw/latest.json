@@ -2,7 +2,7 @@
  "build": 940,
  "name": "9.4",
  "notes": "Polish: smooth bells, clearer alert and pop-up screens, a big-day card, a proper PIN screen and a tidier page. The site moved to tradeboxhq.github.io.",
- "size": 1705904,
- "sha256": "d7d0b3ee6a83a2bf13bc4d7b4092140d01485be4a797f74f94b591f44ff0c99d",
- "sig": "MEUCIQCAbChmnSP8K8yD8Rn/tAIJrSGJWhDX+rOAqpgsZOoV1gIgWyQT7251cJBLMcdYtox7BSsTKfvYAYGJaK1hG+o/Cso="
+ "size": 1705920,
+ "sha256": "853d4521bb03b48475e0cc5c144b4d2bc42923c0d55eafc813e3db340f2b29bb",
+ "sig": "MEUCIQCR33AUtuizf28+z9pJhsBCVzPCF7TxdfDOLgKlCogF0AIgNO1LpXe009sxGOPqUeGbYDFtPg3ASm35saAUxpKR1tc="
 }
