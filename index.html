@@ -20,7 +20,7 @@ canvas{box-sizing:border-box;width:100%;max-width:660px;border:10px solid #000;b
 .pad button{padding:11px 4px}.padl{font-size:12px;color:#8a8d93;text-transform:uppercase;letter-spacing:.06em;margin:16px 0 0}
 #tabs{scrollbar-width:none}#tabs::-webkit-scrollbar{display:none}@media(max-width:480px){#tabs button{padding:8px 9px;font-size:13.5px}}
 #sb.on{background:#2f6fde;color:#fff}
-body.away [data-t=settings],body.away #t_settings,body.away #bar,body.away #savehint,body.away #lock,body.away #t_screen button,body.away #t_screen .padl,body.away #t_screen .pad,
+body.away [data-t=settings],body.away #t_settings,body.away #bar,body.away #savehint,body.away #lock,body.away #t_screen button,body.away #t_screen .padl,body.away #t_screen .pad,body.away #tchint,
 body.away #t_own .card:not(#lots):not(#accs),body.away #t_alerts .card:not(#watch):not(#alerts),
 body.away #lots button,body.away #watch button,body.away #alerts button,body.away #accs button,body.away #accs input{display:none!important}
 body.away input,body.away select{background:transparent;border-color:transparent;color:inherit;-webkit-appearance:none;appearance:none;pointer-events:none}
@@ -37,6 +37,7 @@ label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#
 </style></head><body>
 <div id=tabs><button data-t=screen>Screen</button><button data-t=own>What you own</button><button data-t=alerts>Watch &amp; alerts</button><button data-t=settings>Settings</button><button id=lock title="Forget the PIN in this browser" style="margin-left:auto;display:none">&#128274; Lock</button></div>
 <section id=t_screen><canvas id=c width=320 height=240></canvas><br>
+<div class=dim id=tchint style="margin:6px auto 0;max-width:640px;font-size:12px">Touch the picture like a touch screen: tap a row for details, tap the top for the timeframe, swipe left / right for screens, up / down for pages, hold for the hold action.</div>
 <div class=padl>The box's button</div><div class=pad><button onclick="P('/press?t=s')" title="Next row">Press</button><button onclick="P('/press?t=d')" title="Details">Double</button><button onclick="P('/press?t=t')" title="Timeframe">Triple</button><button onclick="P('/press?t=l')" title="Screen on / off">Hold</button><button onclick="P('/press?t=h')">Hold 3 s</button></div>
 <div class=padl>Go to</div><div class=pad><button onclick='b(0)'>Watch</button><button onclick='b(1)'>Stocks</button><button onclick='b(2)'>Crypto</button><button onclick='b(3)'>Alerts</button></div>
 <div class=pad style="grid-template-columns:auto;justify-content:center;margin-top:14px"><button id=sb onclick='snd()'>&#128264; Sound here: off</button></div>
@@ -729,6 +730,20 @@ async function live(){if(looping)return;looping=true;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cur=='screen')live()});
 function P(u){fetch(u,{method:'POST',headers:{'X-TB':'1'}})}
 function b(v){P('/btn?v='+v)}
+// touching the screen picture: like the touch screen (tap, double tap, hold, swipes; see touchAt on the box)
+(function(){const c=document.getElementById('c');if(!c||AWAY)return;c.style.touchAction='none';c.style.cursor='pointer';
+let d=null,lt=0,lp=null;
+const at=e=>{const r=c.getBoundingClientRect(),w=c.clientWidth,h=c.clientHeight;return[Math.max(0,Math.min(319,Math.round((e.clientX-r.left-c.clientLeft)*320/w))),Math.max(0,Math.min(239,Math.round((e.clientY-r.top-c.clientTop)*240/h))) ]};
+const T=(g,p)=>P('/touch?g='+g+'&x='+p[0]+'&y='+p[1]);
+c.addEventListener('pointerdown',e=>{try{c.setPointerCapture(e.pointerId)}catch(x){}d={p:at(e),t:Date.now()}});
+c.addEventListener('pointerup',e=>{if(!d)return;const q=at(e),dx=q[0]-d.p[0],dy=q[1]-d.p[1],D=d;d=null;
+if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){T(dx<0?'swl':'swr',D.p);return}
+if(Math.abs(dy)>30&&Math.abs(dy)>Math.abs(dx)){T(dy<0?'swu':'swd',D.p);return}
+if(Math.abs(dx)+Math.abs(dy)>12)return;
+if(Date.now()-D.t>600){T('long',D.p);return}
+const now=Date.now();if(lp&&now-lt<300){clearTimeout(lp);lp=null;T('dbl',D.p);return}
+lt=now;lp=setTimeout(()=>{lp=null;T('tap',D.p)},300)});
+c.addEventListener('pointercancel',()=>{d=null});c.addEventListener('contextmenu',e=>e.preventDefault())})();
 // Sound: when the box plays a sound, this page plays the same notes (the box sends them at /tunes).
 async function snd(){const B=$('sb');
  if(AC){await AC.close();AC=null;B.className='';B.innerHTML='&#128264; Sound here: off';return}

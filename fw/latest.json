@@ -1,8 +1,8 @@
 {
- "build": 950,
- "name": "9.5",
- "notes": "Holding pages: each row shows the dollar move per share and a share-of-total bar, the profit card sits at the bottom, and stocks get the SOLD / HELD card.",
- "size": 1706160,
- "sha256": "65f0721d5d66a7b3a41a875dae2a13e37f74c944d0f032aedc8bc53875c9a5dc",
- "sig": "MEQCIGlYiwmBB4op+eiSw6vt7gwmDgmu7urTSZld7H5Yp69ZAiBBW3BRfhCbycqSJcTfMoeBJrcO0s+l0dF5rmeRGtaY0A=="
+ "build": 960,
+ "name": "9.6",
+ "notes": "v9.6: touch the screen picture, nothing overlaps, crisp signs, new cursor",
+ "size": 1711296,
+ "sha256": "3f1568dd6fbccb7bd80f94508861c75cdce3d7baa375d8da4aa403d4a048b0f6",
+ "sig": "MEYCIQDNZVG0JVMNBclSlTzAO7mV3DsN7L7IrFk9n4KNasIcEQIhAMjqcvp4QkJZ5IwnjRCnUii+skEcA0/9mZvpJPoBIbGf"
 }
