@@ -1,8 +1,8 @@
 {
- "build": 980,
- "name": "9.8",
- "notes": "v9.8: sells stay in the charts as cash; total % fixed",
- "size": 1712272,
- "sha256": "3bf0f7d8549c1e35400c49c780edd63df6068e7bc3c4727775a1da14e9174ef8",
- "sig": "MEYCIQCiTaAA1B0GSxNCmex7p6JHfwgBUx+k5loMYSLU71EPxQIhALalDXMFXY/fW35OB0oEkAQQ38fM7sYTnEAjI7uyvHZ7"
+ "build": 990,
+ "name": "9.9",
+ "notes": "v9.9: pages slide up and down like a list",
+ "size": 1712864,
+ "sha256": "a28261fc570b0c214592036c2336269889d160fcc8462df640fa444309c8d047",
+ "sig": "MEUCIQCBD3Ym0YbR88bXdmgTGp6+y8/nzqmF/+1ADOkIlDe/IgIgbNX4UQHyp5ybGxrzgXFL5echkJMtoScLfL831ROw5To="
 }
