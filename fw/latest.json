@@ -1,8 +1,8 @@
 {
- "build": 960,
- "name": "9.6",
- "notes": "v9.6: touch the screen picture, nothing overlaps, crisp signs, new cursor",
- "size": 1711296,
- "sha256": "3f1568dd6fbccb7bd80f94508861c75cdce3d7baa375d8da4aa403d4a048b0f6",
- "sig": "MEYCIQDNZVG0JVMNBclSlTzAO7mV3DsN7L7IrFk9n4KNasIcEQIhAMjqcvp4QkJZ5IwnjRCnUii+skEcA0/9mZvpJPoBIbGf"
+ "build": 970,
+ "name": "9.7",
+ "notes": "v9.7: rows show what you made in the timeframe",
+ "size": 1711312,
+ "sha256": "346c44887c36b625e1b51dfc44569142570f23fce31e3fee8e4ddfc2f3187eb0",
+ "sig": "MEQCIHPd0X94NgfueHOHsgpPk8YpeqFZ+IyWu+htvzdGVw+QAiBJoZyWbHwhDua5o0EqXcQJwpUyMsnKUhpq0pDAn9ds6w=="
 }

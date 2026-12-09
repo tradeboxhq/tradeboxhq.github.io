@@ -536,7 +536,7 @@ const UIG=[
  ['Screens & switching',[['show','Screens','show'],['autoSwitch','Start in rotating mode at power-on','b'],['pageSec','Seconds per page','n',[3,120,1]],
   ['resumeMin','Rotating mode, when you press the button','s',mins([0,1,2,5,10,30],'Stop rotating').map(([v,t])=>[v,v?'Rotate again after '+t:t])],
   ['barStocks','Bottom of STOCKS','s',['Biggest holdings bar','Scrolling tickers of your stocks']],['barCrypto','Bottom of CRYPTO','s',['Biggest coins bar','Scrolling tickers of your coins']],
-  ['rowPct','% on each holding','s',['Its price move, like Coinbase (1D: 24 h for coins, since yesterday\'s close for stocks)','What you made on it (from what you paid, fees included)']],
+  ['rowPct','$ and % on each holding','s',['What you made on it in the timeframe (1D, 1W...)','One share\'s price move, like Coinbase (1D: 24 h for coins, since yesterday\'s close for stocks)']],
   ['barN','How many on the bar','n',[1,4,1],'Your biggest, by value: solid, open, solid, open. Up to 4; with more the names stop fitting.'],
   ['tapeSpeed','Ticker speed','s',['Slow','Normal','Fast']]]],
  ['Button',[['a0','Press','act',0],['a1','Double press','act',1],['a2','Triple press','act',2],['a3','Hold (short)','act',3],
