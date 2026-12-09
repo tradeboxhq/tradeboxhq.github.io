@@ -1,0 +1,747 @@
+<!doctype html><html><head><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Trade Box</title><link rel=apple-touch-icon href=apple-touch-icon.png><link rel=icon type=image/png href=icon.png>
+<style>
+body{background:#111;color:#ddd;font:15px system-ui,sans-serif;margin:0 auto;padding:14px 14px 0;max-width:680px}
+a{color:#8ab4ff}h1{font-size:21px;margin:10px 0 4px}h2{font-size:14px;margin:26px 0 6px;color:#fff;text-transform:uppercase;letter-spacing:.06em}
+.card{background:#191b1f;border-radius:10px;padding:2px 12px;margin:6px 0}
+.row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:9px 0;border-bottom:1px solid #26282d}
+.row:last-child{border-bottom:0}.grow{flex:1;min-width:120px}.row.dim{display:block;line-height:1.45}
+input,select{font:15px system-ui,sans-serif;background:#0f1013;color:#eee;border:1px solid #34363c;border-radius:7px;padding:7px;box-sizing:border-box;max-width:100%}
+input.n{width:100px}input.s{width:130px;text-transform:uppercase}input.d{width:150px}input.h{width:64px}input.sec{width:62px}
+button{font:600 14px system-ui,sans-serif;padding:8px 13px;border-radius:8px;border:0;background:#2c2f36;color:#eee;cursor:pointer}
+button.x{background:none;color:#ef6b6b;font-size:20px;padding:0 8px}button.go{background:#2f6fde;color:#fff;font-size:16px;padding:12px 20px}
+button:disabled{opacity:.5}.dim{color:#8a8d93;font-size:13px}.bad{color:#f5a623}.hit{color:#4cd964;font-weight:700}
+#bar{position:sticky;bottom:0;background:#111;padding:12px 0;border-top:1px solid #26282d;display:flex;gap:12px;align-items:center;margin-top:20px}
+#tabs{position:sticky;top:0;z-index:2;background:#111;display:flex;gap:6px;padding:8px 0;border-bottom:1px solid #26282d;overflow-x:auto}
+#tabs button{background:none;color:#aaa;white-space:nowrap}#tabs button.on{background:#2f6fde;color:#fff}
+#t_screen{text-align:center}
+canvas{box-sizing:border-box;width:100%;max-width:660px;border:10px solid #000;border-radius:14px;background:#05070a;margin-top:12px;box-shadow:0 6px 24px #0008}
+.pad{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:8px;max-width:660px;margin:6px auto 0}
+.pad button{padding:11px 4px}.padl{font-size:12px;color:#8a8d93;text-transform:uppercase;letter-spacing:.06em;margin:16px 0 0}
+#tabs{scrollbar-width:none}#tabs::-webkit-scrollbar{display:none}@media(max-width:480px){#tabs button{padding:8px 9px;font-size:13.5px}}
+#sb.on{background:#2f6fde;color:#fff}
+body.away [data-t=settings],body.away #t_settings,body.away #bar,body.away #savehint,body.away #lock,body.away #t_screen button,body.away #t_screen .padl,body.away #t_screen .pad,
+body.away #t_own .card:not(#lots):not(#accs),body.away #t_alerts .card:not(#watch):not(#alerts),
+body.away #lots button,body.away #watch button,body.away #alerts button,body.away #accs button,body.away #accs input{display:none!important}
+body.away input,body.away select{background:transparent;border-color:transparent;color:inherit;-webkit-appearance:none;appearance:none;pointer-events:none}
+body.away #accs textarea,body.away #accs .dim,body.away #accs input{display:none!important}
+.pill{font-size:12px;padding:3px 9px;border-radius:99px;background:#26282d;color:#a9acb2;white-space:nowrap}.pill.hitp{background:#f5a623;color:#1a1200;font-weight:700}
+.bt{font-size:12px;color:#8a8d93;margin-top:3px}.bt details{display:inline}.bt summary{display:inline;color:#8ab4ff;cursor:pointer;margin-left:6px}.bt details[open]{display:block;margin-top:3px}
+input.s::placeholder{text-transform:none}
+label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#8a8d93}
+#pinbox{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center}
+#pinbox form{background:#191b1f;border:1px solid #2c2f36;border-radius:14px;padding:22px 24px;width:270px;text-align:center;display:flex;flex-direction:column;gap:12px}
+#pinbox .pt{font-size:18px;font-weight:600;color:#fff}#pinbox input{font-size:26px;letter-spacing:.35em;text-align:center;width:100%}
+#away{background:#1b2a3d;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:13px}#away a{color:#7fb0ff}
+</style></head><body>
+<div id=tabs><button data-t=screen>Screen</button><button data-t=own>What you own</button><button data-t=alerts>Watch &amp; alerts</button><button data-t=settings>Settings</button><button id=lock title="Forget the PIN in this browser" style="margin-left:auto;display:none">&#128274; Lock</button></div>
+<section id=t_screen><canvas id=c width=320 height=240></canvas><br>
+<div class=padl>The box's button</div><div class=pad><button onclick="P('/press?t=s')" title="Next row">Press</button><button onclick="P('/press?t=d')" title="Details">Double</button><button onclick="P('/press?t=t')" title="Timeframe">Triple</button><button onclick="P('/press?t=l')" title="Screen on / off">Hold</button><button onclick="P('/press?t=h')">Hold 3 s</button></div>
+<div class=padl>Go to</div><div class=pad><button onclick='b(0)'>Watch</button><button onclick='b(1)'>Stocks</button><button onclick='b(2)'>Crypto</button><button onclick='b(3)'>Alerts</button></div>
+<div class=pad style="grid-template-columns:auto;justify-content:center;margin-top:14px"><button id=sb onclick='snd()'>&#128264; Sound here: off</button></div>
+<p id=s class=dim>connecting...</p></section>
+<div id=savehint class=dim style="margin-top:10px">Changes apply when you press Save at the bottom: the box restarts (about 20 s). Each save uses roughly 10-20 API credits, so make several changes at once.</div>
+<section id=t_own>
+<h2>What you own</h2><div id=lots class=card></div>
+<div class=card><div class=row><b>Add a buy or a sell</b></div>
+<div class=row><select id=lx onchange="lxSet()"><option value=0>Buy<option value=1>Sell</select><input id=ls class=s placeholder="VOO or BTC/USD" autocapitalize=characters><span id=ln class=dim></span><input id=lq class=n placeholder=shares inputmode=decimal><input id=lp class=n placeholder="or $ (USD)" inputmode=decimal><label class=dim><span id=lw>bought</span> <input id=ld class=d type=date></label><label class=dim>at <input id=lh class=h maxlength=8 placeholder="16:14" title="24-hour time, like 16:14"></label><label class=dim>: <input id=lsec class=sec type=number min=0 max=59 step=1 inputmode=numeric placeholder=sec title=seconds> <span id=lz>Eastern time</span></label><button onclick="addLot()">Add</button></div>
+<div class="row dim">When you bought it: the date, and the time on a 24-hour clock, the way statements show it (16:14 = 4:14 pm; hours and minutes, then the seconds in the small box if your statement has them). <b>Stocks: Eastern (New York) time. Coins: UTC.</b> Those are each market's own clock; the box's clock setting doesn't change this.. The 1W / 1M / 1Y numbers only count from then; with no date they count from when the box first had the buy. $ paid = the total incl. fees. Leave it empty and the box looks up the market price at that minute instead (fees not included). <b>A sell:</b> the shares or coins you sold and the $ you got after fees; the charts step down from that minute, and what's left keeps its average cost (like Coinbase).</div></div>
+<div class=card><div class=row><b class=grow>Import a file</b><input type=file id=csvf accept=".csv,text/csv" onchange="csvPick(this)"></div><div class="row dim">A CSV of your transactions from Vanguard, Fidelity, Schwab, Coinbase or most other brokers (their activity / history page has a Download button). The buys and sells in it are added like ones you typed; ones already here are skipped. Dividends, transfers and cash are left out.</div></div>
+<h2>Connected accounts</h2><div id=accs class=card></div>
+</section><section id=t_alerts>
+<h2>Watchlist</h2><div id=watch class=card></div>
+<div class=card><div class=row><input id=ws class=s placeholder="QQQ or ETH/USD" autocapitalize=characters><span id=wn class=dim></span><button onclick="addWatch()">Add</button><span class=dim>Tickers you own or have an alert on are on WATCH already.</span></div></div>
+<h2>Alerts</h2><div id=alerts class=card></div>
+<div class=card><div class=row><input id=as class=s placeholder=ticker autocapitalize=characters><select id=ak onchange="fields()"></select></div>
+<div class=row id=af></div><div class="row dim" id=ah></div><div class=row><button onclick="addAlert()">Add alert</button></div></div>
+</section><section id=t_settings><h2>Display &amp; buttons</h2>
+<div class=dim>These change the box right away, no restart and no API credits. <span id=um></span></div>
+<div id=ui></div>
+<h2>Split watches (rebalance)</h2>
+<div class=card id=g_split></div>
+<h2>Portfolio tools</h2>
+<div class=dim>Shown on the market page (double press the STOCKS / CRYPTO total) and in the Serial dashboard. Free, from daily closes (Nasdaq.com, Coinbase). Not financial advice.</div>
+<div class=card id=g_port></div>
+<h2>Data &amp; connections</h2>
+<div class=dim>Switches save right away. Keys and Wi-Fi you type save with the Save button at the bottom, together with any list changes (the box restarts). A saved key or topic is never shown again (only its last 4): leave a field empty to keep it, or type - to remove it.</div>
+<div class=card>
+<div class=row><b class=grow>Connections</b></div>
+<div class=row><label class=grow>Wi-Fi name<br><input id=cs maxlength=32 autocapitalize=none autocomplete=off style="width:100%"></label></div>
+<div class=row><label class=grow>Wi-Fi password<br><input id=cp type=password maxlength=63 autocomplete=new-password style="width:100%"></label></div>
+<div class=row><label class=grow>Notification topic (ntfy)<br><input id=ct maxlength=64 autocapitalize=none autocomplete=off style="width:100%"></label></div>
+<div class=row><label class=grow>Web page PIN (4-12 digits: needed to see or change anything here)<br><input id=cpin type=password inputmode=numeric maxlength=12 autocomplete=new-password style="width:100%"></label></div>
+<div class="row bad" id=pinw></div>
+<div class=row><label class=grow>Twelve Data API key<br><input id=ck maxlength=64 autocapitalize=none autocomplete=off style="width:100%"></label></div>
+<div class="row dim">Get a free API key at twelvedata.com. For notifications, install the ntfy app on any device, make up a long random topic name and subscribe to it there. If the box can't join the Wi-Fi you enter, it opens its own Wi-Fi called TradeBox-Setup: join it (its password is on the box's screen) and go to 192.168.4.1/manage. Each browser remembers the PIN: Lock (top right) makes it forget. Forgot the PIN? Hold the button while plugging the box in (5 s).</div>
+<div class=row><button onclick="testNotify()">Send a test notification</button></div>
+<div class="row dim" id=cm></div>
+</div>
+<div class=card>
+<div class=row><b class=grow>Live prices</b></div>
+<div class="row dim">Free prices about every minute, no Twelve Data credits. Twelve Data (key under Connections) still prices whatever these don't cover.</div>
+<div id=g_cb></div>
+<div class=row><label class=grow>Finnhub API key <span class=dim>(optional: live stock prices every minute + extras)</span><br><input id=k_fh maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label></div>
+<div class=row><label class=grow>CoinGecko demo key <span class=dim>(coins Coinbase doesn't list, rank, all-time high)</span><br><input id=k_cg maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label></div>
+<div id=g_gecko></div>
+<div class=row><label class=grow>Alpaca key ID <span class=dim>(backup stock prices)</span><br><input id=k_apid maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label><label class=grow>Alpaca secret<br><input id=k_apsec maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label></div>
+<div id=g_alpaca></div>
+<div class="row dim">All free: finnhub.io, coingecko.com (Demo API), alpaca.markets (paper account).</div>
+<div id=g_td></div>
+</div>
+<div class=card>
+<div class=row><b class=grow>Extra data (free)</b></div>
+<div class="row dim">Not prices: what goes around them, fetched about once a day, never in the way of the live prices, no Twelve Data credits. Shows on the details pages (double press a row; on the STOCKS / CRYPTO total: the market page) and as notifications. The Finnhub ones need the Finnhub key (Live prices); without a key they just don't show.</div>
+<div id=g_xfree></div>
+<div class=row><b class=grow>Stocks</b></div><div id=g_xstock></div>
+<div class=row><b class=grow>Market</b></div><div id=g_xmkt></div>
+<div class=row><b class=grow>Crypto</b></div><div id=g_xcoin></div>
+<div class=row><label class=grow>Financial Modeling Prep key <span class=dim>(optional: dividends Alpaca / Nasdaq.com don't have)</span><br><input id=k_fmp maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label></div>
+<div id=g_xdiv></div>
+<div class=row><label class=grow>FRED key <span class=dim>(10-year yield, next CPI / jobs report / Fed meeting)</span><br><input id=k_fred maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label></div>
+<div id=g_xmacro></div>
+<div class="row dim">Both free: financialmodelingprep.com, fred.stlouisfed.org. Dividends work without FMP: Nasdaq.com (no key) and Alpaca (its keys, under Live prices).</div>
+</div>
+<div class=card>
+<div class=row><b class=grow>Paid data (optional)</b></div>
+<div class="row dim">Only if you want to pay for them: nothing else needs these. Each shows on a stock's details page. Written from each service's documentation and not tested without a key: if one doesn't work, it just shows nothing.</div>
+<div class=row><label class=grow>Massive key <span class=dim>(massive.com, formerly Polygon; Options Starter plan or higher: put/call ratio)</span><br><input id=k_ms maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label></div>
+<div id=g_ms></div>
+<div class=row><label class=grow>Unusual Whales key <span class=dim>(unusualwhales.com API: big options trades)</span><br><input id=k_uw maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label></div>
+<div id=g_uw></div>
+<div class=row><label class=grow>Quiver key <span class=dim>(quiverquant.com API: Congress trades)</span><br><input id=k_qv maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label></div>
+<div id=g_qv></div>
+</div>
+<h2>View from anywhere</h2>
+<div class=card><div class="row dim">See this page from anywhere (view only: the screen, what you own, watch &amp; alerts). The box sends it through your own free relay account, locked with a key that only this box and the devices you set up here have: the relay company only ever sees scrambled data. Changing anything still needs this page on your home Wi-Fi.</div>
+<div class=row><label class=grow>Relay address <span class=dim>(EMQX Cloud: your deployment's address, like abc123.ala.us-east-1.emqxsl.com)</span><br><input id=rh maxlength=120 autocapitalize=none autocomplete=off style="width:100%"></label></div>
+<div class=row><label class=grow>Relay login<br><input id=ru maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label><label class=grow>Relay password<br><input id=rp type=password maxlength=120 autocomplete=new-password style="width:100%"></label></div>
+<div class=row><button onclick="rlSave()">Save relay</button><span id=rs class="dim grow"></span></div>
+<div class=row id=rpair><button onclick="rlPair(1)">Set up this device</button><button onclick="rlPair(0)">Link for another device</button><button onclick="rlNew()">New key</button></div>
+<div class="row dim">Once: make a free account at emqx.com (EMQX Cloud), create a free Serverless deployment, and under Access Control &gt; Authentication add a login (any name, a long password). Put its address, login and password here and Save. Then on each device you want it on (a phone, a computer...), open this page at home and press Set up this device: the away page opens with everything filled in. Save <b>that</b> page (Add to Home Screen, or a bookmark): it works at home and away, while tradebox.local only works on your home Wi-Fi. The link works like a password: don't share it. New key: every device you set up stops working until you set it up again.</div></div>
+<h2>Software</h2>
+<div class=card><div class=row><span id=fwv class=grow></span><button onclick="fwCheck()">Check now</button></div><div class="row dim" id=fwr></div>
+<div class="row dim">Updates are signed: the box only installs ones from Trade Box. Your settings, keys and holdings stay. If an update doesn't start properly, the box goes back to the version before by itself. Turn automatic updates on or off under Display &amp; buttons &gt; Software updates (at the top of Settings).</div></div>
+<h2>Handing it over</h2>
+<div class=card><div class=row><button onclick="eraseAll()">Erase everything</button><span class="dim grow">Wi-Fi, API keys, topic, buys, watchlist, alerts, display settings and saved extra data all go. The box restarts into TradeBox-Setup, ready for a new owner.</span></div></div>
+<p class=dim id=foot></p><p><button onclick="resetAll()">Reset to the lists in the code</button></p></section>
+<div id=bar><button class=go id=sv onclick="save()">Save &amp; restart</button><span id=msg class=dim>loading...</span></div>
+<script>
+const $=i=>document.getElementById(i);
+// ---- Away: this same page, opened from the web (not from the box), reads the relay instead of the box. View only.
+const AWAY=location.protocol!='http:'||location.hostname=='localhost';   // (localhost: testing on a computer)
+if(AWAY)(function(){
+ const m=location.hash.match(/^#pair=([\w-]+)/);
+ if(m){try{const j=JSON.parse(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')));if(j.h&&j.k&&j.i)localStorage.tbrelay=JSON.stringify(j)}catch(e){}}
+ else if(localStorage.tbrelay)history.replaceState(null,'',location.pathname+'#pair='+btoa(localStorage.tbrelay).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''));
+ document.body.classList.add('away');
+ const bn=document.createElement('div');bn.id='away';$('tabs').after(bn);
+ const R=localStorage.tbrelay?JSON.parse(localStorage.tbrelay):null;
+ const say=t=>bn.innerHTML=t;
+ if(!R){say('Not set up on this device yet. At home, on your Wi-Fi: <a href="http://tradebox.local/#settings">open tradebox.local</a> &gt; Settings &gt; View from anywhere &gt; <b>Set up this device</b>.');window.fetch=()=>new Promise(()=>{});return}
+ const E=new TextEncoder();let snap=null,snapAt=0,fr=null,frSeq=-1,ws=null,key=null,buf=new Uint8Array(0),wT=null,pT=null,first=true;
+ const waits={s:[],f:[]};
+ const str=t=>{const b=E.encode(t);return[b.length>>8,b.length&255,...b]};
+ const vl=n=>{const o=[];do{let d=n%128;n=Math.floor(n/128);if(n)d|=128;o.push(d)}while(n);return o};
+ const send=(t,body)=>{if(ws&&ws.readyState==1)ws.send(new Uint8Array([t,...vl(body.length),...body]))};
+ const T=c=>'tb/'+R.i+'/'+c;
+ const ping=()=>send(0x30,[...str(T('w')),49]);
+ function status(){const a=snap?Math.round((Date.now()/1000-snap.away)/60):null;
+  say('Away view (view only)'+(snap?' &middot; updated '+(a<1?'just now':a+' min ago'):'')+(ws&&ws.readyState==1?'':' &middot; connecting...')+' &middot; <a href="http://tradebox.local/#settings">Change settings (home Wi-Fi)</a>')}
+ async function open(){if(!key){try{key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(R.k),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt'])}catch(e){say('This browser can\'t unlock the data (it needs a secure https page).');return}}
+  ws=new WebSocket('wss://'+R.h+':'+(R.w||8084)+'/mqtt','mqtt');ws.binaryType='arraybuffer';buf=new Uint8Array(0);status();
+  ws.onopen=()=>send(0x10,[...str('MQTT'),4,0xC2,0,60,...str('tbv-'+Math.random().toString(36).slice(2,10)),...str(R.u),...str(R.p)]);
+  ws.onmessage=e=>{const a=new Uint8Array(e.data),b=new Uint8Array(buf.length+a.length);b.set(buf);b.set(a,buf.length);buf=b;
+   for(;;){let n=0,m=1,i=1,c;do{if(i>=buf.length)return;c=buf[i++];n+=(c&127)*m;m*=128}while(c&128);
+    if(buf.length<i+n)return;const t=buf[0],p=buf.slice(i,i+n);buf=buf.slice(i+n);got(t,p)}};
+  ws.onclose=()=>{clearInterval(pT);status();setTimeout(open,5000)}}
+ function got(t,p){
+  if((t&0xF0)==0x20){if(p[1]){say('The relay refused the login: set this device up again from tradebox.local.');ws.onclose=null;ws.close();return}
+   send(0x82,[0,1,...str(T('s')),0,...str(T('f')),0]);ping();clearInterval(pT);
+   pT=setInterval(()=>{send(0xC0,[]);if(!document.hidden)ping()},30000);status()}
+  else if((t&0xF0)==0x30){const tl=(p[0]<<8)|p[1],tp=new TextDecoder().decode(p.slice(2,2+tl)),d=p.slice(2+tl+((t&6)?2:0));
+   if(d.length<28)return;
+   crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12),additionalData:E.encode(tp)},key,d.slice(12)).then(x=>{x=new Uint8Array(x);
+    if(tp==T('s')){snap=JSON.parse(new TextDecoder().decode(x));status();waits.s.splice(0).forEach(f=>f());if(!first&&typeof load=='function')load();first=false}
+    else if(tp==T('f')){const y=frameIn(x);if(y){fr=y;frSeq++;waits.f.splice(0).forEach(f=>f())}}}).catch(()=>{if(tp==T('s'))say('Can\'t unlock the data: the box has a new key. Set this device up again from tradebox.local.')})}}
+ // color screen: whole pictures ('c') and changed rows ('d') are put together here; the page gets whole ones ('i')
+ let cW=0,cH=0,cHd=null,cI=null,cSeq=-1;
+ function frameIn(x){const f=x[5],dv=new DataView(x.buffer,x.byteOffset,x.byteLength),q=dv.getUint32(0,true);
+  if(f!=99&&f!=100)return x;
+  if(x[4]){const o=new Uint8Array(6+(cHd?cHd.length:0));o.set(x.slice(0,6));o[5]=105;if(cHd)o.set(cHd,6);return o}
+  const h=f==99?6:10,np=x[h+4],e=h+5+np*3,W=x[h]|x[h+1]<<8,H=x[h+2]|x[h+3]<<8;
+  if(f==99){cW=W;cH=H;cHd=x.slice(h,e);cI=new Uint8Array(W*H);rleTo(x,e,cI,null,W)}
+  else{if(!cI||dv.getUint32(6,true)!=cSeq||W!=cW)return null;const rows=[];for(let y=0;y<H;y++)if(x[e+(y>>3)]&(1<<(y&7)))rows.push(y);
+   if(rows.length)rleTo(x,e+((H+7)>>3),cI,rows,W)}
+  cSeq=q;const o=new Uint8Array(6+cHd.length+cI.length);o.set(x.slice(0,6));o[5]=105;o.set(cHd,6);o.set(cI,6+cHd.length);return o}
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)ping()});
+ setInterval(status,30000);
+ let lastF=-1;
+ window.fetch=async(u)=>{u=String(u);
+  if(u.startsWith('/config')){if(!snap)await new Promise(r=>waits.s.push(r));return new Response(JSON.stringify(snap))}
+  if(u.startsWith('/fb')){if(frSeq==lastF)await new Promise(r=>{waits.f.push(r);setTimeout(r,3000)});
+   if(!fr)return new Response(new Uint8Array(0),{headers:{'X-Seq':'w','X-Fmt':'i'}});lastF=frSeq;
+   const q=new DataView(fr.buffer).getUint32(0,true);return new Response(fr.slice(6),{headers:{'X-Seq':q+(fr[4]?'d':''),'X-Fmt':'i'}})}
+  return new Response('View only: change things at home on tradebox.local.',{status:403})};
+ open()})();
+// ---- On tradebox.local: point to the away page, the one to save (tradebox.local only works on the home Wi-Fi)
+function homeTip(){if(AWAY)return;let b=$('away');const app=INAPP,r=C.relay||{};
+ const show=r.host?(app||!localStorage.tbpaired):app;
+ if(!show||localStorage.tbnotip==(r.host?'2':'1')){if(b)b.remove();return}
+ if(!b){b=document.createElement('div');b.id='away';$('tabs').after(b)}
+ b.innerHTML=(app?'This icon only works on your home Wi-Fi. ':'')+(r.host?(app?'For one that works anywhere: '+INAPP_HOW:'For Trade Box from anywhere (this one works at home too): <a href="#" onclick="rlPair(1);return false">Set up this device</a>, then save that page.'):'To see Trade Box from anywhere, turn on <a href="#settings" onclick="tab(\'settings\');return false">View from anywhere</a> in Settings.')
+  +' &middot; <a href="#" onclick="localStorage.tbnotip=\''+(r.host?2:1)+'\';homeTip();return false">Not on this device</a>'}
+// ---- Settings > View from anywhere
+function rlDraw(){const r=C.relay||{};$('rh').value=r.host||'';$('ru').value=r.user||'';$('rp').value='';$('rp').placeholder=r.pl?'(saved, '+r.pl+' characters)':'';
+ $('rs').textContent=!r.host?'Off.':r.up?'Connected'+(r.ago>=0?', last sent '+(r.ago<90?r.ago+' s':Math.round(r.ago/60)+' min')+' ago':'')+(r.watch?'. Someone is viewing from away now.':'.'):'Not connected: '+(r.msg||'trying')+'.';
+ $('rpair').style.display=r.host?'':'none'}
+function fwDraw(){const f=C.fw||{};$('fwv').textContent='This box runs v'+(f.name||'?');$('fwr').textContent=f.msg||''}
+async function fwCheck(){$('fwr').textContent='Checking...';try{const r=await fetch('/update/check',{cache:'no-store'});const j=await r.json();
+ if(j.err){$('fwr').textContent=j.err;return}
+ if(!j.newer){$('fwr').textContent='Up to date: v'+j.have+' is the newest.';return}
+ $('fwr').innerHTML='<b>v'+esc(j.name)+' is out:</b> '+esc(j.notes)+' <button onclick="fwInstall()">Install now</button>'}catch(e){$('fwr').textContent='The box didn\'t answer. Try again.'}}
+async function fwInstall(){if(!confirm('Install the update now? The screen shows the progress, then the box restarts (about a minute). Your settings stay.'))return;
+ await fetch('/update/install',{method:'POST',headers:{'X-TB':'1'}});$('fwr').textContent='Installing: the box restarts in about a minute. Reload this page after that.'}
+async function rlSave(){const r=await fetch('/relay',{method:'POST',headers:{'Content-Type':'application/json','X-TB':'1'},body:JSON.stringify({host:$('rh').value.trim(),user:$('ru').value.trim(),pass:$('rp').value})});
+ const t=await r.text();if(!r.ok)return alert(t);$('rs').textContent=t;$('rp').value='';setTimeout(load,6000)}
+const INAPP=navigator.standalone||matchMedia('(display-mode: standalone)').matches;   // opened from a Home Screen icon
+const INAPP_HOW='Open Safari (not this icon), go to tradebox.local, then Settings > View from anywhere > Set up this device. Save the page that opens (Share > Add to Home Screen).';
+async function rlPair(here){if(here&&INAPP)return alert('From an icon, the page would open in a pop-up that disappears. '+INAPP_HOW);
+ const r=await fetch('/relay/pair',{cache:'no-store'});if(!r.ok)return alert(await r.text());const j=await r.json();
+ if(!j.url)return alert('This box\'s program has no web address for the away page yet (VIEWER_URL).');
+ const link=j.url+'#pair='+btoa(JSON.stringify(j.p)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+ if(here){localStorage.tbpaired=1;location.href=link;return}
+ try{await navigator.clipboard.writeText(link);alert('Copied. Open it on the other device, then delete it wherever you pasted it: it works like a password.')}
+ catch(e){prompt('Copy this link and open it on the other device. It works like a password: delete it wherever you paste it.',link)}}
+async function rlNew(){if(!confirm('Make a new key? Every device you set up stops working until you set it up again.'))return;
+ const r=await fetch('/relay/newkey',{method:'POST',headers:{'X-TB':'1'}});alert(await r.text())}
+// The box's PIN goes with every request (X-PIN). Asked once when the box wants it; kept in this browser.
+const _f=window.fetch.bind(window);let pinNo=false,pinP=null;
+// The PIN screen (dots, not plain text). Resolves with the PIN, or null for Cancel.
+function pinAsk(wrong){if(pinP)return pinP;pinP=new Promise(res=>{const d=document.createElement('div');d.id='pinbox';
+ d.innerHTML='<form><div class=pt>&#128274; Trade Box PIN</div><div class=dim>'+(wrong?'That PIN was wrong. Try again.':'This box is locked. Enter its PIN.')+'</div>'+
+  '<input type=password inputmode=numeric autocomplete=current-password maxlength=12><div><button class=go>Unlock</button> <button type=button>Cancel</button></div>'+
+  '<div class=dim>Forgot it? Hold the box\'s button while plugging it in.</div></form>';
+ document.body.append(d);const f=d.querySelector('form'),i=d.querySelector('input');setTimeout(()=>i.focus(),50);
+ const done=v=>{d.remove();pinP=null;res(v)};f.onsubmit=e=>{e.preventDefault();done(i.value.trim())};f.querySelector('[type=button]').onclick=()=>done(null)});return pinP}
+window.fetch=async(u,o)=>{o=Object.assign({},o);let r;
+ for(let i=0;i<4;i++){const used=localStorage.tbpin||'';o.headers=Object.assign({},o.headers,{'X-PIN':used});r=await _f(u,o);
+  if(r.status!=401)return r;if((localStorage.tbpin||'')!=used)continue;if(pinNo)return r;
+  const p=await pinAsk(!!used);if(p===null){pinNo=true;return r}localStorage.tbpin=p}
+ return r};
+let C=null,dirty=false;
+// alert types: [menu name, kind, [[field, default, setting]], fixed settings, ticker (for the totals), help]
+const T=[
+['Price goes above',3,[['$',100,'a']],{b:0},'','Checked at every price refresh.'],
+['Price goes below',4,[['$',100,'a']],{b:0},'','Checked at every price refresh.'],
+['Big move in a day',5,[['%',5,'a']],{b:0},'','Up or down vs the previous close (crypto: vs 24 h ago).'],
+['Crosses its N-day average',0,[['days',50,'a'],['buffer %',0.5,'b']],{},'','The daily close crosses the average by more than the buffer. Crypto is noisier: use 2%.'],
+['Average cross + big volume',1,[['days',50,'a'],['volume x',1.5,'b']],{},'','Same, but only on volume above normal.'],
+['Golden / death cross',2,[],{a:50,b:200},'','The 50-day average crosses the 200-day.'],
+['MACD cross',12,[],{a:12,b:26},'','Momentum turns (MACD crosses its signal line).'],
+['RSI too high / too low',6,[['low',30,'a'],['high',70,'b']],{},'','14-day RSI goes under low or over high.'],
+['New high or low',7,[['days',252,'a']],{b:0},'','Trades above its highest close (or below its lowest) of the last N days (252 = 52 weeks). Live: goes off the moment the price gets there.'],
+['Drop from its high',8,[['%',10,'a'],['days',252,'b']],{},'','Trades this % below its highest close of the last N days. Live: goes off the moment the price gets there.'],
+['Gap at the open',14,[['%',4,'a']],{b:0},'','Stocks: opens this % away from the previous close.'],
+['Move over N days',11,[['days',7,'a'],['%',20,'b']],{},'','Up or down this % over that many days. Live: goes off the moment the price gets there.'],
+['Up / down days in a row',10,[['days',5,'a']],{b:0},'','A streak of this many up (or down) days.'],
+['Outside Bollinger bands',13,[],{a:20,b:2},'','Closes outside its 20-day bands (2 std devs).'],
+['Volume spike',9,[['x normal',2.5,'a']],{b:0},'','Daily volume this many times its 20-day average.'],
+['Trailing stop (ATR)',16,[['ATR x',3,'a'],['ATR days',14,'b']],{},'','Trades more than N times its average daily range under its 22-day high close (chandelier stop): the up-move may be over. Live: goes off the moment the price gets there.'],
+['Squeeze ends',17,[['days',20,'a'],['Keltner x',1.5,'b']],{},'','A very quiet stretch (Bollinger bands inside the Keltner channel) ends: big moves often follow.'],
+['Strong trend (ADX)',18,[['ADX over',25,'a'],['days',14,'b']],{},'','ADX goes over the level: a real trend has started (up or down by +DI / -DI).'],
+['Supertrend flips',19,[['days',10,'a'],['x ATR',3,'b']],{},'','The Supertrend line flips under or over the price, as on chart sites.'],
+['Parabolic SAR flips',20,[['step',0.02,'a'],['max',0.2,'b']],{},'','The SAR dots flip to the other side of the price.'],
+['RSI divergence',21,[['days back',20,'a'],['RSI days',14,'b']],{},'','New low but a higher RSI (bullish), or new high but a lower RSI (bearish): the move is losing steam.'],
+['Stochastic too high / low',22,[['low',20,'a'],['high',80,'b']],{},'','Slow stochastic (14, 3, 3) goes under low or over high.'],
+['Williams %R too high / low',23,[['low',20,'a'],['high',80,'b']],{},'','14-day Williams %R. Low 20 = -80 and high 80 = -20 on chart sites.'],
+['Beats / trails the S&P',24,[['days',63,'a'],['%',10,'b']],{},'','Does this % better or worse than SPY over that many trading days (63 = 3 months).'],
+['Ichimoku cloud break',25,[],{a:9,b:26},'','Closes above or below the Ichimoku cloud.'],
+['OBV crosses its average',26,[['days',20,'a']],{b:0},'','On-balance volume crosses its own average: buying or selling pressure turns.'],
+['Narrow range day (NR7)',27,[['days',7,'a']],{b:0},'','The smallest high-low range of the last N days: a bigger move often follows.'],
+['Near its 52-week high / low',28,[['within %',2,'a']],{b:0},'','Trades within this % of its 52-week high or low. Live: goes off the moment the price gets there.'],
+['Money Flow Index',31,[['low',20,'a'],['high',80,'b']],{},'','RSI that also counts volume (14 days).'],
+['CCI too high / low',32,[['level',100,'a'],['days',20,'b']],{},'','Commodity Channel Index goes over +level or under -level.'],
+['Aroon trend',33,[['level',50,'a'],['days',25,'b']],{},'','Aroon oscillator over +level (new highs lately) or under -level (new lows lately).'],
+['Stochastic RSI',34,[['low',20,'a'],['high',80,'b']],{},'','Where RSI is in its own 14-day range (0-100).'],
+['Ultimate Oscillator',35,[['low',30,'a'],['high',70,'b']],{},'','Momentum over 7, 14 and 28 days together.'],
+['Chaikin money flow turns',36,[['short days',3,'a'],['long days',10,'b']],{},'','The Chaikin oscillator crosses zero: money flowing in or out.'],
+['Crosses its Hull average',37,[['days',20,'a'],['buffer %',0.5,'b']],{},'','A faster-reacting moving average than the plain one.'],
+['Crosses its Kaufman average (KAMA)',38,[['days',10,'a'],['buffer %',0.5,'b']],{},'','An average that slows down when the market is choppy.'],
+['VIX goes over',29,[['VIX',30,'a']],{b:0},'@VIX','The VIX (expected stock market swings) closes over this. Needs the FRED key (Extra data).'],
+['Yield curve inverts / turns normal',30,[['buffer',0.05,'a']],{b:0},'@CURVE','10-year minus 2-year Treasury yield goes under -buffer, or back over +buffer (treasury.gov, free).'],
+['My stocks total moves',15,[['%',3,'a']],{b:0},'@STOCKS','Your STOCKS total moves this % in a day.'],
+['My crypto total moves',15,[['%',10,'a']],{b:0},'@CRYPTO','Your crypto wallet moves this % in 24 h.']];
+const nm=s=>s.replace('@','').split('/')[0];
+const money=v=>'$'+(+v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+// Buy times are in the market's own time: stocks New York (Eastern) time, coins UTC (the box's clock setting doesn't matter)
+const zoneOf=s=>s&&s.includes('/')?'UTC':'America/New_York';
+const toLocal=(t,s)=>{if(!t)return'';const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:zoneOf(s),hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date(t*1000)).map(x=>[x.type,x.value]));
+ return p.year+'-'+p.month+'-'+p.day+'T'+p.hour+':'+p.minute+':'+p.second};
+const dayOf=(t,s)=>toLocal(t,s).slice(0,10),timeOf=(t,s)=>toLocal(t,s).slice(11,19);
+// date + time fields -> unix time (no date = unknown)
+// New York wall time -> seconds (handles summer/winter time)
+function nyEpoch(d,hh,mm){const [y,m,dd]=d.split('-').map(Number);let t=Date.UTC(y,m-1,dd,hh,mm)/1000+5*3600;
+ for(let i=0;i<2;i++){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date(t*1000)).map(x=>[x.type,x.value]));
+  const seen=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute)/1000;t+=Date.UTC(y,m-1,dd,hh,mm)/1000-seen}return t}
+// A day with no time: stocks count from that day's 9:30 open (a weekend buy fills Monday), crypto from midnight
+// (stocks: New York time; coins: UTC. A coin with no time counts from 00:00 UTC, when its daily bar starts)
+// time box (hh:mm) + seconds box -> "hh:mm:ss" ("" = no time); every browser shows the seconds box
+// the time is typed on a 24-hour clock (16:14, or 1614); 4:14 pm also works. null = not a time
+const hm=v=>{v=(v||'').trim();if(!v)return '';const m=/^(\d{1,2}):?(\d{2})\s*([ap])?\.?m?\.?$/i.exec(v);if(!m)return null;
+ let h=+m[1];const mi=+m[2],ap=(m[3]||'').toLowerCase();if(ap){if(h<1||h>12)return null;h=h%12+(ap=='p'?12:0)}
+ return h>23||mi>59?null:String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')};
+const okTime=e=>{const v=hm(e.value);if(v===null)return false;e.value=v;return true};
+const hms=(h,sec)=>{h=hm(h);return h?h+':'+String(Math.min(59,Math.max(0,parseInt(sec)||0))).padStart(2,'0'):''};
+const okSec=e=>e.value===''||(/^\d{1,2}$/.test(e.value)&&+e.value<=59);
+const fromParts=(d,h,s)=>{if(!d)return 0;const coin=s&&s.includes('/');
+ if(h){const [hh,mm,ss]=(h+':0:0').split(':').map(Number);if(coin){const [y,m,dd]=d.split('-').map(Number);return Date.UTC(y,m-1,dd,hh,mm,ss||0)/1000}return nyEpoch(d,hh,mm)+(ss||0)}
+ if(coin)return Date.parse(d+'T00:00:00Z')/1000;
+ const w=new Date(d+'T12:00:00Z').getUTCDay(),add=w==6?2:w==0?1:0;
+ const n=new Date(Date.parse(d+'T12:00:00Z')+add*86400000).toISOString().slice(0,10);return nyEpoch(n,9,30)};
+const okSym=s=>s.length<=11&&/^[A-Z0-9.\-]{1,10}(\/[A-Z0-9]{2,6})?$/.test(s);
+function desc(x){const n=nm(x.s),w=d=>d>=250?'52-week':d+'-day';switch(x.k){
+case 0:return n+' crosses its '+x.a+'-day average';case 1:return n+' '+x.a+'-day average + '+x.b+'x volume';
+case 2:return n+' golden / death cross';case 3:return n+' goes above $'+x.a;case 4:return n+' goes below $'+x.a;
+case 5:return n+' moves '+x.a+'% in '+(x.s.includes('/')?'24 h':'a day');case 6:return n+' RSI under '+x.a+' or over '+x.b;
+case 7:return n+' new '+w(x.a)+' high or low';case 8:return n+' '+x.a+'% below its '+w(x.b)+' high';
+case 9:return n+' volume '+x.a+'x normal';case 10:return n+' '+x.a+' days in a row';case 11:return n+' '+x.b+'% in '+x.a+' days';
+case 12:return n+' MACD cross';case 13:return n+' outside its Bollinger bands';case 14:return n+' gaps '+x.a+'% at the open';
+case 15:return (x.s=='@STOCKS'?'Your stocks':'Your crypto')+' move '+x.a+'%';
+case 16:return n+' trailing stop '+x.a+' ATR';case 17:return n+' squeeze ends';case 18:return n+' ADX over '+x.a;
+case 19:return n+' Supertrend flips';case 20:return n+' Parabolic SAR flips';case 21:return n+' RSI divergence';
+case 22:return n+' stochastic under '+x.a+' or over '+x.b;case 23:return n+' Williams %R under -'+(100-x.a)+' or over -'+(100-x.b);
+case 24:return n+' beats / trails the S&amp;P by '+x.b+'% ('+x.a+' days)';case 25:return n+' breaks out of the Ichimoku cloud';
+case 26:return n+' OBV crosses its '+x.a+'-day average';case 27:return n+' quietest day in '+x.a;case 28:return n+' within '+x.a+'% of its 52-week high or low';
+case 29:return 'VIX closes over '+x.a;case 30:return 'Yield curve (10y-2y) inverts or turns normal';
+case 31:return n+' money flow under '+x.a+' or over '+x.b;case 32:return n+' CCI over +/-'+x.a;case 33:return n+' Aroon over +/-'+x.a;
+case 34:return n+' Stochastic RSI under '+x.a+' or over '+x.b;case 35:return n+' Ultimate Oscillator under '+x.a+' or over '+x.b;
+case 36:return n+' Chaikin oscillator crosses zero';case 37:return n+' crosses its '+x.a+'-day Hull average';case 38:return n+' crosses its '+x.a+'-day Kaufman average';}return n}
+function el(h){const d=document.createElement('div');d.className='row';d.innerHTML=h;return d}
+// number boxes grow to show the whole amount (0.00020036, ~12.34 est.) instead of hiding the end behind the edge
+const fit=e=>{const n=Math.max((e.value||'').length,(e.placeholder||'').length);e.style.width=n>8?'calc('+(n+1)+'ch + 18px)':''};
+const fitAll=()=>document.querySelectorAll('input.n').forEach(fit);
+document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('input.n'))fit(e.target)});
+new MutationObserver(fitAll).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['placeholder']});
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function fullName(s){const n=(C.names||{})[s],w=(C.srcs||{})[s];return (n?' <span class=dim style="font-weight:400">'+esc(n)+'</span>':'')+(w&&w!='saved'?' <span class=dim style="font-weight:400;font-size:12px">&middot; '+esc(w)+'</span>':'')}
+let lt=0;function lookup(inp,out){clearTimeout(lt);const s=$(inp).value.trim().toUpperCase();$(out).textContent='';if(!okSym(s))return;
+ lt=setTimeout(async()=>{try{const r=await(await fetch('/lookup?s='+encodeURIComponent(s))).json();if($(inp).value.trim().toUpperCase()!=s)return;
+  $(out).textContent=[r.name,r.note].filter(x=>x).join(' - ');$(out).className=r.ok===false||/check|coin\)|did you mean/.test(r.note||'')?'bad':'dim'}catch(e){}},700)}
+// Add: the ticker has to be real (asked once more with Twelve Data if the free sources didn't know it)
+async function realSym(s,out){if(out){$(out).className='dim';$(out).textContent='Checking '+s+'...'}
+ try{const r=await(await fetch('/lookup?full=1&s='+encodeURIComponent(s))).json();if(out){$(out).textContent=[r.name,r.note].filter(x=>x).join(' - ');$(out).className=r.ok===false?'bad':'dim'}
+  if(r.ok===false){alert(s+' is not a real ticker'+(r.note?': '+r.note:'')+'.');return false}
+  if(r.busy){alert("Couldn't check "+s+' yet (Twelve Data allows 8 lookups a minute). Try again in a minute.');return false}}catch(e){}return true}
+function changed(){dirty=true;$('msg').className='bad';$('msg').textContent='Not saved yet'}
+function priceText(s,mult){const p=C.px[s];if(p!=null)return money(p*mult);
+ if(C.bad.includes(s))return '<span class=bad>no price: check the ticker</span>';
+ return '<span class=dim>'+(s in C.px?'price soon':'price after you save')+'</span>'}
+// ---- connected accounts (Settings is where keys live; this card is on What you own)
+const ACC=[['cb','Coinbase','API key name: organizations/.../apiKeys/...','Private key: -----BEGIN EC PRIVATE KEY----- ...','coinbase.com &gt; Settings &gt; <b>Developer settings</b> (opens the Coinbase Developer Platform) &gt; API Keys &gt; Secret API Keys &gt; <b>Create API key</b>. Give it a nickname; under API restrictions allow only <b>View</b>; under Advanced Settings change the signature algorithm to <b>ECDSA</b> (Ed25519 doesn\'t work). Copy the <b>API key name</b> (the long organizations/.../apiKeys/... one, not the nickname) into the first box and the <b>private key</b> (all of it, the BEGIN and END lines too) into the second: Coinbase shows it only once. IP allowlist: optional (your home\'s public IP; leave it open if your internet\'s address changes).'],
+['kr','Kraken','API key','Private key','kraken.com &gt; account icon (top right) &gt; Settings &gt; API &gt; <b>Create API key</b>: tick only <b>Query Funds</b>, <b>Query Open Orders &amp; Trades</b> and <b>Query Closed Orders &amp; Trades</b>, then Generate key. Paste the API key and the Private key.'],
+['ge','Gemini','API key','API secret','gemini.com &gt; Settings &gt; API &gt; <b>Create a new API key</b>: pick the <b>Auditor</b> role (read-only). Paste the API key and the API secret (shown once).'],
+['bn','Binance.US','API key','Secret key','binance.us &gt; hover your email &gt; <b>API Management</b> &gt; Create API &gt; <b>System generated</b> (self-generated Ed25519 / RSA keys don\'t work here). Leave only <b>Enable Read</b> on (the default). Paste the API key and the Secret key (shown once).'],
+['rh','Robinhood','API key (starts rh-api-)','Your Ed25519 private key (base64)','Robinhood crypto only (not its stocks), on a computer: robinhood.com &gt; your crypto account settings &gt; API trading &gt; <b>Add key</b>. Robinhood asks for a public key: make an Ed25519 key pair with any key generator, give Robinhood the public key, allow read-only actions, and paste the API key it gives you plus your private key (base64) here.'],
+['ap','Alpaca','Key ID of your live account','Secret key','app.alpaca.markets: pick your <b>live</b> account (top left), then on the Home page &gt; API Keys &gt; <b>Generate New Keys</b>. Paste the Key ID and the Secret Key (shown once). Live keys are different from the paper ones under Settings &gt; Live prices.'],
+['sw','Schwab','App Key','Secret','developer.schwab.com: register, ask for <b>Trader API - Individual</b> access, then Create App: API product <b>Accounts and Trading Production</b>, callback URL exactly <b>https://127.0.0.1</b>. Wait until the app says <b>Ready For Use</b> (a few days; "Approved - Pending" isn\'t enough). Paste its App Key and Secret here, Save, then Sign in. Schwab asks you to sign in again every 7 days (the box sends a reminder).']];
+function ago(t){if(!t)return '';const m=Math.round((Date.now()/1000-t)/60);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'}
+function drawAcc(){const R=$('accs');R.innerHTML='';const A=C.acc||{};
+ R.append(el('<span class="dim grow">Read-only keys you make at each broker: the box reads your balances and trades every 15 min, so the numbers and charts follow your real accounts. A buy you typed that matches a synced trade isn\'t counted twice; anything else you type still counts. Keys stay hidden like the others, and a read-only key can\'t trade or move money. Written from each broker\'s documentation and not yet tried with every one: if a sync fails, the reason shows here.</span><button onclick="syncNow()">Sync now</button>'));
+ ACC.forEach(([k,name,l1,l2,help])=>{const a=A[k]||{};
+  const st=!a.len?'<span class=dim>not connected</span>':a.bad?'<span class=bad>'+esc(a.msg||'not working')+'</span>':(k=='sw'&&!a.on)?'<span class=bad>sign in below</span>':a.ok?'<span class=hit>synced '+ago(a.ok)+'</span> <span class=dim>'+esc(a.msg||'')+'</span>':'<span class=dim>connected: first sync soon</span>';
+  const ph=a.len?'•'.repeat(Math.max(0,a.len-a.end.length))+a.end:l1;
+  R.append(el('<b class=grow>'+name+'</b><span>'+st+'</span>'));
+  const sec=k=='cb'?'<textarea id=as_'+k+' rows=2 style="flex:1;min-width:220px;font:12px monospace;background:#0f1013;color:#eee;border:1px solid #34363c;border-radius:7px;padding:6px" placeholder="'+esc(a.sl?'saved (paste a new one to change it)':l2)+'"></textarea>'
+   :'<input id=as_'+k+' type=password style="flex:1;min-width:200px" autocomplete=new-password placeholder="'+esc(a.sl?'saved (type a new one to change it)':l2)+'">';
+  const f=el('<input id=ai_'+k+' style="flex:1;min-width:200px" autocapitalize=none autocomplete=off placeholder="'+esc(ph)+'">'+sec+(a.len?'<button class=x title=disconnect>&times;</button>':''));
+  R.append(f);
+  if(a.len)f.lastChild.onclick=()=>{if(confirm('Disconnect '+name+'? Its synced buys and sells go away after Save.')){$('ai_'+k).value='-';changed()}};
+  f.querySelectorAll('input,textarea').forEach(e=>e.addEventListener('input',changed));
+  if(k=='sw'&&a.len){const s=A.sw||{};R.append(el('<button onclick="swGo()">Sign in to Schwab</button><input id=swurl style="flex:1;min-width:220px" autocomplete=off placeholder="then paste the https://127.0.0.1/?code=... address here"><button onclick="swDone()">Finish</button><span class=dim>'+(s.rta?'signed in '+ago(s.rta)+' (good for 7 days)':'')+'</span>'))}
+  R.append(el('<span class=dim style="font-size:12px">'+help+'</span>'))})}
+function accFields(){const o={};let any=false;for(const [k] of ACC){const i=$('ai_'+k),s=$('as_'+k);const id=i?i.value.trim():'',sec=s?s.value.trim():'';if(id||sec){o[k]={id,sec};any=true}}return any?o:false}
+function accClear(){for(const [k] of ACC){const i=$('ai_'+k),s=$('as_'+k);if(i)i.value='';if(s)s.value=''}}
+async function syncNow(){try{alert(await send('/acct/sync',{}))}catch(e){alert(e.message)}}
+async function swGo(){try{const r=await fetch('/acct/schwab',{cache:'no-store'});const t=await r.text();if(!r.ok)return alert(t);window.open(t,'_blank')}catch(e){alert(e.message)}}
+async function swDone(){const u=$('swurl').value.trim();if(!u)return alert('Paste the address Schwab sent you to');try{alert(await send('/acct/schwab',{url:u}));$('swurl').value=''}catch(e){alert(e.message)}}
+const accName=k=>(ACC.find(a=>a[0]==['','cb','kr','ge','bn','rh','ap','sw'][k])||[0,'an account'])[1];
+// ---- import a CSV of transactions (Vanguard, Fidelity, Schwab, Coinbase, most brokers): read here in the browser
+function csvRows(t){const R=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
+ if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+ else if(c=='"')q=true;else if(c==','){row.push(f);f=''}
+ else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);R.push(row);row=[];f=''}else f+=c}
+ if(f||row.length){row.push(f);R.push(row)}return R}
+function csvPick(inp){const fl=inp.files&&inp.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{csvImport(String(rd.result));inp.value=''};rd.readAsText(fl)}
+function csvImport(text){const R=csvRows(text.replace(/^﻿/,''));let hi=-1,h=[];
+ for(let i=0;i<R.length&&i<80;i++){const x=R[i].map(v=>v.trim().toLowerCase());if(x.some(v=>/date|timestamp/.test(v))&&x.some(v=>/^(symbol|ticker|asset)$/.test(v))&&x.some(v=>/quantity|shares/.test(v))){hi=i;h=x;break}}
+ if(hi<0)return alert("Couldn't find the columns in that file (it needs a date, a symbol and a quantity). Download the transactions / activity history as CSV.");
+ const col=(...res)=>{for(const re of res){const j=h.findIndex(x=>re.test(x));if(j>=0)return j}return -1};
+ const cD=col(/^trade date/,/^run date/,/^timestamp/,/^date$/,/date/),cA=col(/^transaction type/,/^action/,/^type$/,/type|action/),cS=col(/^symbol$/,/^ticker$/,/^asset$/),
+  cQ=col(/^quantity transacted/,/^quantity/,/^shares/,/quantity|shares/),cT=col(/^total/,/^net amount/,/^amount/,/^principal/,/amount/),cP=col(/^price at transaction/,/^share price/,/^price/,/price/),cX=col(/description|investment name|notes/);
+ const coins=h.includes('asset')||h.some(v=>/quantity transacted/.test(v));
+ const num=v=>{v=String(v||'').trim();const neg=/^\(.*\)$/.test(v)||/^-/.test(v.replace(/[$\s]/g,''));const n=parseFloat(v.replace(/[^0-9.]/g,''));return isNaN(n)?NaN:neg?-n:n};
+ const add=[];let other=0,dup=0;
+ for(let i=hi+1;i<R.length;i++){const r=R[i];if(r.length<3||!r[cS])continue;
+  const act=(cA>=0?r[cA]||'':'').toUpperCase(),desc=(cX>=0?r[cX]||'':'').toUpperCase();
+  let s=r[cS].trim().toUpperCase().replace(/^\$/,'');
+  const sell=/SELL|SOLD|REDEMPTION/.test(act),buy=!sell&&/BUY|BOUGHT|REINVEST|PURCHASE|CONVERT/.test(act);
+  let q=num(r[cQ]);
+  if(!buy&&!sell){other++;continue}
+  if(/CONVERT/.test(act)&&q<0)continue;
+  if(!(Math.abs(q)>0)){other++;continue}q=Math.abs(q);
+  if(/^(USD|USDC|USDT|DAI|PYUSD|GUSD|EUR|EURC)$/.test(s)||(s.length==5&&/XX$/.test(s))||/MONEY MARKET|SETTLEMENT FUND|SWEEP/.test(desc)){other++;continue}
+  if(coins&&!s.includes('/'))s+='/USD';
+  if(!okSym(s)){other++;continue}
+  let p=Math.abs(num(cT>=0?r[cT]:''));if(!(p>0)&&cP>=0)p=Math.abs(num(r[cP]))*q;if(!(p>0))p=0;
+  const d=(r[cD]||'').trim();let t=0,m;
+  if((m=/(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2}):(\d{2})(?::(\d{2}))?/.exec(d)))t=Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0))/1000;
+  else if((m=/(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(d)))t=fromParts(m[3]+'-'+m[1].padStart(2,'0')+'-'+m[2].padStart(2,'0'),'',s);
+  else if((m=/(\d{4})-(\d{2})-(\d{2})/.exec(d)))t=fromParts(m[0],'',s);
+  const x=sell?1:0,same=l=>l.s==s&&(l.x?1:0)==x&&Math.abs(l.q-q)<=0.03*q&&(!l.t||!t||Math.abs(l.t-t)<=2*86400);
+  if(C.lots.some(same)||(C.sync||[]).some(same)){dup++;continue}
+  add.push(x?{s,q,p,t,e:0,n:0,x:1}:{s,q,p,t,e:0,n:0})}
+ if(!add.length)return alert('Nothing new to add'+(dup?' ('+dup+' already there)':'')+(other?' ('+other+' rows were dividends, transfers or cash)':'')+'.');
+ const room=C.max.lots-C.lots.length;if(add.length>room)return alert('That file has '+add.length+' new buys and sells, and there is room for '+room+' more (buys and sells share '+C.max.lots+' places). Remove some, or export a shorter date range.');
+ const nb=add.filter(l=>!l.x).length,ns=add.length-nb,tk=[...new Set(add.map(l=>l.s))];
+ if(!confirm('Add '+nb+' buys and '+ns+' sells of '+tk.join(', ')+'?'+(dup?' ('+dup+' already there are skipped.)':'')+(other?' ('+other+' rows were dividends, transfers or cash: skipped.)':'')+' Press Save afterwards.'))return;
+ add.forEach(l=>C.lots.push(l));changed();draw()}
+function draw(){
+ const L=$('lots');L.innerHTML='';
+ const syms=[...new Set(C.lots.map(l=>l.s).concat((C.sync||[]).map(l=>l.s)))];
+ if(!syms.length)L.append(el('<span class=dim>Nothing yet. Add a buy below.</span>'));
+ syms.forEach(s=>{
+  const mine=C.lots.map((l,i)=>[l,i]).filter(([l])=>l.s==s);
+  const syn=(C.sync||[]).filter(l=>l.s==s),M=C.matched||[];
+  const sh=Math.max(0,mine.reduce((a,[l,i])=>a+(M[i]?0:(l.x?-l.q:l.q)),0)+syn.reduce((a,l)=>a+(l.x?-l.q:l.q),0));
+  L.append(el('<b class=grow>'+nm(s)+fullName(s)+(s.includes('/')?' <span class=dim>crypto</span>':'')+'</b><span>'+(C.lots.some(l=>l.s==s&&!(l.q>0))?'<span class=dim>shares after the price lookup</span>':(sh>1e-9?(+sh.toFixed(8))+' = '+priceText(s,sh):'<span class=dim>all sold</span>'))+'</span>'));
+  mine.forEach(([l,i])=>{
+   const ph=l.p?'':(l.e?'~'+l.e.toFixed(2)+' est.':(l.t?'looking up':'$ unknown'));
+   const mt=(C.matched||[])[i]?'<span class=dim style="font-size:13px">matches a '+accName(C.matched[i])+' trade: not counted twice</span>':'';
+   const nd=mt+(!l.t?'<span class=bad style="font-size:13px">no date: '+(l.n?'counts from '+new Date(l.n*1000).toLocaleDateString():'counts from when you save')+'</span>':'');
+   const r=el('<span class='+(l.x?'bad':'dim')+' style="width:34px">'+(l.x?'sell':'buy')+'</span><label class=u><input class=n inputmode=decimal title=shares placeholder="'+(l.q>0?'':'shares soon')+'" value="'+(l.q>0?+l.q.toFixed(8):'')+'">shares</label><label class=u><input class=n inputmode=decimal title="'+(l.x?'$ you got':'$ paid')+'" placeholder="'+ph+'" value="'+(l.p||'')+'">'+(l.x?'$ you got':'$ paid')+'</label><label class=u><input class=d type=date title="day you '+(l.x?'sold':'bought')+'" value="'+dayOf(l.t,l.s)+'">day</label><label class=u><input class=h maxlength=8 placeholder="hh:mm" title="time you '+(l.x?'sold':'bought')+' (24-hour)" value="'+timeOf(l.t,l.s).slice(0,5)+'">time</label><label class=u><input class=sec type=number min=0 max=59 step=1 inputmode=numeric placeholder=sec title="seconds" value="'+(l.t?+timeOf(l.t,l.s).slice(6,8):'')+'">sec</label><button class=x title=delete>&times;</button>'+nd);
+   const [q,pd,dd,hh,sc]=r.querySelectorAll('input'),x=r.querySelector('button.x');
+   q.onchange=()=>{const v=parseFloat(q.value);if(v>0||(!l.x&&l.p>0&&!q.value)){l.q=v>0?v:0;l.e=0;changed()}else q.value=l.q||''};
+   pd.onchange=()=>{const v=parseFloat(pd.value);if(!(v>0)&&!(l.q>0)){pd.value=l.p;return alert('Keep the shares or the $ amount')}l.p=v>0?v:0;if(!(l.q>0))l.e=0;changed()};
+   dd.onchange=hh.onchange=sc.onchange=()=>{if(!okTime(hh)){hh.value=timeOf(l.t,l.s).slice(0,5);return alert('Time: 24-hour clock, like 16:14')}if(!okSec(sc)){sc.value=l.t?+timeOf(l.t,l.s).slice(6,8):'';return alert('Seconds: 0 to 59')}l.t=fromParts(dd.value,hms(hh.value,sc.value),l.s);l.e=0;changed()};
+   x.onclick=()=>{C.lots.splice(i,1);changed();draw()};
+   L.append(r)});
+  if(syn.length){const show=syn.slice().sort((a,b)=>(b.t||b.n)-(a.t||a.n));const box=document.createElement('div');
+   show.forEach((l,j)=>{const w=l.t?dayOf(l.t,s)+' '+timeOf(l.t,s).slice(0,5):'moved '+(l.x?'out':'in')+(l.n?' (first seen '+new Date(l.n*1000).toLocaleDateString()+')':'');
+    const r=el('<span class='+(l.x?'bad':'dim')+' style="width:34px">'+(l.x?'sell':'buy')+'</span><span>'+(+l.q.toFixed(8))+'</span><span class=dim>'+(l.p?money(l.p):'$ unknown')+'</span><span class=dim>'+w+' &middot; '+accName(l.src)+'</span>');
+    if(j>=5)r.style.display='none';box.append(r)});
+   L.append(box);
+   if(syn.length>5){const m=el('<button>Show all '+syn.length+' from '+accName(syn[0].src)+'</button>');m.firstChild.onclick=()=>{box.querySelectorAll('.row').forEach(x=>x.style.display='');m.remove()};L.append(m)}}
+ });
+ const W=$('watch');W.innerHTML='';
+ if(!C.watch.length)W.append(el('<span class=dim>Empty.</span>'));
+ C.watch.forEach((s,i)=>{const r=el('<b class=grow>'+nm(s)+fullName(s)+'</b><span>'+priceText(s,1)+'</span><button class=x title=delete>&times;</button>');
+  r.lastChild.onclick=()=>{C.watch.splice(i,1);changed();draw()};W.append(r)});
+ const A=$('alerts');A.innerHTML='';
+ if(!C.alerts.length)A.append(el('<span class=dim>No alerts.</span>'));
+ C.alerts.forEach((x,i)=>{const st=x.st||'after save';
+  const bt=x.bt?x.bt.split('; '):[],bh=bt.length?esc(bt[0].replace(/^Backtest \(last (\d+) days of closes\)/,'Past $1 days')):'',
+   more=bt.length>1?'<details><summary>more</summary>'+esc(bt.slice(1).join('; '))+'</details>':'',
+   pill=st=='HIT'?'<span class="pill hitp">Went off</span>':st=='no'?'<span class=pill>Waiting</span>':'<span class=pill>'+esc(st)+'</span>';
+  const r=el('<span class=grow>'+desc(x)+(bh?'<div class=bt>'+bh+more+'</div>':'')+'</span>'+pill+'<button class=x title=delete>&times;</button>');
+  r.lastChild.onclick=()=>{C.alerts.splice(i,1);changed();draw()};A.append(r)});
+ foot();
+}
+function foot(){$('foot').textContent='API use: about '+C.credits+' of '+C.limit+' credits per weekday, as it runs now. Room for '+C.max.lots+' buys and sells, '+C.max.watch+' watchlist tickers and '+C.max.alerts+' alerts.';
+ const h=$('h_refreshMin');if(h)h.textContent=(C.live||'')+' This setting is only for what Twelve Data still prices: '+(C.tdN?C.tdN+' ticker'+(C.tdN>1?'s':'')+' now.':'nothing right now, so it uses no credits.')+' About '+C.credits+' of '+C.limit+' Twelve Data credits per weekday in all (charts history and close alerts included).'}
+function lxSet(){const x=$('lx').value=='1';$('lw').textContent=x?'sold':'bought';$('lp').placeholder=x?'$ you got':'or $ (USD)'}
+async function addLot(){const s=$('ls').value.trim().toUpperCase(),q=parseFloat($('lq').value),p=parseFloat($('lp').value),t=fromParts($('ld').value,hms($('lh').value,$('lsec').value),s),x=$('lx').value=='1';
+ if(!okSec($('lsec')))return alert('Seconds: 0 to 59');
+ if(!okTime($('lh')))return alert('Time: 24-hour clock, like 16:14 (4:14 pm also works)');
+ if(!okSym(s))return alert('Ticker like VOO, or BTC/USD for crypto');
+ if(x){const own=owned()[s]||0;
+  if(!C.lots.some(l=>l.s==s&&!l.x)&&!(C.sync||[]).some(l=>l.s==s&&!l.x))return alert("You don't have "+nm(s)+' in your buys, so there is nothing to sell. (Coins: same pair as the buy, like BTC/USD.)');
+  if(!(q>0))return alert('Enter how many you sold (shares or coins)');
+  if(!C.lots.some(l=>l.s==s&&!(l.q>0))&&q>own*(1+1e-6))return alert('That is more than you have ('+(+own.toFixed(8))+'). Sell all = '+(+own.toFixed(8)));
+  if(!(p>0)&&!t&&!confirm('With no $ and no date, what you made on the sell can\'t be shown. Add anyway?'))return;
+  C.lots.push({s,q,p:p>0?p:0,t,e:0,n:0,x:1});$('ls').value=$('lq').value=$('lp').value='';changed();draw();return}
+ if(!(q>0)&&!(p>0))return alert('Enter the shares or the $ amount (one is enough)');
+ if(!(p>0)&&!t&&!confirm('With no $ and no date, profit/loss for '+nm(s)+" can't be shown. Add anyway?"))return;
+ if(!await realSym(s,'ln'))return;
+ C.lots.push({s,q:q>0?q:0,p:p>0?p:0,t,e:0,n:0});$('ls').value=$('lq').value=$('lp').value='';changed();draw()}
+async function addWatch(){const s=$('ws').value.trim().toUpperCase();
+ if(!okSym(s))return alert('Ticker like QQQ, or ETH/USD for crypto');
+ if(!C.watch.includes(s)&&!await realSym(s,'wn'))return;
+ if(!C.watch.includes(s))C.watch.push(s);$('ws').value='';changed();draw()}
+function fields(){const t=T[$('ak').value];
+ $('af').innerHTML=t[2].map((f,j)=>'<label>'+f[0]+' <input class=n inputmode=decimal id=f'+j+' value="'+f[1]+'"></label>').join('')||'<span class=dim>No settings needed.</span>';
+ $('ah').textContent=t[5];$('as').style.display=t[4]?'none':''}
+async function addAlert(){const t=T[$('ak').value],x=Object.assign({s:t[4]||$('as').value.trim().toUpperCase(),k:t[1],a:0,b:0},t[3]);
+ if(!t[4]&&!okSym(x.s))return alert('Ticker like NVDA, or BTC/USD for crypto');
+ for(let j=0;j<t[2].length;j++){const v=parseFloat($('f'+j).value);if(!(v>0))return alert(t[2][j][0]+' must be more than 0');x[t[2][j][2]]=v}
+ if(!t[4]&&!await realSym(x.s))return;
+ C.alerts.push(x);$('as').value='';changed();draw()}
+async function send(path,body){
+ const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-TB':'1'},body:JSON.stringify(body)});
+ const t=await r.text();
+ if(!r.ok)throw new Error(t);return t}
+async function save(){const conn=connFields();if(conn===null)return;const acc=accFields();
+ $('sv').disabled=true;$('msg').className='dim';$('msg').textContent='Saving...';
+ const body={lots:C.lots.map(({s,q,p,t,e,n,x})=>x?{s,q,p,t,e,n:n||0,x:1}:{s,q,p,t,e,n:n||0}),watch:C.watch,alerts:C.alerts.map(({s,k,a,b})=>({s,k,a,b}))};if(conn)body.conn=conn;if(acc)body.acc=acc;
+ try{await send('/config',body);
+  if(conn&&conn.npin){if(conn.npin=='-')delete localStorage.tbpin;else localStorage.tbpin=conn.npin}
+  $('cp').value=$('ck').value=$('ct').value=$('cpin').value='';KS.forEach(k=>$('k_'+k).value='');accClear();
+  dirty=false;$('msg').textContent='Saved. The box is restarting...';wait()}
+ catch(e){$('msg').className='bad';$('msg').textContent='Not saved: '+e.message;$('sv').disabled=false}}
+async function resetAll(){if(!confirm('Replace all your settings with the lists written in the code?'))return;
+ try{$('msg').textContent=await send('/reset',{});dirty=false;wait()}catch(e){$('msg').className='bad';$('msg').textContent=e.message}}
+function drawConn(){const c=C.conn;$('cs').value=c.ssid;$('ct').value='';$('cpin').value='';
+ $('cpin').placeholder=C.pin?'set (type a new one to change it, - to remove it)':'not set';
+ $('pinw').textContent=C.pin?'':'No PIN yet: anyone on your Wi-Fi can open this page, see what you own and change settings.';
+ $('cp').placeholder='\u2022'.repeat(c.pw||0);
+ $('ck').placeholder=c.key?'\u2022'.repeat(Math.max(0,(c.kl||4)-4))+c.key:'paste your key';$('ct').placeholder=c.tl?'\u2022'.repeat(Math.max(0,c.tl-4))+c.topic:'e.g. tb-7f3k9q2x8w';
+ KS.forEach(k=>{const x=(c.keys||{})[k]||{};$('k_'+k).value='';$('k_'+k).placeholder=x.len?'\u2022'.repeat(Math.max(0,x.len-x.end.length))+x.end:'not set'});
+ if(c.ap){$('msg').className='bad';$('msg').textContent=c.ssid?"Setup mode: the box couldn't join Wi-Fi. Fix it under Connections.":'First-time setup: enter your Wi-Fi, API key and topic under Connections.'}
+ else if(!c.key){$('msg').className='bad';$('msg').textContent='Add your Twelve Data API key under Connections.'}}
+const KS=['fh','cg','fmp','fred','apid','apsec','ms','uw','qv'];
+// Typed connections / keys go along with Save (null = a problem, already shown; false = nothing typed)
+function connFields(){const ssid=$('cs').value.trim(),pass=$('cp').value,key=$('ck').value.trim(),topic=$('ct').value.trim(),npin=$('cpin').value.trim();
+ const opt={};let any=ssid!=C.conn.ssid||pass||key||topic||npin;
+ for(const k of KS){const v=$('k_'+k).value.trim();if(v&&v!='-'&&!/^[A-Za-z0-9_-]{8,80}$/.test(v)){alert("That key doesn't look right (letters, numbers, - and _)");return null}opt[k]=v;if(v)any=true}
+ if(!any)return false;
+ if(!ssid){alert('Enter the Wi-Fi name');return null}
+ if(pass&&pass.length<8){alert('Wi-Fi passwords are at least 8 characters');return null}
+ if(ssid!=C.conn.ssid&&!pass){alert('Enter the password for '+ssid);return null}
+ if(key&&!/^[A-Za-z0-9]{16,64}$/.test(key)){alert("That doesn't look like a Twelve Data key (letters and numbers)");return null}
+ if(topic&&topic!='-'&&!/^[A-Za-z0-9_-]{1,64}$/.test(topic)){alert('Topic: letters, numbers, - and _ only');return null}
+ if(npin&&npin!='-'&&!/^[0-9]{4,12}$/.test(npin)){alert('The PIN is 4-12 digits');return null}
+ if(ssid!=C.conn.ssid&&!confirm('Change the Wi-Fi to '+ssid+'? The box will join that network after the restart.'))return null;
+ return Object.assign({ssid,pass,key,topic,npin},opt)}
+async function testNotify(){$('cm').textContent='Sending...';try{$('cm').textContent=await send('/testnotify',{})}catch(e){$('cm').textContent=e.message}}
+async function eraseAll(){if(prompt('This erases everything on the box. Type ERASE to go ahead.')!=='ERASE')return;
+ try{$('msg').className='dim';$('msg').textContent=await send('/erase',{confirm:'ERASE'});dirty=false}catch(e){$('msg').textContent=e.message}}
+// ---- Display & buttons: [setting, label, kind (b on/off, s menu, n number, t ticker, act button, show screens), options, help]
+let U=null,ut=0;
+const ACTS=['Nothing','Next row (then next screen)','Next screen','Previous screen','Details','Timeframe 1D / 1W / 1M / 1Y','Screen on / off','Rotating mode on / off'];
+const ANIM=['aSlide','aDraw','aBlip','aTimer','aRoll','aFlash','aBells','aPopup','aMarket','aConfetti','aSpin'];
+const hrs=[...Array(24).keys()].map(h=>[h,(h<10?'0':'')+h+':00']);
+const mins=(a,z)=>a.map(m=>[m,m?m+' min':z]);
+const rateNow=()=>U.rate>0?U.rate:C.rates[U.cur];
+const fxText=()=>U.cur?'The box works it out from US dollars at 1 USD = '+rateNow()+' '+C.curs[U.cur]+' (no API credits). '+(U.rate>0?'That is the rate you typed: clear it (0) to use the daily one.':C.fxDate?'Today\'s ECB rate ('+C.fxDate+', updated daily; Extra data). Type your own to fix it.':'Rates move, so change it here now and then; the built-in one is from 4 Dec 2026.'):'Prices are in US dollars.';
+const UIG=[
+ ['Clock & currency',[['clock24','Clock (New York time)','s',['12-hour','24-hour']],['colon','Clock colon ticks','b'],
+  ['cur','Currency','s',()=>C.curs],['rate','Exchange rate: 1 USD in your currency','rate',0,fxText]]],
+ ['Screen',[['scr','Screen chip','s',['ILI9341','ST7789'],'The 2.8" screen\'s chip, named in its listing. Changing this restarts the box.'],
+  ['scrInv','Colors look like a photo negative (fix)','b'],['scrBgr','Red and blue swapped (fix)','b'],
+  ['bright','Brightness','s',['Low','Medium','High']],['night','At night','s',['Nothing','Dim','Turn the screen off']],
+  ['nightFrom','Night starts','s',hrs],['nightTo','Night ends','s',hrs,'At night with the screen off, a press turns it on for 5 minutes.'],
+  ['flip','Upside down (mounted the other way)','b']]],
+ ['Software updates',[['autoUpd','Install updates by itself (at night, around 3 am)','b',0,'New versions of the Trade Box software, signed by Trade Box. Settings &gt; Software shows the version and has Check now.']]],
+ ['Screens & switching',[['show','Screens','show'],['autoSwitch','Start in rotating mode at power-on','b'],['pageSec','Seconds per page','n',[3,120,1]],
+  ['resumeMin','Rotating mode, when you press the button','s',mins([0,1,2,5,10,30],'Stop rotating').map(([v,t])=>[v,v?'Rotate again after '+t:t])],
+  ['barStocks','Bottom of STOCKS','s',['Biggest holdings bar','Scrolling tickers of your stocks']],['barCrypto','Bottom of CRYPTO','s',['Biggest coins bar','Scrolling tickers of your coins']],
+  ['rowPct','% on each holding','s',['Its price move, like Coinbase (1D: 24 h for coins, since yesterday\'s close for stocks)','What you made on it (from what you paid, fees included)']],
+  ['barN','How many on the bar','n',[1,4,1],'Your biggest, by value: solid, open, solid, open. Up to 4; with more the names stop fitting.'],
+  ['tapeSpeed','Ticker speed','s',['Slow','Normal','Fast']]]],
+ ['Button',[['a0','Press','act',0],['a1','Double press','act',1],['a2','Triple press','act',2],['a3','Hold (short)','act',3],
+  ['a4','Hold 3 seconds','act',4,'If "Hold 3 seconds" does something, a hold acts when you let go (hold on past 3 s for the other).'],
+  ['holdMs','Hold time (ms)','n',[300,2500,50]],['tapGapMs','Most time between taps (ms)','n',[200,700,10]],['anyWakes','Any press turns the screen on','b']]],
+ ['Animations',[['aSlide','Slide between screens','b'],['aDraw','Charts draw themselves in','b'],['aBlip','Blip on a chart when it gets new data','b'],
+  ['aTimer','Page square fills up until it switches','b'],['aRoll','Totals roll to new numbers','b'],['aFlash','Price change: the row\'s arrow bumps up or down','b'],
+  ['aBells','Bells ring on alerts that went off','b'],['aPopup','Alert pop-up drops in and flashes','b'],
+  ['aMarket','Market open / close moment','b'],['aConfetti','Confetti on a big day','b'],['bigDayPct','Big day = stocks up (%)','n',[0.1,50,0.1]],
+  ['aSpin','Download spinner','b'],['screenFx','Turning the screen on / off','s',['Just switch','Old TV']]],
+  '<button onclick="allAnim(1)">All on</button><button onclick="allAnim(0)">All off</button>'],
+ ['Alerts',[['popup','Pop-up on the screen','b'],['popupSec','Pop-up seconds','n',[3,120,1]],['phone','Notifications','b'],
+  ['notifyChanges','Notify me when settings change','b','','Says what changed: buys, watchlist, alerts, connections, display (display changes come as one message when you leave this page, or a minute after your last one).'],
+  ['revStocks','Daily stocks review','b','','Weekdays around 4:20 pm ET, after the close alerts are checked (not on holidays): your stocks\' value and day, each holding, since bought, split check and alerts that went off.'],
+  ['revCrypto','Daily crypto review','b','','Every day around 00:20 UTC (7:20 pm EST / 8:20 pm EDT), just after the crypto day ends: the same for your coins over the last 24 hours.'],
+  ['tradeNote','New buy / sell','b','','A notification for every buy or sell: ones you add here (sent once the box has restarted) and new trades a connected account syncs (within 15 min). A file import sends one summary.']]],
+ ['Sounds',[['beeper','Sounds','b'],['sndDev','Sound from','s',['Speaker (MAX98357A amp on D2 / D3 / D4)','Passive buzzer on D6 (plays the notes)','Active buzzer on D6 (beeps only)']],
+  ['vol','Volume (speaker)','n',[1,10,1]],['sAlerts','When an alert goes off','b'],['sMarket','Market open (bell) / close','b'],
+  ['sHigh','Big day / new profit high','b'],['quietNight','No sounds at night','b','','Night = the hours under Screen. Sounds only play while the screen is on.']],
+  '<span class=dim>Try:</span> <button onclick="trySound(0)">Alert &#9650;</button><button onclick="trySound(1)">Alert &#9660;</button><button onclick="trySound(2)">Open</button><button onclick="trySound(3)">Close</button><button onclick="trySound(4)">High</button><button onclick="trySound(5)">Rebalance</button>'],
+];
+// Rows drawn into their own spots further down (Split watches, Data & connections: next to their keys),
+// the same kind of rows as above and saved the same way.
+const PLACE={g_split:[['splits','','splits']],
+ g_cb:[['liveCb','Live crypto prices from Coinbase (free, no key)','b','','Off = your coins go back to Twelve Data (credits, refreshed like the stocks), as before v8.2.']],
+ g_gecko:[['xGecko','Use CoinGecko: coins Coinbase doesn\'t list, rank, all-time high','b']],
+ g_alpaca:[['xAlpaca','Use Alpaca as backup stock prices when Finnhub fails','b']],
+ g_td:[['refreshMin','Twelve Data refresh (only tickers with no live price)','s',[[0,'As often as the free plan allows']].concat(mins([1,2,3,5,10,15,30]).map(([v,t])=>[v,'Every '+t])),()=>'']],
+ g_xfree:[['xCoin','Coin details: 24 h high, low and volume (Coinbase)','b'],['xFng','Crypto Fear &amp; Greed index (alternative.me)','b'],
+  ['xFx','Daily exchange rate for your currency (ECB, frankfurter.dev)','b'],['xName','Company and coin names (Finnhub, Coinbase)','b'],
+  ['xHoliday','Market holidays and early closes (Finnhub)','b'],['xStatus','PRE / AH on the WATCH screen (Finnhub market status)','b'],
+  ['xEarn','Earnings dates on a stock\'s details (Finnhub)','b'],['xEarnNote','Notify me the evening before earnings','b'],
+  ['x52','52-week range and P/E (Finnhub)','b'],['xNews','Top headline for stocks you own (Finnhub)','b']],
+ g_xdiv:[['xDiv','Dividends: ex / pay date, yield (free; with the Alpaca keys for every US ticker)','b'],['xDivNote','Notify me on dividend pay day (about how much you get)','b']],
+ g_xmacro:[['xMacro','10-year yield, next CPI / jobs report / Fed meeting (FRED key above)','b'],['xMacroNote','Notify me the evening before CPI / jobs / Fed days','b']],
+ g_xstock:[['xNasdaq','Free daily history from Nasdaq.com (1M / 1Y charts, close alerts: saves Twelve Data credits)','b'],['xShort','Short interest (Nasdaq-listed stocks, twice a month)','b'],
+  ['xEtfCost','ETF yearly fee, and about what it costs you','b'],['xSec','SEC filings: newest 8-K (big news) and insider Form 4s (sec.gov)','b'],['xSecNote','Notify me when a stock you own files an 8-K','b'],
+  ['xRec','Analyst ratings and the last earnings surprise (Finnhub)','b'],['xInsider','Insider buys / sells, 90 days, stocks you own (Finnhub)','b'],
+  ['xReddit','Reddit mentions, stocks and coins (ApeWisdom)','b'],['xRedNote','Notify me when one of yours is suddenly all over Reddit','b']],
+ g_xmkt:[['xCurve','Treasury yield curve: 3-month, 10-year, 10y minus 2y (treasury.gov)','b'],['xVix','VIX and junk-bond spread (FRED key above)','b'],
+  ['xBls','Inflation (CPI), unemployment and jobs added (bls.gov)','b'],['xBlsNote','Notify me when new CPI / jobs numbers are out','b']],
+ g_xcoin:[['xCgGlobal','Crypto market: Bitcoin share, total size, trending coins (CoinGecko, no key needed)','b'],['xMempool','Bitcoin network fee and block height (mempool.space)','b'],
+  ['xDvol','DVOL: the yearly swing BTC / ETH options expect (Deribit)','b'],['xFunding','Perpetual funding rates BTC / ETH (OKX)','b'],['xFundNote','Notify me when funding is extreme (a crowded trade)','b']],
+ g_port:[['xBacktest','Backtest every alert on the last year (alert list here, alert page, Serial)','b'],['xBench','You vs the S&amp;P 500 (stocks) and vs Bitcoin (coins): the same $ on the same days','b'],
+  ['xRisk','Risk of what you own now, over the last year: return, swings, worst drop, beta, Sharpe','b'],['xCorr','Warn when two holdings move almost alike (0.85+)','b'],
+  ['goal','Goal: total value in $ (0 = none)','n',[0,100000000,100],'Shows how far along you are, and when you get there at the pace of your last 90 days of buys (gains not counted).'],
+  ['planAmt','Buy plan: $ each time (0 = none)','n',[0,1000000,1]],['planDays','Buy plan: every N days','n',[0,90,1],'The market page counts down to the next buy; a notification on the day (then weekly while late).'],
+  ['xPlanNote','Notify me when a planned buy is due','b'],['xTax','Long-term date: when each buy passes 1 year (US tax)','b'],['xTaxNote','Notify me on the day a buy turns long-term','b']],
+ g_ms:[['xMs','Use Massive: put/call ratio on a stock details page','b']],g_uw:[['xUw','Use Unusual Whales: big options trades on a stock details page','b']],
+ g_qv:[['xQv','Use Quiver: newest Congress trade on a stock details page','b'],['xQvNote','Notify me on a new Congress trade in a stock you own','b']]};
+const MAXS=4,MAXL=8;
+const owned=()=>{const m={};C.lots.forEach((l,i)=>{if(!(C.matched||[])[i])m[l.s]=(m[l.s]||0)+(l.x?-1:1)*(+l.q||0)});(C.sync||[]).forEach(l=>m[l.s]=(m[l.s]||0)+(l.x?-1:1)*(+l.q||0));return m};
+function oneErr(s){const l=s.l;if(l.length<2)return 'pick at least 2 holdings.';
+ if(new Set(l.map(x=>x[0])).size<l.length)return 'a holding is in it twice.';
+ if(l.some(x=>!(x[1]>0&&x[1]<100)))return 'give each one a target above 0%.';
+ const t=l.reduce((a,x)=>a+x[1],0);return Math.abs(t-100)>0.5?'the targets add up to '+(+t.toFixed(1))+'%, make them 100%.':''}
+function splitErr(){for(let w=0;w<U.splits.length;w++){const e=oneErr(U.splits[w]);if(e)return 'split watch '+(w+1)+': '+e}return ''}
+function splitNow(s){const o=owned();let tot=0;const v=s.l.map(([k])=>{const p=C.px[k];if(p==null||!(k in o))return null;const x=o[k]*p;tot+=x;return x});
+ return v.some(x=>x==null)||!(tot>0)?null:v.map(x=>100*x/tot)}
+function splitStat(w){const s=U.splits[w],e=oneErr(s);if(e)return '<span class=bad>Not saved: '+e+'</span>';
+ const p=splitNow(s);if(!p)return 'Now: waiting for prices.';
+ const off=Math.max(...p.map((x,i)=>Math.abs(x-s.l[i][1])));
+ return 'Now '+s.l.map(([k],i)=>nm(k)+' '+p[i].toFixed(1)+'%').join(' / ')+' &middot; '+(!s.on?'off':off>s.band?'<span class=bad>off by '+off.toFixed(1)+', out of range</span>':'<span class=hit>in range</span>')}
+function splitRows(){const o=owned(),syms=Object.keys(o),rows=[];
+ const op=c=>s=>'<option value="'+s+'"'+(s==c?' selected':'')+'>'+nm(s)+'</option>';
+ const opts=c=>{const st=syms.filter(s=>!s.includes('/')),cr=syms.filter(s=>s.includes('/'));
+  return (syms.includes(c)?'':'<option value="'+c+'" selected>'+nm(c)+' (not owned)</option>')+
+   (st.length?'<optgroup label=Stocks>'+st.map(op(c)).join('')+'</optgroup>':'')+(cr.length?'<optgroup label=Crypto>'+cr.map(op(c)).join('')+'</optgroup>':'')};
+ U.splits.forEach((s,w)=>{
+  const stat=()=>{const e=$('sp'+w);if(e)e.innerHTML=splitStat(w)};
+  const hd=el('<b class=grow>Watch '+(w+1)+'</b><label><input type=checkbox'+(s.on?' checked':'')+'> on</label><button class=x title="delete this watch">&times;</button>');
+  hd.querySelector('input').onchange=e=>{s.on=e.target.checked;stat();uiSave()};
+  hd.querySelector('button').onclick=()=>{if(!confirm('Delete split watch '+(w+1)+'?'))return;U.splits.splice(w,1);uiDraw();uiSave()};
+  rows.push(hd);
+  s.l.forEach((g,i)=>{const r=el('<select>'+opts(g[0])+'</select><input class=n type=number inputmode=decimal min=0 max=100 step=any value="'+g[1]+'"><span class="dim grow">% target</span>'+(s.l.length>2?'<button class=x title=remove>&times;</button>':''));
+   r.querySelector('select').onchange=e=>{const v=e.target.value;if(s.l.some((x,j)=>j!=i&&x[0]==v)){alert(nm(v)+' is in this watch already');e.target.value=g[0];return}g[0]=v;stat();uiSave()};
+   r.querySelector('input').onchange=e=>{g[1]=parseFloat(e.target.value)||0;stat();uiSave()};
+   const x=r.querySelector('button');if(x)x.onclick=()=>{s.l.splice(i,1);uiDraw();uiSave()};
+   rows.push(r)});
+  const b=el('<button>+ Holding</button><button>Even split</button>');
+  const [ad,ev]=b.querySelectorAll('button');
+  ad.onclick=()=>{const f=syms.find(k=>!s.l.some(x=>x[0]==k));if(s.l.length>=MAXL)return alert('Up to '+MAXL+' in one watch');
+   if(!f)return alert('All your holdings are in this watch already');s.l.push([f,0]);uiDraw();uiSave()};
+  ev.onclick=()=>{const n=s.l.length,e=Math.round(1000/n)/10;s.l.forEach((x,i)=>x[1]=i<n-1?e:+(100-e*(n-1)).toFixed(1));uiDraw();uiSave()};
+  rows.push(b);
+  const bd=el('<label class=grow>Alert when one is off its target by (% points)</label><input class=n type=number inputmode=decimal min=0.5 max=40 step=0.5 value="'+s.band+'">');
+  bd.querySelector('input').onchange=e=>{let v=parseFloat(e.target.value);if(!(v>=0.5))v=0.5;if(v>40)v=40;e.target.value=v;s.band=v;stat();uiSave()};
+  rows.push(bd);
+  const st=el(splitStat(w));st.className='row dim';st.id='sp'+w;rows.push(st)});
+ const a=el('<button>+ Add a split watch</button><span class="dim grow">'+(U.splits.length?'':'No split watches. ')+'Up to '+MAXS+'.</span>');
+ a.querySelector('button').onclick=()=>{if(U.splits.length>=MAXS)return alert('Up to '+MAXS+' split watches');
+  if(syms.length<2)return alert('Add at least two holdings under What you own first (and save)');
+  U.splits.push({on:true,band:5,l:[[syms[0],50],[syms[1],50]]});uiDraw();uiSave()};
+ rows.push(a);
+ const h=el('Pick any of your stocks or coins (or a mix) and the split you want, like 70/30 or 50/30/20. When one is off its target by more than the amount, the box plays the rebalance sound, puts a ! on STOCKS or CRYPTO and sends one notification, then waits until it is back in range.');
+ h.className='row dim';rows.push(h);return rows}
+let uiSent=false,uiPending=false;
+function uiSave(){clearTimeout(ut);uiPending=false;const se=splitErr();
+ if(se){$('um').className='bad';$('um').textContent='Not saved: '+se;return}
+ $('um').className='dim';$('um').textContent='Saving...';uiPending=true;
+ ut=setTimeout(async()=>{uiPending=false;try{uiSent=true;const r=JSON.parse(await send('/prefs',{ui:U}));C.credits=r.credits;C.live=r.live;C.tdN=r.tdN;foot();
+  const h=$('h_rate');if(h)h.textContent=fxText();$('um').textContent='Saved.'}
+ catch(e){$('um').className='bad';$('um').textContent='Not saved: '+e.message}},400)}
+async function trySound(i){$('um').className='dim';try{$('um').textContent=await send('/testsound',{s:i})}catch(e){$('um').className='bad';$('um').textContent=e.message}}
+function allAnim(v){ANIM.forEach(k=>U[k]=!!v);U.screenFx=0;uiDraw();uiSave()}
+function uiRow([k,label,kind,o,help]){
+ if(kind=='splits')return splitRows();
+ const h='<label class=grow>'+label+'</label>';let r;
+ if(kind=='b'){r=el(h+'<input type=checkbox'+(U[k]?' checked':'')+'>');r.querySelector('input').onchange=e=>{U[k]=e.target.checked;uiSave()}}
+ else if(kind=='s'){const ops=(typeof o=='function'?o():o).map((x,i)=>Array.isArray(x)?x:[i,x]),bool=typeof U[k]=='boolean',cur=bool?+U[k]:U[k];
+  r=el(h+'<select>'+ops.map(([v,t])=>'<option value='+v+(v==cur?' selected':'')+'>'+t+'</option>').join('')+'</select>');
+  r.querySelector('select').onchange=e=>{const v=+e.target.value;U[k]=bool?!!v:v;uiSave();if(k=='cur'){U.rate=0;uiDraw()}}}
+ else if(kind=='n'){const [lo,hi,st]=o;r=el(h+'<input class=n type=number inputmode=decimal min='+lo+' max='+hi+' step='+st+' value="'+U[k]+'">');
+  r.querySelector('input').onchange=e=>{let v=parseFloat(e.target.value);if(!(v>=lo))v=lo;if(v>hi)v=hi;e.target.value=v;U[k]=v;uiSave()}}
+ else if(kind=='t'){r=el(h+'<input class=s autocapitalize=characters value="'+U[k]+'">');
+  r.querySelector('input').onchange=e=>{const v=e.target.value.trim().toUpperCase();if(!okSym(v)){alert('Ticker like VOO');e.target.value=U[k];return}e.target.value=v;U[k]=v;uiSave()}}
+ else if(kind=='rate'){r=el(h+'<input class=n type=number inputmode=decimal min=0 step=any'+(U.cur?'':' disabled')+' value="'+rateNow()+'">');
+  r.querySelector('input').onchange=e=>{const v=parseFloat(e.target.value);if(!(v>0&&v<100000)){alert('Enter how much 1 US dollar is in your currency');e.target.value=rateNow();return}U.rate=v;uiSave()}}
+ else if(kind=='act'){r=el(h+'<select>'+ACTS.map((t,i)=>'<option value='+i+(i==U.act[o]?' selected':'')+'>'+t+'</option>').join('')+'</select>');
+  r.querySelector('select').onchange=e=>{U.act[o]=+e.target.value;uiSave()}}
+ else{r=el(h+['WATCH','STOCKS','CRYPTO','ALERTS'].map((n,i)=>'<label><input type=checkbox data-i='+i+(U.show[i]?' checked':'')+'> '+n+'</label>').join(' '));
+  r.querySelectorAll('input').forEach(x=>x.onchange=()=>{const i=+x.dataset.i;U.show[i]=x.checked;if(!U.show.some(b=>b)){U.show[i]=x.checked=true;return alert('Keep at least one screen')}uiSave()})}
+ if(!help)return [r];
+ const d=document.createElement('div');d.className='row dim';d.id='h_'+k;d.textContent=typeof help=='function'?help():help;return [r,d]}
+function uiDraw(){const R=$('ui');R.innerHTML='';
+ UIG.forEach(([t,items,extra])=>{const c=document.createElement('div');c.className='card';
+  c.append(el('<b class=grow>'+t+'</b>'+(extra||'')));items.forEach(it=>c.append(...uiRow(it)));R.append(c)});
+ for(const g in PLACE){const p=$(g);p.innerHTML='';PLACE[g].forEach(it=>p.append(...uiRow(it)))}foot()}
+// After a save the box restarts: ask every 3 s (each try gives up after 3 s, so one lost request can't stall it)
+// and reload once the box answers with a new start (boot id); after 2 minutes say so instead of waiting forever.
+function wait(t0){t0=t0||Date.now();setTimeout(async()=>{const a=new AbortController(),k=setTimeout(()=>a.abort(),3000);
+ try{const r=await fetch('/config?boot',{cache:'no-store',signal:a.signal});if(r.ok){const j=await r.json();if(j.boot!==C.boot){location.reload();return}}}catch(e){}
+ clearTimeout(k);if(Date.now()-t0>120000){$('msg').className='bad';$('msg').textContent='The box is taking long to come back. Reload this page in a moment.';return}wait(t0)},3000)}
+async function load(){try{const r=await fetch('/config',{cache:'no-store'});
+ if(r.status==401){$('msg').innerHTML='Locked: this box has a PIN. <button onclick="pinNo=false;load()">Enter PIN</button>';return}
+ C=await r.json();
+ C.alerts.forEach((x,i)=>{x.st=C.status[i];x.bt=(C.bt||[])[i]||''});
+ $('ak').innerHTML=T.map((t,i)=>'<option value='+i+'>'+t[0]+'</option>').join('');fields();
+ $('as').oninput=()=>{if($('ak').value==3&&$('as').value.includes('/'))$('f1').value=2};
+ $('ls').oninput=()=>{lookup('ls','ln');const c=$('ls').value.includes('/');if(!lzTyped)nowFill();else $('lz').textContent=c?'UTC':'Eastern time'};$('ws').oninput=()=>lookup('ws','wn');
+ const nowFill=()=>{const n=Math.floor(Date.now()/1000),s=$('ls').value.trim().toUpperCase();$('ld').value=dayOf(n,s);$('lh').value=timeOf(n,s).slice(0,5);$('lsec').value=+timeOf(n,s).slice(6,8);$('lz').textContent=s.includes('/')?'UTC':'Eastern time'};
+ let lzTyped=false;$('ld').oninput=$('lh').oninput=$('lsec').oninput=()=>lzTyped=true;nowFill();draw();$('msg').textContent='';drawConn();drawAcc();rlDraw();fwDraw();homeTip();U=C.ui;uiDraw();
+ if(AWAY)document.querySelectorAll('input,select,textarea').forEach(e=>{e.readOnly=true;e.tabIndex=-1});
+ ['cs','cp','ck','ct','cpin'].concat(KS.map(k=>'k_'+k)).forEach(i=>$(i).addEventListener('input',changed));
+ $('lock').style.display=C.pin?'':'none';
+ if(C.conn.ap){document.querySelector('[data-t=screen]').style.display='none';if(cur=='screen')tab('settings')}}
+ catch(e){$('msg').textContent="Can't reach the box. Retrying...";setTimeout(load,4000)}}
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();return''}};
+// Lock: this browser forgets the PIN and the page starts over (it asks for the PIN again)
+$('lock').onclick=()=>{if(dirty&&!confirm('You have changes that aren\'t saved. Lock anyway?'))return;dirty=false;delete localStorage.tbpin;document.body.innerHTML='';location.reload()};
+function leaving(){                       // leaving the page: display changes go out as a notification now
+ if(uiPending){clearTimeout(ut);uiPending=false;uiSent=false;    // a change from the last moment: save it on the way out
+  fetch('/prefs',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','X-TB':'1'},
+   body:JSON.stringify({ui:U,done:true})}).catch(()=>{})}
+ else if(uiSent){uiSent=false;fetch('/prefsdone',{method:'POST',keepalive:true}).catch(()=>{})}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')leaving()});
+addEventListener('pagehide',leaving);
+// ---- Tabs (no reload; the address remembers the tab, so a reload or a restart comes back to it)
+const TABS=['screen','own','alerts','settings'];let cur='';
+function tab(t){if(!TABS.includes(t)||(AWAY&&t=='settings'))t='screen';cur=t;
+ TABS.forEach(x=>{$('t_'+x).style.display=x==t?'':'none';document.querySelector('[data-t='+x+']').className=x==t?'on':''});
+ $('savehint').style.display=$('bar').style.display=t=='screen'?'none':'';
+ if(!AWAY&&location.hash!='#'+t)history.replaceState(null,'','#'+t);if(t=='screen')live();window.scrollTo(0,0)}
+document.querySelectorAll('#tabs button[data-t]').forEach(x=>x.onclick=()=>tab(x.dataset.t));
+// ---- Screen: the box's own display buffer, asked for again as soon as one arrives (only while this tab shows)
+const CV=$('c'),X=CV.getContext('2d');let im=X.createImageData(320,240),AC=null,TU=null,seq=-1,fseq=null,looping=false;
+// Color screen pictures: size, palette, then one byte per run: (color<<3)|n, n<7 = n+1 pixels, 7 = 8 + next byte.
+function rleTo(d,i,dst,rows,W){let ri=0,x=0,y=rows?rows[0]:0;const nr=rows?rows.length:dst.length/W;
+ while(i<d.length&&ri<nr){const b=d[i++],c=b>>3;let n=b&7;n=n<7?n+1:8+d[i++];
+  while(n-->0){dst[y*W+x]=c;if(++x==W){x=0;ri++;if(ri>=nr)return;y=rows?rows[ri]:ri}}}}
+function drawC(d,f,dark){if(d.length<5)return;const W=d[0]|d[1]<<8,H=d[2]|d[3]<<8,np=d[4],P=d.subarray(5,5+np*3),N=W*H;
+ if(CV.width!=W||CV.height!=H){CV.width=W;CV.height=H;im=X.createImageData(W,H)}
+ let px=null;if(!dark){if(f=='i')px=d.subarray(5+np*3);else{px=new Uint8Array(N);rleTo(d,5+np*3,px,null,W)}}
+ for(let k=0,o=0;k<N;k++,o+=4){const c=px&&px[k]<np?px[k]*3:-1;im.data[o]=c<0?0:P[c];im.data[o+1]=c<0?0:P[c+1];im.data[o+2]=c<0?0:P[c+2];im.data[o+3]=255}
+ X.putImageData(im,0,0)}
+const nap=ms=>new Promise(r=>setTimeout(r,ms));
+// Under the screen: live, or why it's black (the box's own screen is off: night, or a long press).
+function liveNote(q){const off=q&&String(q).endsWith('d');$('s').innerHTML=off?'<b>The box\'s screen is off right now</b> (night mode, or a long press on its button). It shows here again when the screen is back on.':'live - '+new Date().toLocaleTimeString()}
+async function live(){if(looping)return;looping=true;
+ while(cur=='screen'&&!document.hidden){
+  try{const r=await fetch('/fb?s='+encodeURIComponent(fseq||''),{cache:'no-store'});
+   const h=r.headers.get('X-Snd');if(h){const[s,id,vol]=h.split(',').map(Number);if(seq>=0&&s!==seq)play(id,vol);seq=s}
+   if(r.status==204){liveNote(fseq);await nap(90);continue}
+   const d=new Uint8Array(await r.arrayBuffer());
+   const q=r.headers.get('X-Seq'),fm=r.headers.get('X-Fmt');
+   if(q===null||q!==fseq){fseq=q;drawC(d,fm,q&&q.endsWith('d'))}
+   liveNote(q)}
+  catch(e){$('s').textContent='reconnecting...';await nap(1000)}
+  await nap(30)}
+ looping=false}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cur=='screen')live()});
+function P(u){fetch(u,{method:'POST',headers:{'X-TB':'1'}})}
+function b(v){P('/btn?v='+v)}
+// Sound: when the box plays a sound, this page plays the same notes (the box sends them at /tunes).
+async function snd(){const B=$('sb');
+ if(AC){await AC.close();AC=null;B.className='';B.innerHTML='&#128264; Sound here: off';return}
+ if(navigator.audioSession)navigator.audioSession.type='playback';
+ AC=new(window.AudioContext||window.webkitAudioContext)();await AC.resume();
+ try{TU=await(await fetch('/tunes',{cache:'no-store'})).json()}catch(e){}
+ B.className='on';B.innerHTML='&#128266; Sound here: on'}
+function play(id,vol){if(!AC||!TU||!TU.t[id])return;const t0=AC.currentTime+0.05,g=vol/10*TU.gain;
+ for(const[at,f,len,bell]of TU.t[id]){const R=bell?TU.bell:TU.chime,k=bell?TU.bk:TU.ck;
+  R.forEach(([r,a],p)=>{const fr=f*r;if(fr>=AC.sampleRate/2)return;
+   const o=AC.createOscillator(),e=AC.createGain(),st=t0+at/1000,end=st+len/1000;
+   o.frequency.value=fr;e.gain.setValueAtTime(a*g,st);e.gain.setTargetAtTime(0,st,len/1000/4/(1+p*k));
+   e.gain.setValueAtTime(a*g*Math.exp(-4*(1+p*k)),end-0.01);e.gain.linearRampToValueAtTime(0,end);
+   o.connect(e).connect(AC.destination);o.start(st);o.stop(end+0.02)})}}
+tab(location.hash.slice(1)||(location.pathname=='/manage'?'settings':'screen'));
+load();
+</script></body></html>
