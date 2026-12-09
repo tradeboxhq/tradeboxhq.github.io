@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta name=viewport content="width=device-width,initial-scale=1">
-<title>Trade Box</title><link rel=apple-touch-icon href=apple-touch-icon.png><link rel=icon type=image/png href=icon.png>
+<title>Trade Box</title><link rel=apple-touch-icon href=apple-touch-icon.png?v=2><link rel=icon type=image/png href=icon.png?v=2><link rel="shortcut icon" href=icon.png?v=2><meta name=theme-color content=#111111>
 <style>
 body{background:#111;color:#ddd;font:15px system-ui,sans-serif;margin:0 auto;padding:14px 14px 0;max-width:680px}
 a{color:#8ab4ff}h1{font-size:21px;margin:10px 0 4px}h2{font-size:14px;margin:26px 0 6px;color:#fff;text-transform:uppercase;letter-spacing:.06em}
@@ -10,7 +10,7 @@ input,select{font:15px system-ui,sans-serif;background:#0f1013;color:#eee;border
 input.n{width:100px}input.s{width:130px;text-transform:uppercase}input.d{width:150px}input.h{width:64px}input.sec{width:62px}
 button{font:600 14px system-ui,sans-serif;padding:8px 13px;border-radius:8px;border:0;background:#2c2f36;color:#eee;cursor:pointer}
 button.x{background:none;color:#ef6b6b;font-size:20px;padding:0 8px}button.go{background:#2f6fde;color:#fff;font-size:16px;padding:12px 20px}
-button:disabled{opacity:.5}.dim{color:#8a8d93;font-size:13px}.bad{color:#f5a623}.hit{color:#4cd964;font-weight:700}
+button:disabled{opacity:.5}.dim{color:#8a8d93;font-size:13px}.bad{color:#f5a623}.lby{color:#22c55e;font-weight:600}.lsl{color:#ef4444;font-weight:600}.hit{color:#4cd964;font-weight:700}
 #bar{position:sticky;bottom:0;background:#111;padding:12px 0;border-top:1px solid #26282d;display:flex;gap:12px;align-items:center;margin-top:20px}
 #tabs{position:sticky;top:0;z-index:2;background:#111;display:flex;gap:6px;padding:8px 0;border-bottom:1px solid #26282d;overflow-x:auto}
 #tabs button{background:none;color:#aaa;white-space:nowrap}#tabs button.on{background:#2f6fde;color:#fff}
@@ -420,7 +420,7 @@ function draw(){
    const ph=l.p?'':(l.e?'~'+l.e.toFixed(2)+' est.':(l.t?'looking up':'$ unknown'));
    const mt=(C.matched||[])[i]?'<span class=dim style="font-size:13px">matches a '+accName(C.matched[i])+' trade: not counted twice</span>':'';
    const nd=mt+(!l.t?'<span class=bad style="font-size:13px">no date: '+(l.n?'counts from '+new Date(l.n*1000).toLocaleDateString():'counts from when you save')+'</span>':'');
-   const r=el('<span class='+(l.x?'bad':'dim')+' style="width:34px">'+(l.x?'sell':'buy')+'</span><label class=u><input class=n inputmode=decimal title=shares placeholder="'+(l.q>0?'':'shares soon')+'" value="'+(l.q>0?+l.q.toFixed(8):'')+'">shares</label><label class=u><input class=n inputmode=decimal title="'+(l.x?'$ you got':'$ paid')+'" placeholder="'+ph+'" value="'+(l.p||'')+'">'+(l.x?'$ you got':'$ paid')+'</label><label class=u><input class=d type=date title="day you '+(l.x?'sold':'bought')+'" value="'+dayOf(l.t,l.s)+'">day</label><label class=u><input class=h maxlength=8 placeholder="hh:mm" title="time you '+(l.x?'sold':'bought')+' (24-hour)" value="'+timeOf(l.t,l.s).slice(0,5)+'">time</label><label class=u><input class=sec type=number min=0 max=59 step=1 inputmode=numeric placeholder=sec title="seconds" value="'+(l.t?+timeOf(l.t,l.s).slice(6,8):'')+'">sec</label><button class=x title=delete>&times;</button>'+nd);
+   const r=el('<span class='+(l.x?'lsl':'lby')+' style="width:34px">'+(l.x?'sell':'buy')+'</span><label class=u><input class=n inputmode=decimal title=shares placeholder="'+(l.q>0?'':'shares soon')+'" value="'+(l.q>0?+l.q.toFixed(8):'')+'">shares</label><label class=u><input class=n inputmode=decimal title="'+(l.x?'$ you got':'$ paid')+'" placeholder="'+ph+'" value="'+(l.p||'')+'">'+(l.x?'$ you got':'$ paid')+'</label><label class=u><input class=d type=date title="day you '+(l.x?'sold':'bought')+'" value="'+dayOf(l.t,l.s)+'">day</label><label class=u><input class=h maxlength=8 placeholder="hh:mm" title="time you '+(l.x?'sold':'bought')+' (24-hour)" value="'+timeOf(l.t,l.s).slice(0,5)+'">time</label><label class=u><input class=sec type=number min=0 max=59 step=1 inputmode=numeric placeholder=sec title="seconds" value="'+(l.t?+timeOf(l.t,l.s).slice(6,8):'')+'">sec</label><button class=x title=delete>&times;</button>'+nd);
    const [q,pd,dd,hh,sc]=r.querySelectorAll('input'),x=r.querySelector('button.x');
    q.onchange=()=>{const v=parseFloat(q.value);if(v>0||(!l.x&&l.p>0&&!q.value)){l.q=v>0?v:0;l.e=0;changed()}else q.value=l.q||''};
    pd.onchange=()=>{const v=parseFloat(pd.value);if(!(v>0)&&!(l.q>0)){pd.value=l.p;return alert('Keep the shares or the $ amount')}l.p=v>0?v:0;if(!(l.q>0))l.e=0;changed()};
@@ -429,7 +429,7 @@ function draw(){
    L.append(r)});
   if(syn.length){const show=syn.slice().sort((a,b)=>(b.t||b.n)-(a.t||a.n));const box=document.createElement('div');
    show.forEach((l,j)=>{const w=l.t?dayOf(l.t,s)+' '+timeOf(l.t,s).slice(0,5):'moved '+(l.x?'out':'in')+(l.n?' (first seen '+new Date(l.n*1000).toLocaleDateString()+')':'');
-    const r=el('<span class='+(l.x?'bad':'dim')+' style="width:34px">'+(l.x?'sell':'buy')+'</span><span>'+(+l.q.toFixed(8))+'</span><span class=dim>'+(l.p?money(l.p):'$ unknown')+'</span><span class=dim>'+w+' &middot; '+accName(l.src)+'</span>');
+    const r=el('<span class='+(l.x?'lsl':'lby')+' style="width:34px">'+(l.x?'sell':'buy')+'</span><span>'+(+l.q.toFixed(8))+'</span><span class=dim>'+(l.p?money(l.p):'$ unknown')+'</span><span class=dim>'+w+' &middot; '+accName(l.src)+'</span>');
     if(j>=5)r.style.display='none';box.append(r)});
    L.append(box);
    if(syn.length>5){const m=el('<button>Show all '+syn.length+' from '+accName(syn[0].src)+'</button>');m.firstChild.onclick=()=>{box.querySelectorAll('.row').forEach(x=>x.style.display='');m.remove()};L.append(m)}}
@@ -528,6 +528,7 @@ const UIG=[
  ['Clock & currency',[['clock24','Clock (New York time)','s',['12-hour','24-hour']],['colon','Clock colon ticks','b'],
   ['cur','Currency','s',()=>C.curs],['rate','Exchange rate: 1 USD in your currency','rate',0,fxText]]],
  ['Screen',[['scr','Screen chip','s',['ILI9341','ST7789'],'The 2.8" screen\'s chip, named in its listing. Changing this restarts the box.'],
+  ['touch','Touch screen (no cursor: tap a row to open it)','b'],
   ['scrInv','Colors look like a photo negative (fix)','b'],['scrBgr','Red and blue swapped (fix)','b'],
   ['bright','Brightness','s',['Low','Medium','High']],['night','At night','s',['Nothing','Dim','Turn the screen off']],
   ['nightFrom','Night starts','s',hrs],['nightTo','Night ends','s',hrs,'At night with the screen off, a press turns it on for 5 minutes.'],

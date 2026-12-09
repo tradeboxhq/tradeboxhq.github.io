@@ -1,8 +1,8 @@
 {
- "build": 990,
- "name": "9.9",
- "notes": "v9.9: pages slide up and down like a list",
- "size": 1712864,
- "sha256": "a28261fc570b0c214592036c2336269889d160fcc8462df640fa444309c8d047",
- "sig": "MEUCIQCBD3Ym0YbR88bXdmgTGp6+y8/nzqmF/+1ADOkIlDe/IgIgbNX4UQHyp5ybGxrzgXFL5echkJMtoScLfL831ROw5To="
+ "build": 992,
+ "name": "9.92",
+ "notes": "A map in the top bar, price ticks flash red/green, no cursor after taps, fast-flashing pop-up, two-color chart line, whole-word names, and more",
+ "size": 1715072,
+ "sha256": "8fe2856731919572fa1fcb8ba6e7729334664c30685d713538e50cab8f45fe6d",
+ "sig": "MEYCIQDpHiDLvFJvtV1GkWc+I3MiDb6j/XcVtVlweb5VrpYDlgIhAItwPsc2/mredy1MQDlGpJTknsUwauu+nVYq/HkZq8Gm"
 }
