@@ -1,8 +1,8 @@
 {
- "build": 1007,
- "name": "10.7",
- "notes": "v10.7: The robot lives on every screen: runs the chart's previous-close line, takes notes around the screen without covering numbers, peeks in on details; loading is a spinning circle on his face; Bright color option",
- "size": 1725648,
- "sha256": "78d0e8760acbf832eedbafed9b9d74b319473e876b18cfa845912e88efba047c",
- "sig": "MEYCIQDbLPWW2gxMG9cYzklNzmBDyU7xpaWx6CEgemdmnKtCZAIhANgEHnvZ+hKuvZhxvtjUYgC8/wlUGz+0aB5xyZDmj93k"
+ "build": 1008,
+ "name": "10.8",
+ "notes": "v10.8: The robot notices what's in front of him, remembers what he saw last, and reacts to what changed: a look, a little bubble, or for an alert going off he walks over to it",
+ "size": 1728688,
+ "sha256": "8d289750b2d6fe281b553e9bd7879ebe931cd66c5a60d624bb8e84e860b4aba6",
+ "sig": "MEQCIHNsaQ/e9nsSHwr5RxS0hKDBNsFh7XAEs2rjyASqUBsrAiAb8Tg1R+Pv8bsOCRW8jYleATQZwQIZ8ZwG0CgrO2BGCw=="
 }
