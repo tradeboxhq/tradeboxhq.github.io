@@ -1,8 +1,8 @@
 {
  "build": 1011,
  "name": "10.11",
- "notes": "v10.11: The robot roams the STOCKS and CRYPTO pages freely instead of sticking to the chart line",
- "size": 1729248,
- "sha256": "5c7f341acf538e6c42cd7027494f3fc769b9fc96511cb6984168c4f960ee1a59",
- "sig": "MEYCIQDaG1vSwWqf3+wR5qRvAEjg7nClvmwg1KejEoJdRgcqvQIhALG4KrDqbwUjsA9i9y8vAsGG51YUofXXtcAaRIx6kAMa"
+ "notes": "v10.11: The robot roams the STOCKS and CRYPTO pages freely (he can walk across the chart) instead of sticking to the chart line",
+ "size": 1729408,
+ "sha256": "64c5d545a8d546bcb629464fe6172d683997d802f8f7cb6dddb54d17b28f3c79",
+ "sig": "MEQCIA1yaULFz8w5IC2/OYNfAKVEN49oFUtl7NTA5vpHVpKyAiAKZyVM1E5xZqakXATIbY4K46ipiy1DN2AOaoHXwYTLkQ=="
 }
