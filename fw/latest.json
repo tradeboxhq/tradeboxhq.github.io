@@ -1,8 +1,8 @@
 {
  "build": 1012,
  "name": "10.12",
- "notes": "v10.12: On details the robot comes in head first (from the bottom, or sideways out of a wall); the loading ring is back in the top bar",
- "size": 1729920,
- "sha256": "a2107973d77fde56d866c55fee65da985f55f10b4167a699b75d9f3cc468199d",
- "sig": "MEYCIQDzotJ5vtaDivOhpFOG2IGANNwt+EJRL7ZYKS7qktuf/AIhAJUzg6a2tQxgy4EP4UhtjN3cNOqHiIgfU3g+4z38gUmg"
+ "notes": "v10.12: On details the robot comes in head first at a random open spot (from the bottom, or sideways out of a wall); the loading ring is back in the top bar",
+ "size": 1730064,
+ "sha256": "fe15a3f88fbb60214632b011cc397bdcfdd82e9c97e7c4cdb4a0616e5aed2253",
+ "sig": "MEYCIQCdJvvGPPExO2jHaJh7KIufbpKOTtb5JsxZFhtqsfHM6AIhAI9kvIm7pKbLaU5tnGPT9a6ClBsCpPbGA2nQIsYz5rQ5"
 }
