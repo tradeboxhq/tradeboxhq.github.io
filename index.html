@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta name=viewport content="width=device-width,initial-scale=1">
-<title>Trade Box</title><link rel=apple-touch-icon href=apple-touch-icon.png?v=2><link rel=icon type=image/png href=icon.png?v=2><link rel="shortcut icon" href=icon.png?v=2><meta name=theme-color content=#111111>
+<title>Trade Box</title><link rel=apple-touch-icon href=tb-logo.png?v=3><link rel=icon type=image/png href=tb-logo.png?v=3><link rel="shortcut icon" href=tb-logo.png?v=3><meta name=theme-color content=#111111>
 <style>
 body{background:#111;color:#ddd;font:15px system-ui,sans-serif;margin:0 auto;padding:14px 14px 0;max-width:680px}
 a{color:#8ab4ff}h1{font-size:21px;margin:10px 0 4px}h2{font-size:14px;margin:26px 0 6px;color:#fff;text-transform:uppercase;letter-spacing:.06em}
@@ -39,7 +39,7 @@ label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#
 #pinbox .pt{font-size:18px;font-weight:600;color:#fff}#pinbox input{font-size:26px;letter-spacing:.35em;text-align:center;width:100%}
 #away{background:#1b2a3d;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:13px}#away a{color:#7fb0ff}
 </style></head><body>
-<div id=start style=display:none><img src=apple-touch-icon.png?v=2 alt=""><h1>Trade Box</h1>
+<div id=start><img src=tb-logo.png?v=3 alt=""><h1>Trade Box</h1>
 <button id=sHome>At home<small>On your Wi-Fi: everything, settings too</small></button>
 <button id=sAway>Away<small>From anywhere: view only</small></button></div>
 <div id=tabs><button data-t=screen>Screen</button><button data-t=own>What you own</button><button data-t=alerts>Watch &amp; alerts</button><button data-t=settings>Settings</button><button id=lock title="Forget the PIN in this browser" style="margin-left:auto;display:none">&#128274; Lock</button></div>
@@ -771,7 +771,7 @@ function go(){tab(location.hash.slice(1)||(location.pathname=='/manage'?'setting
 // the box's own setup Wi-Fi and a set-up link.
 (function(){const m=$('start');
  if(location.pathname=='/manage'||location.hostname=='192.168.4.1'||location.hash.startsWith('#pair')){m.remove();go();return}
- m.style.display='flex';$(AWAY?'sAway':'sHome').classList.add('here');if(AWAY)go();
+ $(AWAY?'sAway':'sHome').classList.add('here');if(AWAY)go();
  $('sHome').onclick=()=>{if(AWAY){location.href='http://tradebox.local/';return}m.remove();go()};
  $('sAway').onclick=()=>{if(AWAY){m.remove();return}m.remove();go();rlPair(1)}})();
 </script></body></html>

@@ -1,8 +1,8 @@
 {
- "build": 1000,
- "name": "10.0",
- "notes": "v10.0: the page opens on a start menu (At home or Away)",
- "size": 1719072,
- "sha256": "ba283f16a9f62d196a677193db717445ef881f9ea3f9efb3f4435c8b0b8d8ff6",
- "sig": "MEYCIQC9JJkDqDD0NpvkwU3c4WvTW31l90qsjvAJ/E8hd18hIgIhAKYRejFJ/fRPp9gJWHlehSFo89PpUCfpK+/2ZKA4Hmw3"
+ "build": 1001,
+ "name": "10.1",
+ "notes": "v10.1: the start menu shows first, and the new logo everywhere",
+ "size": 1719040,
+ "sha256": "f62df57206a171fecc493b52d7a25e172634d53db85b2c9d3399a9be26919588",
+ "sig": "MEUCIHAS8ePVDpl9PWPlpw4+/apZd2ngMOBKsOPgdQzvQjRXAiEA0Uy7jtDb4qqIMsv/bxESQkuuOdg18ueqp2Fn0hKVmP0="
 }
