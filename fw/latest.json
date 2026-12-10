@@ -1,8 +1,8 @@
 {
- "build": 994,
- "name": "9.94",
- "notes": "Market label all day (PRE / OPEN / AH / CLOSED), even spacing in the top bar",
- "size": 1716944,
- "sha256": "3ae9a5f65dd96ad29d66aefc5249f52243c86715e08ffb1e66008155069364f7",
- "sig": "MEUCIQC17qYx9F396jz92cz7HGJe8wnlrHhIzXwmFU9kDq5OaQIgZTcuS3eQGKJ66JCzT2hltUPF+4R43ikdIyyPG5l6j7s="
+ "build": 995,
+ "name": "9.95",
+ "notes": "Short market label (PRE / OPN / AHR / CLO / HOL) on Watch and Stocks, holiday colors",
+ "size": 1717184,
+ "sha256": "271def4d3f6f297179a4e388e88acdbe1377209a16ba1c2e0755b94e977c0981",
+ "sig": "MEQCIHiEyu5lnQOzGcfW5KPuHK9UGRaOlv/a9x7L2yJEWx9WAiAx/SBjvrEvH3G4gJ9T/dZX8MhOTEMYIe2m1gcu0Kc17g=="
 }
