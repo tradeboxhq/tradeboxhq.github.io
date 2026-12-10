@@ -1,8 +1,8 @@
 {
- "build": 1003,
- "name": "10.3",
- "notes": "v10.3: saved icons pick up page updates right away",
- "size": 1719568,
- "sha256": "03e3b679d248a31c7340ebd25f14af61429eb868f7c3adb2b4c96ff6a6e2afe5",
- "sig": "MEYCIQCkUXXBDkCJFd188fa/DuKg5qbJ6r7HcJmwg06V+ygoQgIhAIt/dkPtu6rENxR6FIvO4eKGYpzOgnimmouEOsXFLcGK"
+ "build": 1004,
+ "name": "10.4",
+ "notes": "v10.4: cleaner start menu",
+ "size": 1719536,
+ "sha256": "48052b1e4984b52188f13f1c1eefad6607d1301bfa8244ece2c01ff4ee826046",
+ "sig": "MEQCICPEj0+AzF0RB1Ixy1katIwBtfsWMVIuSwUx3DPO9kNHAiBk/OrAxGdTenGMhIn+9owdyjQfMtT16FUxGGcYIQPVvA=="
 }
