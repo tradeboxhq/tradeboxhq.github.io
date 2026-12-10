@@ -1,8 +1,8 @@
 {
- "build": 993,
- "name": "9.93",
- "notes": "Bright mode, details and market notes written out in words, centered chips and map",
- "size": 1716768,
- "sha256": "2a451e6ff02252d88a0d36cefcf829bec6b429a20096545a503893a865b52db8",
- "sig": "MEUCIQCi9j5S0CG2h2WWrXr3q8gyh7SaKCwZiV5MbYjb9UPDAAIgSfc9Xgn1GbJhdtFs4VvoTtyIGVdgM8lL7MSFFrqfQSQ="
+ "build": 994,
+ "name": "9.94",
+ "notes": "Market label all day (PRE / OPEN / AH / CLOSED), even spacing in the top bar",
+ "size": 1716944,
+ "sha256": "3ae9a5f65dd96ad29d66aefc5249f52243c86715e08ffb1e66008155069364f7",
+ "sig": "MEUCIQC17qYx9F396jz92cz7HGJe8wnlrHhIzXwmFU9kDq5OaQIgZTcuS3eQGKJ66JCzT2hltUPF+4R43ikdIyyPG5l6j7s="
 }
