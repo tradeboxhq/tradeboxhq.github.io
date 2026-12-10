@@ -1,8 +1,8 @@
 {
- "build": 999,
- "name": "9.99",
- "notes": "Smoother view from anywhere: 4 frames a second while the screen moves",
- "size": 1717648,
- "sha256": "6adaf7d2000cf2aa4be6c486012964296937b682520a0dae1ffce3e774dd7dc3",
- "sig": "MEUCIQD9iUW8juRPmfs6SdLnTFcBW/kpySfNBTG9+b5jBTO5GwIgM1J/azo+RC4/QXzuAF/jsoWRBfK8rX6EFqN7sV9Z+g8="
+ "build": 1000,
+ "name": "10.0",
+ "notes": "v10.0: the page opens on a start menu (At home or Away)",
+ "size": 1719072,
+ "sha256": "ba283f16a9f62d196a677193db717445ef881f9ea3f9efb3f4435c8b0b8d8ff6",
+ "sig": "MEYCIQC9JJkDqDD0NpvkwU3c4WvTW31l90qsjvAJ/E8hd18hIgIhAKYRejFJ/fRPp9gJWHlehSFo89PpUCfpK+/2ZKA4Hmw3"
 }
