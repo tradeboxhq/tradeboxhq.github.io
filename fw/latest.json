@@ -1,8 +1,8 @@
 {
- "build": 992,
- "name": "9.92",
- "notes": "A map in the top bar, price ticks flash red/green, no cursor after taps, fast-flashing pop-up, two-color chart line, whole-word names, and more",
- "size": 1715072,
- "sha256": "8fe2856731919572fa1fcb8ba6e7729334664c30685d713538e50cab8f45fe6d",
- "sig": "MEYCIQDpHiDLvFJvtV1GkWc+I3MiDb6j/XcVtVlweb5VrpYDlgIhAItwPsc2/mredy1MQDlGpJTknsUwauu+nVYq/HkZq8Gm"
+ "build": 993,
+ "name": "9.93",
+ "notes": "Bright mode, details and market notes written out in words, centered chips and map",
+ "size": 1716768,
+ "sha256": "2a451e6ff02252d88a0d36cefcf829bec6b429a20096545a503893a865b52db8",
+ "sig": "MEUCIQCi9j5S0CG2h2WWrXr3q8gyh7SaKCwZiV5MbYjb9UPDAAIgSfc9Xgn1GbJhdtFs4VvoTtyIGVdgM8lL7MSFFrqfQSQ="
 }
