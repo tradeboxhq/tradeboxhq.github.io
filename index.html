@@ -140,7 +140,7 @@ const $=i=>document.getElementById(i);
 const AWAY=location.protocol!='http:'||location.hostname=='localhost';   // (localhost: testing on a computer)
 // A saved icon can keep an old copy of the away page for a while: ask the web for the page each time, and if it's
 // a newer one (make_viewer.py writes the build into PAGE_V), reload once so the new copy shows.
-const PAGE_V=1008;
+const PAGE_V=1009;
 if(AWAY&&location.protocol=='https:')fetch(location.pathname,{cache:'no-cache'}).then(r=>r.text()).then(t=>{const v=(t.match(/PAGE_V=(\d+)/)||[])[1];
  if(v&&+v!=PAGE_V&&sessionStorage.tbpv!=v){sessionStorage.tbpv=v;location.reload()}}).catch(()=>{});
 if(AWAY)(function(){
@@ -560,7 +560,7 @@ const UIG=[
   ['aTimer','Page square fills up until it switches','b'],['aRoll','Totals roll to new numbers','b'],['aFlash','Price change: the row\'s arrow bumps up or down','b'],
   ['aBells','Bells ring on alerts that went off','b'],['aPopup','Alert pop-up drops in and flashes','b'],
   ['aMarket','Market open / close moment','b'],['aConfetti','Confetti on a big day','b'],['bigDayPct','Big day = stocks up (%)','n',[0.1,50,0.1]],
-  ['mascot','The robot (lives in the top bar, runs with the chart, takes notes around the screen)','b'],['botCol','The robot\'s colors','s',['Classic (dark)','Bright (light grey)']],['aSpin','Loading: a spinning circle on the robot\'s face','b'],['screenFx','Turning the screen on / off','s',['Just switch','Old TV']]],
+  ['mascot','The robot (lives in the top bar, runs with the chart, takes notes around the screen)','b'],['botCol','The robot','s',['Classic (dark)','Bright (grey, mint face)']],['aSpin','Loading: a spinning circle on the robot\'s face','b'],['screenFx','Turning the screen on / off','s',['Just switch','Old TV']]],
   '<button onclick="allAnim(1)">All on</button><button onclick="allAnim(0)">All off</button>'],
  ['Alerts',[['popup','Pop-up on the screen','b'],['popupSec','Pop-up seconds','n',[3,120,1]],['phone','Notifications','b'],
   ['notifyChanges','Notify me when settings change','b','','Says what changed: buys, watchlist, alerts, connections, display (display changes come as one message when you leave this page, or a minute after your last one).'],

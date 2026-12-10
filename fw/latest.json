@@ -1,8 +1,8 @@
 {
- "build": 1008,
- "name": "10.8",
- "notes": "v10.8: The robot notices what's in front of him, remembers what he saw last, and reacts to what changed: a look, a little bubble, or for an alert going off he walks over to it",
- "size": 1728688,
- "sha256": "8d289750b2d6fe281b553e9bd7879ebe931cd66c5a60d624bb8e84e860b4aba6",
- "sig": "MEQCIHNsaQ/e9nsSHwr5RxS0hKDBNsFh7XAEs2rjyASqUBsrAiAb8Tg1R+Pv8bsOCRW8jYleATQZwQIZ8ZwG0CgrO2BGCw=="
+ "build": 1009,
+ "name": "10.9",
+ "notes": "v10.9: New look for the Bright robot (grey body, mint face, jointed arms, boots) and a yellow notepad",
+ "size": 1729184,
+ "sha256": "d317edb3ba545a73491b1fe4a398cb8a60d96e5a9b809e7480279ff9bc768e1c",
+ "sig": "MEQCIEkHVU8PBp8q+S4697aIFJMuO2hu3SnIsdOet7LbrOz1AiAJ8nhRL0X+IkEc5KK+AW1w3wVanH02tccMAjRMKkikRg=="
 }
