@@ -1,8 +1,8 @@
 {
- "build": 995,
- "name": "9.95",
- "notes": "Short market label (PRE / OPN / AHR / CLO / HOL) on Watch and Stocks, holiday colors",
- "size": 1717184,
- "sha256": "271def4d3f6f297179a4e388e88acdbe1377209a16ba1c2e0755b94e977c0981",
- "sig": "MEQCIHiEyu5lnQOzGcfW5KPuHK9UGRaOlv/a9x7L2yJEWx9WAiAx/SBjvrEvH3G4gJ9T/dZX8MhOTEMYIe2m1gcu0Kc17g=="
+ "build": 996,
+ "name": "9.96",
+ "notes": "Holiday colors for the market label",
+ "size": 1717488,
+ "sha256": "6436b1910bceffaf675c13628300086c3904f59e4db9c084af7b2cb29a4a4693",
+ "sig": "MEYCIQCu3S7EFq4mjUn2l9qK0DOgMojv/PdjTtGxXRwHxjq14AIhANPwesfdT4N80n7Uva5p/18Is2CGHRuAS/JevXMF1BGj"
 }
