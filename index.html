@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta name=viewport content="width=device-width,initial-scale=1">
-<title>Trade Box</title><link rel=apple-touch-icon href=tb-logo.png?v=3><link rel=icon type=image/png href=tb-logo.png?v=3><link rel="shortcut icon" href=tb-logo.png?v=3><meta name=theme-color content=#111111>
+<title>Trade Box</title><link rel=apple-touch-icon href=tb-logo.png?v=5><link rel=icon type=image/png href=tb-logo.png?v=5><link rel="shortcut icon" href=tb-logo.png?v=5><meta name=theme-color content=#111111>
 <style>
 body{background:#111;color:#ddd;font:15px system-ui,sans-serif;margin:0 auto;padding:14px 14px 0;max-width:680px}
 a{color:#8ab4ff}h1{font-size:21px;margin:10px 0 4px}h2{font-size:14px;margin:26px 0 6px;color:#fff;text-transform:uppercase;letter-spacing:.06em}
@@ -39,10 +39,10 @@ label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#
 #pinbox .pt{font-size:18px;font-weight:600;color:#fff}#pinbox input{font-size:26px;letter-spacing:.35em;text-align:center;width:100%}
 #away{background:#1b2a3d;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:13px}#away a{color:#7fb0ff}
 </style></head><body>
-<div id=start><img src=tb-logo.png?v=3 alt=""><h1>Trade Box</h1>
+<div id=start><img src=tb-logo.png?v=5 alt=""><h1>Trade Box</h1>
 <button id=sHome>At home<small>On your Wi-Fi: everything, settings too</small></button>
 <button id=sAway>Away<small>From anywhere: view only</small></button></div>
-<div id=tabs><button data-t=screen>Screen</button><button data-t=own>What you own</button><button data-t=alerts>Watch &amp; alerts</button><button data-t=settings>Settings</button><button id=lock title="Forget the PIN in this browser" style="margin-left:auto;display:none">&#128274; Lock</button></div>
+<div id=tabs><button id=tmenu>Menu</button><button data-t=screen>Screen</button><button data-t=own>What you own</button><button data-t=alerts>Watch &amp; alerts</button><button data-t=settings>Settings</button><button id=lock title="Forget the PIN in this browser" style="margin-left:auto;display:none">&#128274; Lock</button></div>
 <section id=t_screen><canvas id=c width=320 height=240></canvas><br>
 <div class=dim id=tchint style="margin:6px auto 0;max-width:640px;font-size:12px">Touch the picture like a touch screen: tap a row for details, tap the top for the timeframe, swipe left / right for screens, up / down for pages, hold for the hold action.</div>
 <div class=padl>The box's button</div><div class=pad><button onclick="P('/press?t=s')" title="Next row">Press</button><button onclick="P('/press?t=d')" title="Details">Double</button><button onclick="P('/press?t=t')" title="Timeframe">Triple</button><button onclick="P('/press?t=l')" title="Screen on / off">Hold</button><button onclick="P('/press?t=h')">Hold 3 s</button></div>
@@ -140,7 +140,7 @@ const $=i=>document.getElementById(i);
 const AWAY=location.protocol!='http:'||location.hostname=='localhost';   // (localhost: testing on a computer)
 // A saved icon can keep an old copy of the away page for a while: ask the web for the page each time, and if it's
 // a newer one (make_viewer.py writes the build into PAGE_V), reload once so the new copy shows.
-const PAGE_V=1005;
+const PAGE_V=1006;
 if(AWAY&&location.protocol=='https:')fetch(location.pathname,{cache:'no-cache'}).then(r=>r.text()).then(t=>{const v=(t.match(/PAGE_V=(\d+)/)||[])[1];
  if(v&&+v!=PAGE_V&&sessionStorage.tbpv!=v){sessionStorage.tbpv=v;location.reload()}}).catch(()=>{});
 if(AWAY)(function(){
@@ -222,7 +222,7 @@ const INAPP_HOW='Open Safari (not this icon), go to tradebox.local, then Setting
 async function rlPair(here){if(here&&INAPP)return alert('From an icon, the page would open in a pop-up that disappears. '+INAPP_HOW);
  const r=await fetch('/relay/pair',{cache:'no-store'});if(!r.ok)return alert(await r.text());const j=await r.json();
  if(!j.url)return alert('This box\'s program has no web address for the away page yet (VIEWER_URL).');
- const link=j.url+'#pair='+btoa(JSON.stringify(j.p)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+ const link=j.url+(here?'?go=1':'')+'#pair='+btoa(JSON.stringify(j.p)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
  if(here){localStorage.tbpaired=1;location.href=link;return}
  try{await navigator.clipboard.writeText(link);alert('Copied. Open it on the other device, then delete it wherever you pasted it: it works like a password.')}
  catch(e){prompt('Copy this link and open it on the other device. It works like a password: delete it wherever you paste it.',link)}}
@@ -282,6 +282,7 @@ const T=[
 ['Crosses its Hull average',37,[['days',20,'a'],['buffer %',0.5,'b']],{},'','A faster-reacting moving average than the plain one.'],
 ['Crosses its Kaufman average (KAMA)',38,[['days',10,'a'],['buffer %',0.5,'b']],{},'','An average that slows down when the market is choppy.'],
 ['VIX goes over',29,[['VIX',30,'a']],{b:0},'@VIX','The VIX (expected stock market swings) closes over this. Needs the FRED key (Extra data).'],
+['VIX goes under',29,[['VIX',20,'a']],{b:1},'@VIX','The VIX closes back under this: the scare is over (or, under about 12, the market is unusually calm). Needs the FRED key (Extra data).'],
 ['Yield curve inverts / turns normal',30,[['buffer',0.05,'a']],{b:0},'@CURVE','10-year minus 2-year Treasury yield goes under -buffer, or back over +buffer (treasury.gov, free).'],
 ['My stocks total moves',15,[['%',3,'a']],{b:0},'@STOCKS','Your STOCKS total moves this % in a day.'],
 ['My crypto total moves',15,[['%',10,'a']],{b:0},'@CRYPTO','Your crypto wallet moves this % in 24 h.']];
@@ -326,7 +327,7 @@ case 19:return n+' Supertrend flips';case 20:return n+' Parabolic SAR flips';cas
 case 22:return n+' stochastic under '+x.a+' or over '+x.b;case 23:return n+' Williams %R under -'+(100-x.a)+' or over -'+(100-x.b);
 case 24:return n+' beats / trails the S&amp;P by '+x.b+'% ('+x.a+' days)';case 25:return n+' breaks out of the Ichimoku cloud';
 case 26:return n+' OBV crosses its '+x.a+'-day average';case 27:return n+' quietest day in '+x.a;case 28:return n+' within '+x.a+'% of its 52-week high or low';
-case 29:return 'VIX closes over '+x.a;case 30:return 'Yield curve (10y-2y) inverts or turns normal';
+case 29:return 'VIX closes '+(x.b?'under ':'over ')+x.a;case 30:return 'Yield curve (10y-2y) inverts or turns normal';
 case 31:return n+' money flow under '+x.a+' or over '+x.b;case 32:return n+' CCI over +/-'+x.a;case 33:return n+' Aroon over +/-'+x.a;
 case 34:return n+' Stochastic RSI under '+x.a+' or over '+x.b;case 35:return n+' Ultimate Oscillator under '+x.a+' or over '+x.b;
 case 36:return n+' Chaikin oscillator crosses zero';case 37:return n+' crosses its '+x.a+'-day Hull average';case 38:return n+' crosses its '+x.a+'-day Kaufman average';}return n}
@@ -531,7 +532,7 @@ async function eraseAll(){if(prompt('This erases everything on the box. Type ERA
 // ---- Display & buttons: [setting, label, kind (b on/off, s menu, n number, t ticker, act button, show screens), options, help]
 let U=null,ut=0;
 const ACTS=['Nothing','Next row (then next screen)','Next screen','Previous screen','Details','Timeframe 1D / 1W / 1M / 1Y','Screen on / off','Rotating mode on / off'];
-const ANIM=['aSlide','aDraw','aBlip','aTimer','aRoll','aFlash','aBells','aPopup','aMarket','aConfetti','aSpin'];
+const ANIM=['aSlide','aDraw','aBlip','aTimer','aRoll','aFlash','aBells','aPopup','aMarket','aConfetti','aSpin','mascot'];
 const hrs=[...Array(24).keys()].map(h=>[h,(h<10?'0':'')+h+':00']);
 const mins=(a,z)=>a.map(m=>[m,m?m+' min':z]);
 const rateNow=()=>U.rate>0?U.rate:C.rates[U.cur];
@@ -554,12 +555,12 @@ const UIG=[
   ['tapeSpeed','Ticker speed','s',['Slow','Normal','Fast']]]],
  ['Button',[['a0','Press','act',0],['a1','Double press','act',1],['a2','Triple press','act',2],['a3','Hold (short)','act',3],
   ['a4','Hold 3 seconds','act',4,'If "Hold 3 seconds" does something, a hold acts when you let go (hold on past 3 s for the other).'],
-  ['holdMs','Hold time (ms)','n',[300,2500,50]],['tapGapMs','Most time between taps (ms)','n',[200,700,10]],['anyWakes','Any press turns the screen on','b']]],
+  ['holdMs','Hold time (ms). With Touch screen on, the button only does one thing: hold 1.5 s for the screen off / on','n',[300,2500,50]],['tapGapMs','Most time between taps (ms)','n',[200,700,10]],['anyWakes','Any press turns the screen on','b']]],
  ['Animations',[['aSlide','Slide between screens','b'],['aDraw','Charts draw themselves in','b'],['aBlip','Blip on a chart when it gets new data','b'],
   ['aTimer','Page square fills up until it switches','b'],['aRoll','Totals roll to new numbers','b'],['aFlash','Price change: the row\'s arrow bumps up or down','b'],
   ['aBells','Bells ring on alerts that went off','b'],['aPopup','Alert pop-up drops in and flashes','b'],
   ['aMarket','Market open / close moment','b'],['aConfetti','Confetti on a big day','b'],['bigDayPct','Big day = stocks up (%)','n',[0.1,50,0.1]],
-  ['aSpin','Download spinner','b'],['screenFx','Turning the screen on / off','s',['Just switch','Old TV']]],
+  ['aSpin','Loading mark (the robot\'s screen draws the price line in)','b'],['mascot','The robot on the STOCKS / CRYPTO chart (walks the line, his face shows the day)','b'],['screenFx','Turning the screen on / off','s',['Just switch','Old TV']]],
   '<button onclick="allAnim(1)">All on</button><button onclick="allAnim(0)">All off</button>'],
  ['Alerts',[['popup','Pop-up on the screen','b'],['popupSec','Pop-up seconds','n',[3,120,1]],['phone','Notifications','b'],
   ['notifyChanges','Notify me when settings change','b','','Says what changed: buys, watchlist, alerts, connections, display (display changes come as one message when you leave this page, or a minute after your last one).'],
@@ -775,11 +776,16 @@ function go(){tab(location.hash.slice(1)||(location.pathname=='/manage'?'setting
 // ---- The start menu: the logo, then At home (tradebox.local) or Away (the page on the web). Skipped for /manage
 // and the box's own setup Wi-Fi. (A set-up device keeps #pair=... in its address on purpose, so that's no reason to skip.)
 (function(){const m=$('start');
- if(location.pathname=='/manage'||location.hostname=='192.168.4.1'){m.remove();go();return}
- if(AWAY)go();
+ if(location.pathname=='/manage'||location.hostname=='192.168.4.1'){m.remove();$('tmenu').remove();go();return}
+ // ?go=1: the choice was already made on the other side's menu, so open straight in (and drop the sign, so a
+ // page saved from here still opens on the menu)
+ const q=new URLSearchParams(location.search),skip=q.has('go');if(skip)history.replaceState(null,'',location.pathname+location.hash);
+ let on=false;const enter=()=>{m.style.display='none';if(!on){on=true;go()}};
+ if(skip)enter();else if(AWAY){on=true;go()}
+ $('tmenu').onclick=()=>{m.style.display='flex';window.scrollTo(0,0)};   // the Menu tab: back to At home / Away
  // like an app icon: a button darkens while it's pressed, and a quick tap still shows it for a moment before going in
  const tap=(b,f)=>{b.onpointerdown=()=>b.classList.add('press');b.onpointercancel=b.onpointerleave=()=>b.classList.remove('press');
   b.onclick=()=>{b.classList.add('press');setTimeout(()=>{b.classList.remove('press');f()},130)}};
- tap($('sHome'),()=>{if(AWAY){location.href='http://tradebox.local/';return}m.remove();go()});
- tap($('sAway'),()=>{if(AWAY){m.remove();return}m.remove();go();rlPair(1)})})();
+ tap($('sHome'),()=>{if(AWAY){location.href='http://tradebox.local/?go=1';return}enter()});
+ tap($('sAway'),()=>{if(AWAY){enter();return}enter();rlPair(1)})})();
 </script></body></html>

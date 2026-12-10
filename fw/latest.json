@@ -1,8 +1,8 @@
 {
- "build": 1005,
- "name": "10.5",
- "notes": "v10.5: start menu buttons darken when pressed",
- "size": 1719952,
- "sha256": "4ee5c7ceac762d316bf141134a027578057ede383441820250d1c05f920ad181",
- "sig": "MEQCIEAYF78gcp7RfQEF2mXbu1hHMDlYMvwo18uzzh3g+le5AiBSRx/9Rl6ertRX2yczxDAaiMARoV4SkgEm92sA06ceCw=="
+ "build": 1006,
+ "name": "10.6",
+ "notes": "v10.6: The Trade Box robot is the logo and rides the chart; VIX under alert; Menu tab; touch screen button holds only; same details owned or not; $ and colon fixes",
+ "size": 1720336,
+ "sha256": "da243eaa5002f8a46079e81f60a7045c9aa15c29427b4e92bdc527e46dc6ef28",
+ "sig": "MEUCIAvK3KwA/Vm7XEwUbJpU3BRkxMHlMZdt1a/cHSdjLmoDAiEA8Ja3JLF8bTHZooeMyZ1NpubS6cideR0ybVGaRy+XqL4="
 }
