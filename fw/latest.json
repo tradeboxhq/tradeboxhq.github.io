@@ -1,8 +1,8 @@
 {
- "build": 1010,
- "name": "10.10",
- "notes": "v10.10: The robot keeps moving while the box downloads prices (the loading circle just shows on his face)",
- "size": 1729728,
- "sha256": "fb9961b98d7616474e3ada8ab6e7c5071c4a75970c07871a884f431baf548c58",
- "sig": "MEQCIFKj04Q4sG4Qk7Z1hcxt9g0WhvqtO3hUY3pdgIq1vySvAiBKJvRsJ4IflcaVnXnouaJfojmXe/S2VlUFEtfL8YMTgw=="
+ "build": 1011,
+ "name": "10.11",
+ "notes": "v10.11: The robot roams the STOCKS and CRYPTO pages freely instead of sticking to the chart line",
+ "size": 1729248,
+ "sha256": "5c7f341acf538e6c42cd7027494f3fc769b9fc96511cb6984168c4f960ee1a59",
+ "sig": "MEYCIQDaG1vSwWqf3+wR5qRvAEjg7nClvmwg1KejEoJdRgcqvQIhALG4KrDqbwUjsA9i9y8vAsGG51YUofXXtcAaRIx6kAMa"
 }
