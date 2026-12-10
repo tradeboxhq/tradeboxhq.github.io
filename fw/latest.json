@@ -1,8 +1,8 @@
 {
- "build": 997,
- "name": "9.97",
- "notes": "2-second chart scan; the tip dot shows each move's color",
- "size": 1717568,
- "sha256": "4fbe99e039e48ffee2f4757432e7a6a7a022c88f4b44ab20a1439a7b16160ba9",
- "sig": "MEYCIQD8GxtV6NWC75kyT6Z23jqQIf1mzcOY8ExZHDSfM8+CiAIhAIAj0wiwZn9RkdBz0KZjB4ARhdKlP7FKmnpIiFXgCkOG"
+ "build": 998,
+ "name": "9.98",
+ "notes": "Chart scan is a time-lapse; the end dot keeps the day's color",
+ "size": 1717616,
+ "sha256": "c0d38dfb7d6d5463c5449123a009389f3314ffc48c335ca5121879f1b06f924d",
+ "sig": "MEUCIQCWxOEOBqcgqSXeJmjq37+cqwyYx0TwLQV4iH/TPid7VgIgBJLWxO0eXBZ6yw67q4gZ2/mq2jBuQa7WmbbFULRcUbU="
 }
