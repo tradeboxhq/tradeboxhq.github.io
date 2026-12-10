@@ -138,6 +138,11 @@ label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#
 const $=i=>document.getElementById(i);
 // ---- Away: this same page, opened from the web (not from the box), reads the relay instead of the box. View only.
 const AWAY=location.protocol!='http:'||location.hostname=='localhost';   // (localhost: testing on a computer)
+// A saved icon can keep an old copy of the away page for a while: ask the web for the page each time, and if it's
+// a newer one (make_viewer.py writes the build into PAGE_V), reload once so the new copy shows.
+const PAGE_V=1003;
+if(AWAY&&location.protocol=='https:')fetch(location.pathname,{cache:'no-cache'}).then(r=>r.text()).then(t=>{const v=(t.match(/PAGE_V=(\d+)/)||[])[1];
+ if(v&&+v!=PAGE_V&&sessionStorage.tbpv!=v){sessionStorage.tbpv=v;location.reload()}}).catch(()=>{});
 if(AWAY)(function(){
  const m=location.hash.match(/^#pair=([\w-]+)/);
  if(m){try{const j=JSON.parse(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')));if(j.h&&j.k&&j.i)localStorage.tbrelay=JSON.stringify(j)}catch(e){}}
