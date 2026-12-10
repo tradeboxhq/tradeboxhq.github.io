@@ -1,8 +1,8 @@
 {
- "build": 998,
- "name": "9.98",
- "notes": "Chart scan is a time-lapse; the end dot keeps the day's color",
- "size": 1717616,
- "sha256": "c0d38dfb7d6d5463c5449123a009389f3314ffc48c335ca5121879f1b06f924d",
- "sig": "MEUCIQCWxOEOBqcgqSXeJmjq37+cqwyYx0TwLQV4iH/TPid7VgIgBJLWxO0eXBZ6yw67q4gZ2/mq2jBuQa7WmbbFULRcUbU="
+ "build": 999,
+ "name": "9.99",
+ "notes": "Smoother view from anywhere: 4 frames a second while the screen moves",
+ "size": 1717648,
+ "sha256": "6adaf7d2000cf2aa4be6c486012964296937b682520a0dae1ffce3e774dd7dc3",
+ "sig": "MEUCIQD9iUW8juRPmfs6SdLnTFcBW/kpySfNBTG9+b5jBTO5GwIgM1J/azo+RC4/QXzuAF/jsoWRBfK8rX6EFqN7sV9Z+g8="
 }
