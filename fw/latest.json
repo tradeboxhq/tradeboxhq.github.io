@@ -1,8 +1,8 @@
 {
- "build": 1009,
- "name": "10.9",
- "notes": "v10.9: New look for the robot (grey body, mint face, jointed arms, boots), now the default and the logo everywhere; yellow notepad",
- "size": 1729248,
- "sha256": "eb3aee747173c1f69d1d14eadb065c85a1f5ea139b418d09d1009c61992184d7",
- "sig": "MEUCIQD2ALqVcIP5htiML1jbdHt3qo8grMz9XdpwD1dVDIYM/gIgHy4BxaRzl9f23dxm3OH4sAxYL/iwdVfghmqrWKUYRGo="
+ "build": 1010,
+ "name": "10.10",
+ "notes": "v10.10: The robot keeps moving while the box downloads prices (the loading circle just shows on his face)",
+ "size": 1729728,
+ "sha256": "fb9961b98d7616474e3ada8ab6e7c5071c4a75970c07871a884f431baf548c58",
+ "sig": "MEQCIFKj04Q4sG4Qk7Z1hcxt9g0WhvqtO3hUY3pdgIq1vySvAiBKJvRsJ4IflcaVnXnouaJfojmXe/S2VlUFEtfL8YMTgw=="
 }
