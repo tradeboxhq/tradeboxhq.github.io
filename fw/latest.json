@@ -1,8 +1,8 @@
 {
- "build": 1004,
- "name": "10.4",
- "notes": "v10.4: cleaner start menu",
- "size": 1719536,
- "sha256": "48052b1e4984b52188f13f1c1eefad6607d1301bfa8244ece2c01ff4ee826046",
- "sig": "MEQCICPEj0+AzF0RB1Ixy1katIwBtfsWMVIuSwUx3DPO9kNHAiBk/OrAxGdTenGMhIn+9owdyjQfMtT16FUxGGcYIQPVvA=="
+ "build": 1005,
+ "name": "10.5",
+ "notes": "v10.5: start menu buttons darken when pressed",
+ "size": 1719952,
+ "sha256": "4ee5c7ceac762d316bf141134a027578057ede383441820250d1c05f920ad181",
+ "sig": "MEQCIEAYF78gcp7RfQEF2mXbu1hHMDlYMvwo18uzzh3g+le5AiBSRx/9Rl6ertRX2yczxDAaiMARoV4SkgEm92sA06ceCw=="
 }

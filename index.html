@@ -15,7 +15,7 @@ button:disabled{opacity:.5}.dim{color:#8a8d93;font-size:13px}.bad{color:#f5a623}
 #start{position:fixed;inset:0;z-index:40;background:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
 #start img{width:112px;height:112px;border-radius:24px}#start h1{margin:4px 0 18px;font-size:30px;letter-spacing:.5px}
 #start button{width:min(320px,86vw);padding:16px;border-radius:14px;font-size:19px;font-weight:600;text-align:left;display:block}
-#start button small{display:block;font-weight:400;font-size:13.5px;color:#8a8d93;margin-top:4px}#start button{outline:none;-webkit-tap-highlight-color:transparent}
+#start button small{display:block;font-weight:400;font-size:13.5px;color:#8a8d93;margin-top:4px}#start button{outline:none;-webkit-tap-highlight-color:transparent;transition:background .1s}#start button.press{background:#1b1d22}
 #tabs{position:sticky;top:0;z-index:2;background:#111;display:flex;gap:6px;padding:8px 0;border-bottom:1px solid #26282d;overflow-x:auto}
 #tabs button{background:none;color:#aaa;white-space:nowrap}#tabs button.on{background:#2f6fde;color:#fff}
 #t_screen{text-align:center}
@@ -140,7 +140,7 @@ const $=i=>document.getElementById(i);
 const AWAY=location.protocol!='http:'||location.hostname=='localhost';   // (localhost: testing on a computer)
 // A saved icon can keep an old copy of the away page for a while: ask the web for the page each time, and if it's
 // a newer one (make_viewer.py writes the build into PAGE_V), reload once so the new copy shows.
-const PAGE_V=1004;
+const PAGE_V=1005;
 if(AWAY&&location.protocol=='https:')fetch(location.pathname,{cache:'no-cache'}).then(r=>r.text()).then(t=>{const v=(t.match(/PAGE_V=(\d+)/)||[])[1];
  if(v&&+v!=PAGE_V&&sessionStorage.tbpv!=v){sessionStorage.tbpv=v;location.reload()}}).catch(()=>{});
 if(AWAY)(function(){
@@ -777,6 +777,9 @@ function go(){tab(location.hash.slice(1)||(location.pathname=='/manage'?'setting
 (function(){const m=$('start');
  if(location.pathname=='/manage'||location.hostname=='192.168.4.1'){m.remove();go();return}
  if(AWAY)go();
- $('sHome').onclick=()=>{if(AWAY){location.href='http://tradebox.local/';return}m.remove();go()};
- $('sAway').onclick=()=>{if(AWAY){m.remove();return}m.remove();go();rlPair(1)}})();
+ // like an app icon: a button darkens while it's pressed, and a quick tap still shows it for a moment before going in
+ const tap=(b,f)=>{b.onpointerdown=()=>b.classList.add('press');b.onpointercancel=b.onpointerleave=()=>b.classList.remove('press');
+  b.onclick=()=>{b.classList.add('press');setTimeout(()=>{b.classList.remove('press');f()},130)}};
+ tap($('sHome'),()=>{if(AWAY){location.href='http://tradebox.local/';return}m.remove();go()});
+ tap($('sAway'),()=>{if(AWAY){m.remove();return}m.remove();go();rlPair(1)})})();
 </script></body></html>
