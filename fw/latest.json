@@ -1,8 +1,8 @@
 {
- "build": 1001,
- "name": "10.1",
- "notes": "v10.1: the start menu shows first, and the new logo everywhere",
- "size": 1719040,
- "sha256": "f62df57206a171fecc493b52d7a25e172634d53db85b2c9d3399a9be26919588",
- "sig": "MEUCIHAS8ePVDpl9PWPlpw4+/apZd2ngMOBKsOPgdQzvQjRXAiEA0Uy7jtDb4qqIMsv/bxESQkuuOdg18ueqp2Fn0hKVmP0="
+ "build": 1002,
+ "name": "10.2",
+ "notes": "v10.2: the start menu shows on set-up devices too",
+ "size": 1719088,
+ "sha256": "7fece8422f53d2b02e758737a5e540bbd1db7f251851e0fed63f416aacc34ecb",
+ "sig": "MEYCIQD+L5ZHu6hCLUvizmb/UkbUhLqlZhC2HmJqYa6AW6g9dwIhANce9UIHo2Z958OR2tiEsfYzSLMi41lTsXV9IW1W2KFX"
 }
