@@ -1,8 +1,8 @@
 {
  "build": 1009,
  "name": "10.9",
- "notes": "v10.9: New look for the Bright robot (grey body, mint face, jointed arms, boots) and a yellow notepad",
- "size": 1729184,
- "sha256": "d317edb3ba545a73491b1fe4a398cb8a60d96e5a9b809e7480279ff9bc768e1c",
- "sig": "MEQCIEkHVU8PBp8q+S4697aIFJMuO2hu3SnIsdOet7LbrOz1AiAJ8nhRL0X+IkEc5KK+AW1w3wVanH02tccMAjRMKkikRg=="
+ "notes": "v10.9: New look for the robot (grey body, mint face, jointed arms, boots), now the default and the logo everywhere; yellow notepad",
+ "size": 1729248,
+ "sha256": "eb3aee747173c1f69d1d14eadb065c85a1f5ea139b418d09d1009c61992184d7",
+ "sig": "MEUCIQD2ALqVcIP5htiML1jbdHt3qo8grMz9XdpwD1dVDIYM/gIgHy4BxaRzl9f23dxm3OH4sAxYL/iwdVfghmqrWKUYRGo="
 }
