@@ -12,6 +12,10 @@ button{font:600 14px system-ui,sans-serif;padding:8px 13px;border-radius:8px;bor
 button.x{background:none;color:#ef6b6b;font-size:20px;padding:0 8px}button.go{background:#2f6fde;color:#fff;font-size:16px;padding:12px 20px}
 button:disabled{opacity:.5}.dim{color:#8a8d93;font-size:13px}.bad{color:#f5a623}.lby{color:#22c55e;font-weight:600}.lsl{color:#ef4444;font-weight:600}.hit{color:#4cd964;font-weight:700}
 #bar{position:sticky;bottom:0;background:#111;padding:12px 0;border-top:1px solid #26282d;display:flex;gap:12px;align-items:center;margin-top:20px}
+#start{position:fixed;inset:0;z-index:40;background:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+#start img{width:112px;height:112px;border-radius:24px}#start h1{margin:4px 0 18px;font-size:30px;letter-spacing:.5px}
+#start button{width:min(320px,86vw);padding:16px;border-radius:14px;font-size:19px;font-weight:600;text-align:left;display:block}
+#start button small{display:block;font-weight:400;font-size:13.5px;color:#8a8d93;margin-top:4px}#start button.here{border:2px solid #3b82f6}
 #tabs{position:sticky;top:0;z-index:2;background:#111;display:flex;gap:6px;padding:8px 0;border-bottom:1px solid #26282d;overflow-x:auto}
 #tabs button{background:none;color:#aaa;white-space:nowrap}#tabs button.on{background:#2f6fde;color:#fff}
 #t_screen{text-align:center}
@@ -35,6 +39,9 @@ label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#
 #pinbox .pt{font-size:18px;font-weight:600;color:#fff}#pinbox input{font-size:26px;letter-spacing:.35em;text-align:center;width:100%}
 #away{background:#1b2a3d;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:13px}#away a{color:#7fb0ff}
 </style></head><body>
+<div id=start style=display:none><img src=apple-touch-icon.png?v=2 alt=""><h1>Trade Box</h1>
+<button id=sHome>At home<small>On your Wi-Fi: everything, settings too</small></button>
+<button id=sAway>Away<small>From anywhere: view only</small></button></div>
 <div id=tabs><button data-t=screen>Screen</button><button data-t=own>What you own</button><button data-t=alerts>Watch &amp; alerts</button><button data-t=settings>Settings</button><button id=lock title="Forget the PIN in this browser" style="margin-left:auto;display:none">&#128274; Lock</button></div>
 <section id=t_screen><canvas id=c width=320 height=240></canvas><br>
 <div class=dim id=tchint style="margin:6px auto 0;max-width:640px;font-size:12px">Touch the picture like a touch screen: tap a row for details, tap the top for the timeframe, swipe left / right for screens, up / down for pages, hold for the hold action.</div>
@@ -759,6 +766,12 @@ function play(id,vol){if(!AC||!TU||!TU.t[id])return;const t0=AC.currentTime+0.05
    o.frequency.value=fr;e.gain.setValueAtTime(a*g,st);e.gain.setTargetAtTime(0,st,len/1000/4/(1+p*k));
    e.gain.setValueAtTime(a*g*Math.exp(-4*(1+p*k)),end-0.01);e.gain.linearRampToValueAtTime(0,end);
    o.connect(e).connect(AC.destination);o.start(st);o.stop(end+0.02)})}}
-tab(location.hash.slice(1)||(location.pathname=='/manage'?'settings':'screen'));
-load();
+function go(){tab(location.hash.slice(1)||(location.pathname=='/manage'?'settings':'screen'));load()}
+// ---- The start menu: the logo, then At home (tradebox.local) or Away (the page on the web). Skipped for /manage,
+// the box's own setup Wi-Fi and a set-up link.
+(function(){const m=$('start');
+ if(location.pathname=='/manage'||location.hostname=='192.168.4.1'||location.hash.startsWith('#pair')){m.remove();go();return}
+ m.style.display='flex';$(AWAY?'sAway':'sHome').classList.add('here');if(AWAY)go();
+ $('sHome').onclick=()=>{if(AWAY){location.href='http://tradebox.local/';return}m.remove();go()};
+ $('sAway').onclick=()=>{if(AWAY){m.remove();return}m.remove();go();rlPair(1)}})();
 </script></body></html>
