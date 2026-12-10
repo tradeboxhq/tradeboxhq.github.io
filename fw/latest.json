@@ -1,8 +1,8 @@
 {
- "build": 996,
- "name": "9.96",
- "notes": "Holiday colors for the market label",
- "size": 1717488,
- "sha256": "6436b1910bceffaf675c13628300086c3904f59e4db9c084af7b2cb29a4a4693",
- "sig": "MEYCIQCu3S7EFq4mjUn2l9qK0DOgMojv/PdjTtGxXRwHxjq14AIhANPwesfdT4N80n7Uva5p/18Is2CGHRuAS/JevXMF1BGj"
+ "build": 997,
+ "name": "9.97",
+ "notes": "2-second chart scan; the tip dot shows each move's color",
+ "size": 1717568,
+ "sha256": "4fbe99e039e48ffee2f4757432e7a6a7a022c88f4b44ab20a1439a7b16160ba9",
+ "sig": "MEYCIQD8GxtV6NWC75kyT6Z23jqQIf1mzcOY8ExZHDSfM8+CiAIhAIAj0wiwZn9RkdBz0KZjB4ARhdKlP7FKmnpIiFXgCkOG"
 }
