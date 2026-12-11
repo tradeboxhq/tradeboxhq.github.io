@@ -1,8 +1,8 @@
 {
- "build": 1014,
- "name": "10.14",
- "notes": "v10.14: The robot looks worried on red days and holds his notepad in his hands; Schwab fees now count",
- "size": 1734384,
- "sha256": "90a1ea7b51e443f16ad6d51d08946780259c1b3474bf12e4c1aafd30f651a691",
- "sig": "MEUCIC6aZb3odwFUWJ3cSXFNUpckyCsM/k+d5xBejfBd0UBXAiEAr5kJn/sgGDA4hB+ZCf5ZWuv98G85ENnPFXq+JXRXWpI="
+ "build": 1015,
+ "name": "10.15",
+ "notes": "v10.15: The robot takes notes on a clipboard, and his writing arm moves with the pencil",
+ "size": 1734288,
+ "sha256": "91ee74db10c9c90585ba79679546125623429036a858c8f62c206eed56a195ae",
+ "sig": "MEQCIFFkKIkRlniCsRC6dNQGIUdKNU0RueRur9fZk6G7l54PAiAmgZyzRmCFcMYyDDpk9BUkXHf+oDLmAeGosCzI1OAihQ=="
 }
