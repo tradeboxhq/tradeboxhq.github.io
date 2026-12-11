@@ -140,7 +140,7 @@ const $=i=>document.getElementById(i);
 const AWAY=location.protocol!='http:'||location.hostname=='localhost';   // (localhost: testing on a computer)
 // A saved icon can keep an old copy of the away page for a while: ask the web for the page each time, and if it's
 // a newer one (make_viewer.py writes the build into PAGE_V), reload once so the new copy shows.
-const PAGE_V=1017;
+const PAGE_V=1018;
 if(AWAY&&location.protocol=='https:')fetch(location.pathname,{cache:'no-cache'}).then(r=>r.text()).then(t=>{const v=(t.match(/PAGE_V=(\d+)/)||[])[1];
  if(v&&+v!=PAGE_V&&sessionStorage.tbpv!=v){sessionStorage.tbpv=v;location.reload()}}).catch(()=>{});
 if(AWAY)(function(){
@@ -784,6 +784,9 @@ function go(){tab(location.hash.slice(1)||(location.pathname=='/manage'?'setting
  const back=()=>{if(sessionStorage.tbFrom&&history.length>1){sessionStorage.removeItem('tbFrom');history.back();return true}return false};
  let on=false;const enter=()=>{m.style.display='none';if(!on){on=true;go()}};
  if(skip)enter();else if(AWAY){on=true;go()}
+ // came back to this page from the other side (the Back step above): it was left on its menu, so open straight in
+ const nv=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(nv&&nv.type=='back_forward')enter();
+ addEventListener('pageshow',e=>{if(e.persisted)enter()});
  $('tmenu').onclick=()=>{m.style.display='flex';window.scrollTo(0,0)};   // the Menu tab: back to At home / Away
  // like an app icon: a button darkens while it's pressed, and a quick tap still shows it for a moment before going in
  const tap=(b,f)=>{b.onpointerdown=()=>b.classList.add('press');b.onpointercancel=b.onpointerleave=()=>b.classList.remove('press');

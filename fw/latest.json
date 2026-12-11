@@ -1,8 +1,8 @@
 {
- "build": 1017,
- "name": "10.17",
- "notes": "Robot a third bigger, faces the way he walks, pink worried screen; alert bells on Stocks and Crypto rows",
- "size": 1736704,
- "sha256": "be0012dbc91c129e1ffe05e3f8348515ecc30a4a0ca8faa50d7b1e439fe701c6",
- "sig": "MEQCIExnbpkoeeJ4UiQ4eciv/D3Q5j+N6pqr6Ix0sirz6WlVAiAX18z5iXhDWZ7ehYzVP5PJw9u8R2zO3wdLvH4OyJs4eQ=="
+ "build": 1018,
+ "name": "10.18",
+ "notes": "One tap to switch between At home and Away",
+ "size": 1736992,
+ "sha256": "df91fba90ed1f228bc753e707f9ad509f66db05118ed3fe8e533e450f9da43a9",
+ "sig": "MEYCIQDxUhcWVYtGEmyTm7mXH/lQhi9/ewuCRqh/vJDsSvBXYgIhALB1Z7x8N59Dcn0jSJDIIx4KqWWaVje/P/5LVlKJKMzd"
 }
