@@ -1,8 +1,8 @@
 {
- "build": 1015,
- "name": "10.15",
- "notes": "v10.15: The robot takes notes on a clipboard, and his writing arm moves with the pencil",
- "size": 1734304,
- "sha256": "32e4c9bd366f1210f7b9c17aa83c776d1096f22dce86b214f0f7059c7b8036c0",
- "sig": "MEUCICcOXZjgsdF1gO96fmvBulq8r/u3VtH0xmgBCvoOSG2RAiEAlTaVBdOJBRw3iiDAsSBv5b0xZpwYiA6aDgq2uh98em8="
+ "build": 1016,
+ "name": "10.16",
+ "notes": "v10.16: The robot walks side-on, turned the way he's going",
+ "size": 1735712,
+ "sha256": "e35e083417437799ec7daf921ea4cba9d4404c12f9adbf528c55b6b0e5d65ea6",
+ "sig": "MEUCIQDd8dkJvRIR5yCwGbd7dR1KE5AWxb+9A9Q5LEURRBhkgAIgBaF92q17+6kmLaaGmTMlBDLnVJuRHMAXizJogGzmf5g="
 }
