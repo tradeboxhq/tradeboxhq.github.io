@@ -1,8 +1,8 @@
 {
- "build": 1019,
- "name": "10.19",
- "notes": "Robot colors named Classic (grey, the default) and Dark",
- "size": 1736992,
- "sha256": "3c9211aaf373cc42ceacf4d10ba6a95d002e51a1e95d91aca8815631d29e7ae4",
- "sig": "MEUCIEJQUjbN6H4Cn4k4yhHPNfbXegcEPhr+UdC5/wCq0SpAAiEA/T0eq2RL9oDBKfKYO6fxtiZtHkug/EwskYixZtXteiA="
+ "build": 1020,
+ "name": "10.20",
+ "notes": "No start menu: the away app opens straight in, Local / Settings button",
+ "size": 1734688,
+ "sha256": "e7717149699480109da9e8a07eb827dda7735bc0c98f06dfc16baebe6278099e",
+ "sig": "MEQCIDMSMgbiEAMV5nXQO1UJK4Y46skMxYvja3Z3JbclEzS0AiAIZc0gmi2fIVH0NnBOncWRdevntsTLD7o1oojBIYn80A=="
 }
