@@ -1,8 +1,8 @@
 {
- "build": 1020,
- "name": "10.20",
- "notes": "No start menu: the away app opens straight in, Local / Settings button",
- "size": 1734688,
- "sha256": "e7717149699480109da9e8a07eb827dda7735bc0c98f06dfc16baebe6278099e",
- "sig": "MEQCIDMSMgbiEAMV5nXQO1UJK4Y46skMxYvja3Z3JbclEzS0AiAIZc0gmi2fIVH0NnBOncWRdevntsTLD7o1oojBIYn80A=="
+ "build": 1021,
+ "name": "10.21",
+ "notes": "Robot writes over the whole clipboard page; same home spot on every page",
+ "size": 1734768,
+ "sha256": "56cd99bdaf09602e70dd7af0e061b1713bda7d2b41f2d41a77194c2f21a346ca",
+ "sig": "MEUCIDbY7gnjhYinTrctcoNxCjgQur4nQHl9xqCMO1MB2GpnAiEAweEhbt2VXBZgJC1HbROVcDZPbmhzx3yQHfHrutGLoe4="
 }
