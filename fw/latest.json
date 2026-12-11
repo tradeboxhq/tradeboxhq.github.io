@@ -1,8 +1,8 @@
 {
- "build": 1012,
- "name": "10.12",
- "notes": "v10.12: On details the robot comes in head first at a random open spot (from the bottom, or sideways out of a wall); the loading ring is back in the top bar",
- "size": 1730064,
- "sha256": "fe15a3f88fbb60214632b011cc397bdcfdd82e9c97e7c4cdb4a0616e5aed2253",
- "sig": "MEYCIQCdJvvGPPExO2jHaJh7KIufbpKOTtb5JsxZFhtqsfHM6AIhAI9kvIm7pKbLaU5tnGPT9a6ClBsCpPbGA2nQIsYz5rQ5"
+ "build": 1013,
+ "name": "10.13",
+ "notes": "v10.13: Coinbase fees now count in your buys and sells, and SOLD counts every sell ever",
+ "size": 1733216,
+ "sha256": "1c5c7ce204ce7ed20a82f8a7863544e090e7009fb5eb74d55156f3fd4c3dc3ed",
+ "sig": "MEYCIQDbOlZeWy+U+njN14KFsJl33pIimz83R4uxUE9g9cnsogIhAOGVlfLvgHDjHef5xtT87eBVsyLk1Z+A4XrzKbnev2uc"
 }
