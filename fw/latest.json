@@ -1,8 +1,8 @@
 {
- "build": 1013,
- "name": "10.13",
- "notes": "v10.13: Coinbase fees now count in your buys and sells, and SOLD counts every sell ever",
- "size": 1733216,
- "sha256": "1c5c7ce204ce7ed20a82f8a7863544e090e7009fb5eb74d55156f3fd4c3dc3ed",
- "sig": "MEYCIQDbOlZeWy+U+njN14KFsJl33pIimz83R4uxUE9g9cnsogIhAOGVlfLvgHDjHef5xtT87eBVsyLk1Z+A4XrzKbnev2uc"
+ "build": 1014,
+ "name": "10.14",
+ "notes": "v10.14: The robot looks worried on red days (down 1% or more), and Schwab fees now count",
+ "size": 1734016,
+ "sha256": "e6f9069bb598b0c8501cd1d1f19bb7b8299682772f616ae5fa3d546b265c5988",
+ "sig": "MEYCIQC0xU8XAh20krylYFewCb3u0o0r4ljrBejqdMpgs7HpigIhALlc2HbHj/4kLsuaaqPftJAHxcCcufJCjgfL0ilLPYP+"
 }
