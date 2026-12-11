@@ -1,8 +1,8 @@
 {
  "build": 1014,
  "name": "10.14",
- "notes": "v10.14: The robot looks worried on red days (down 1% or more), and Schwab fees now count",
- "size": 1734016,
- "sha256": "e6f9069bb598b0c8501cd1d1f19bb7b8299682772f616ae5fa3d546b265c5988",
- "sig": "MEYCIQC0xU8XAh20krylYFewCb3u0o0r4ljrBejqdMpgs7HpigIhALlc2HbHj/4kLsuaaqPftJAHxcCcufJCjgfL0ilLPYP+"
+ "notes": "v10.14: The robot looks worried on red days and holds his notepad in his hands; Schwab fees now count",
+ "size": 1734384,
+ "sha256": "90a1ea7b51e443f16ad6d51d08946780259c1b3474bf12e4c1aafd30f651a691",
+ "sig": "MEUCIC6aZb3odwFUWJ3cSXFNUpckyCsM/k+d5xBejfBd0UBXAiEAr5kJn/sgGDA4hB+ZCf5ZWuv98G85ENnPFXq+JXRXWpI="
 }
