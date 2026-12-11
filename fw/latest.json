@@ -1,8 +1,8 @@
 {
- "build": 1018,
- "name": "10.18",
- "notes": "One tap to switch between At home and Away",
+ "build": 1019,
+ "name": "10.19",
+ "notes": "Robot colors named Classic (grey, the default) and Dark",
  "size": 1736992,
- "sha256": "df91fba90ed1f228bc753e707f9ad509f66db05118ed3fe8e533e450f9da43a9",
- "sig": "MEYCIQDxUhcWVYtGEmyTm7mXH/lQhi9/ewuCRqh/vJDsSvBXYgIhALB1Z7x8N59Dcn0jSJDIIx4KqWWaVje/P/5LVlKJKMzd"
+ "sha256": "3c9211aaf373cc42ceacf4d10ba6a95d002e51a1e95d91aca8815631d29e7ae4",
+ "sig": "MEUCIEJQUjbN6H4Cn4k4yhHPNfbXegcEPhr+UdC5/wCq0SpAAiEA/T0eq2RL9oDBKfKYO6fxtiZtHkug/EwskYixZtXteiA="
 }
