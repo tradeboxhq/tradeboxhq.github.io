@@ -1,8 +1,8 @@
 {
- "build": 1021,
- "name": "10.21",
- "notes": "Robot writes over the whole clipboard page; same home spot on every page",
- "size": 1734768,
- "sha256": "56cd99bdaf09602e70dd7af0e061b1713bda7d2b41f2d41a77194c2f21a346ca",
- "sig": "MEUCIDbY7gnjhYinTrctcoNxCjgQur4nQHl9xqCMO1MB2GpnAiEAweEhbt2VXBZgJC1HbROVcDZPbmhzx3yQHfHrutGLoe4="
+ "build": 1022,
+ "name": "10.22",
+ "notes": "Clipboard centered; writing arm bends at a low elbow",
+ "size": 1734960,
+ "sha256": "f8dbc3f4e4fef6a38218ef362d2b238ccbde6d834c98467b02f0597df5682f4f",
+ "sig": "MEYCIQDG8W/+3jvgINipLFUoY5wPg833/Z6aZAS7CwEQi+v7BAIhAIB6ZGauIwJeLnMuWV7z/fsCIhRBxQbR79Fz2K4VwgvR"
 }
