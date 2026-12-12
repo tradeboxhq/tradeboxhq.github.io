@@ -1,8 +1,8 @@
 {
- "build": 1024,
- "name": "10.24",
- "notes": "Robot personality: new faces, reacts to taps, rings the bells, holiday hats; start menu back in the app",
- "size": 1746496,
- "sha256": "3896ca93840c99cb2a984d3c341bbe24d633edfc3311c0e898aa25bcbd004f42",
- "sig": "MEUCIQCK8vj/B3t7aKBawKH+jfy6kjFuLgCh0DKRwvtxgeuPSAIgaKyMEpFSZgRHJBdwv3tiiukDvnsekSUv5ykAPIWpaNc="
+ "build": 1025,
+ "name": "10.25",
+ "notes": "Live prices: every trade from Coinbase and Finnhub, on screen within a second or two",
+ "size": 1765008,
+ "sha256": "559bd8fc0d5da6067bcd067c92c2f12bb183da4eae3385293945bb1d47f867aa",
+ "sig": "MEUCIQCsu1xNMmytoSGJvUkBuj2BOaV99yJK2lfTz27+e9dZ2gIgARd8PH5wrLUN4M52dpqfUUNmb0nK+3bBLGRaZThE+34="
 }

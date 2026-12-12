@@ -88,9 +88,9 @@ label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#
 </div>
 <div class=card>
 <div class=row><b class=grow>Live prices</b></div>
-<div class="row dim">Free prices about every minute, no Twelve Data credits. Twelve Data (key under Connections) still prices whatever these don't cover.</div>
+<div class="row dim">Free live prices: every trade within a second or two, no Twelve Data credits. Twelve Data (key under Connections) still prices whatever these don't cover.</div>
 <div id=g_cb></div>
-<div class=row><label class=grow>Finnhub API key <span class=dim>(optional: live stock prices every minute + extras)</span><br><input id=k_fh maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label></div>
+<div class=row><label class=grow>Finnhub API key <span class=dim>(optional: live stock prices, every trade while the market is open + extras)</span><br><input id=k_fh maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label></div>
 <div class=row><label class=grow>CoinGecko demo key <span class=dim>(coins Coinbase doesn't list, rank, all-time high)</span><br><input id=k_cg maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label></div>
 <div id=g_gecko></div>
 <div class=row><label class=grow>Alpaca key ID <span class=dim>(backup stock prices)</span><br><input id=k_apid maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label><label class=grow>Alpaca secret<br><input id=k_apsec maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label></div>
@@ -141,7 +141,7 @@ const $=i=>document.getElementById(i);
 const AWAY=location.protocol!='http:'||location.hostname=='localhost';   // (localhost: testing on a computer)
 // A saved icon can keep an old copy of the away page for a while: ask the web for the page each time, and if it's
 // a newer one (make_viewer.py writes the build into PAGE_V), reload once so the new copy shows.
-const PAGE_V=1024;
+const PAGE_V=1025;
 if(AWAY&&location.protocol=='https:')fetch(location.pathname,{cache:'no-cache'}).then(r=>r.text()).then(t=>{const v=(t.match(/PAGE_V=(\d+)/)||[])[1];
  if(v&&+v!=PAGE_V&&sessionStorage.tbpv!=v){sessionStorage.tbpv=v;location.reload()}}).catch(()=>{});
 if(AWAY)(function(){
