@@ -1,8 +1,8 @@
 {
- "build": 1115,
- "name": "11.15",
- "notes": "Details pages: owned and alerts lines stay, only extra details scroll; robot centred in the top bar",
- "size": 1803088,
- "sha256": "6c6da0701e9add251163fd7649a1cd27ca15e6ba76bf538cd232503f4e6fe03a",
- "sig": "MEUCIQCxSNNAPvVv0cS1oROL86vYMOK2mte7UyKi2zlb7wwN1wIgVZVxA88ti/ISPAdZ0ENQTKraZUPlbgziZBqaZ8Am7Bw="
+ "build": 1116,
+ "name": "11.16",
+ "notes": "Tap PORTFOLIO for a portfolio details page; the map shows the way in under PORTFOLIO",
+ "size": 1804704,
+ "sha256": "385840f9bc79399f2a5fb731819ab3b69787ba4d17182f2e733ec2c9fb75d7dc",
+ "sig": "MEYCIQC0xcZpl0JzL2ylddKyDQsBL+u7a1uiL1yJ7RH8EKUvNgIhALtVTwbY8M7WY+bumiC1s9m6WggTCoHOzkWstGEwzrsZ"
 }
