@@ -1,8 +1,8 @@
 {
- "build": 1109,
- "name": "11.9",
- "notes": "The robot's mood follows the page he's on, and he has new jobs: polishing, pushing, climbing and sliding the chart, sitting on a ledge.",
- "size": 1784864,
- "sha256": "95387b120aedf9571fb89e067893eb7c87c87cf4b67ab10673925bcce9e08bd2",
- "sig": "MEUCICzWMNhwLlClcnPyjCb8Cbf0pbAwnyPHPR58YVQo5DhwAiEAqBpV2dXXLdqIEoSWA0rJ7GBvvBVf2P1NcE7zImjRGks="
+ "build": 1110,
+ "name": "11.10",
+ "notes": "10 readings a second, 1D one point per pixel, smarter robot walking, whole lists scroll",
+ "size": 1786368,
+ "sha256": "c3a943ea0319941b3ab4a3482663ab920b85afc7bce14508fdd7e51c58316132",
+ "sig": "MEQCIEOJSiYhaLLBZw9FpO4VbLf5Loky9p61ncLkzK4woO+HAiAizaamnaZBO5k5Ab74/5qsMggmRB3WjQUkwetWfuL1Mg=="
 }
