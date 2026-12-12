@@ -1,8 +1,8 @@
 {
- "build": 1110,
- "name": "11.10",
- "notes": "10 readings a second, 1D one point per pixel, smarter robot walking, whole lists scroll",
- "size": 1786368,
- "sha256": "c3a943ea0319941b3ab4a3482663ab920b85afc7bce14508fdd7e51c58316132",
- "sig": "MEQCIEOJSiYhaLLBZw9FpO4VbLf5Loky9p61ncLkzK4woO+HAiAizaamnaZBO5k5Ab74/5qsMggmRB3WjQUkwetWfuL1Mg=="
+ "build": 1111,
+ "name": "11.11",
+ "notes": "If a live stream drops, prices on screen are looked up every 2 s until it's back",
+ "size": 1796368,
+ "sha256": "04cc93f146950321b85be680b211105430fc05984d129c66dd9b6ec06eb7bf19",
+ "sig": "MEYCIQCRyuSnFwp1PuxTUdy7CXA6WThF7QcecvBqtUde69NjUwIhAPaPnfPFwWjqq6R+Vn88pADGtKx8Q+z1c23bBnJgXBOV"
 }
