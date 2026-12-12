@@ -141,7 +141,7 @@ const $=i=>document.getElementById(i);
 const AWAY=location.protocol!='http:'||location.hostname=='localhost';   // (localhost: testing on a computer)
 // A saved icon can keep an old copy of the away page for a while: ask the web for the page each time, and if it's
 // a newer one (make_viewer.py writes the build into PAGE_V), reload once so the new copy shows.
-const PAGE_V=1100;
+const PAGE_V=1101;
 if(AWAY&&location.protocol=='https:')fetch(location.pathname,{cache:'no-cache'}).then(r=>r.text()).then(t=>{const v=(t.match(/PAGE_V=(\d+)/)||[])[1];
  if(v&&+v!=PAGE_V&&sessionStorage.tbpv!=v){sessionStorage.tbpv=v;location.reload()}}).catch(()=>{});
 if(AWAY)(function(){
@@ -532,7 +532,7 @@ async function eraseAll(){if(prompt('This erases everything on the box. Type ERA
  try{$('msg').className='dim';$('msg').textContent=await send('/erase',{confirm:'ERASE'});dirty=false}catch(e){$('msg').textContent=e.message}}
 // ---- Display & buttons: [setting, label, kind (b on/off, s menu, n number, t ticker, act button, show screens), options, help]
 let U=null,ut=0;
-const ACTS=['Nothing','Next row (then next screen)','Next screen','Previous screen','Details','Timeframe 1D / 1W / 1M / 1Y','Screen on / off','Rotating mode on / off'];
+const ACTS=['Nothing','Next row (then next screen)','Next screen','Previous screen','Details','Timeframe 1m / 15m / 1H / 1D / 1W / 1M / 1Y','Screen on / off','Rotating mode on / off'];
 const ANIM=['aSlide','aDraw','aBlip','aTimer','aRoll','aFlash','aBells','aPopup','aMarket','aConfetti','aSpin','mascot'];
 const hrs=[...Array(24).keys()].map(h=>[h,(h<10?'0':'')+h+':00']);
 const mins=(a,z)=>a.map(m=>[m,m?m+' min':z]);

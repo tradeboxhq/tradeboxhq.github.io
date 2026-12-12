@@ -1,8 +1,8 @@
 {
- "build": 1100,
- "name": "11.0",
- "notes": "Live prices finished: 4 updates a second, cents under $1,000 everywhere, calmer flashes",
- "size": 1765424,
- "sha256": "fd8443dc7042b92e2c585b5e38e2a5b8d9fc89d478e4b49dfe57f1c7f5dc8b88",
- "sig": "MEYCIQD/3Pz7XtRTDELCaDucAzTJRqAxSHW9QN95tdplqcjLzQIhAMbOeD4zcx8zdJt2GvhETM/UrJaUBuxND1QVpgqSFBIg"
+ "build": 1101,
+ "name": "11.1",
+ "notes": "1m / 15m / 1H timeframes; holding shares with one decimal",
+ "size": 1768576,
+ "sha256": "59078a7b276eed2a4391517891e7693ae56ca545c30db9ef69c0738cb3bea6e8",
+ "sig": "MEYCIQDGZMhWTcr19C36MPKAE3j/JL1YGww8zfnzz6GkkWWobwIhAKLAD5mlDHDdYmBj41CIoZYuSBThoL5BR3RnFvOaM8VE"
 }
