@@ -46,8 +46,8 @@ label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#
 <div id=tabs><button data-t=screen>Screen</button><button data-t=own>What you own</button><button data-t=alerts>Watch &amp; alerts</button><button data-t=settings>Settings</button><button id=lock title="Forget the PIN in this browser" style="margin-left:auto;display:none">&#128274; Lock</button></div>
 <section id=t_screen><canvas id=c width=320 height=240></canvas><br>
 <div class=dim id=tchint style="margin:6px auto 0;max-width:640px;font-size:12px">Touch the picture like a touch screen: tap a row for details, tap the top for the timeframe, swipe left / right for screens, up / down for pages, hold for the hold action.</div>
-<div class=padl>The box's button</div><div class=pad><button onclick="P('/press?t=s')" title="Next row">Press</button><button onclick="P('/press?t=d')" title="Details">Double</button><button onclick="P('/press?t=t')" title="Timeframe">Triple</button><button onclick="P('/press?t=l')" title="Screen on / off">Hold</button><button onclick="P('/press?t=h')">Hold 3 s</button></div>
-<div class=padl>Go to</div><div class=pad><button onclick='b(0)'>Watch</button><button onclick='b(1)'>Stocks</button><button onclick='b(2)'>Crypto</button><button onclick='b(3)'>Alerts</button></div>
+<div class=padl>The box's button</div><div class=pad id=bb></div>
+<div class=padl>Go to</div><div class=pad id=bg></div>
 <div class=pad style="grid-template-columns:auto;justify-content:center;margin-top:14px"><button id=sb onclick='snd()'>&#128264; Sound here: off</button></div>
 <p id=s class=dim>connecting...</p></section>
 <div id=savehint class=dim style="margin-top:10px">Changes apply when you press Save at the bottom: the box restarts (about 20 s). Each save uses roughly 10-20 API credits, so make several changes at once.</div>
@@ -141,7 +141,7 @@ const $=i=>document.getElementById(i);
 const AWAY=location.protocol!='http:'||location.hostname=='localhost';   // (localhost: testing on a computer)
 // A saved icon can keep an old copy of the away page for a while: ask the web for the page each time, and if it's
 // a newer one (make_viewer.py writes the build into PAGE_V), reload once so the new copy shows.
-const PAGE_V=1113;
+const PAGE_V=1114;
 if(AWAY&&location.protocol=='https:')fetch(location.pathname,{cache:'no-cache'}).then(r=>r.text()).then(t=>{const v=(t.match(/PAGE_V=(\d+)/)||[])[1];
  if(v&&+v!=PAGE_V&&sessionStorage.tbpv!=v){sessionStorage.tbpv=v;location.reload()}}).catch(()=>{});
 if(AWAY)(function(){
@@ -676,7 +676,13 @@ function uiRow([k,label,kind,o,help]){
   r.querySelectorAll('input').forEach(x=>x.onchange=()=>{const i=+x.dataset.i;U.show[i]=x.checked;if(!U.show.some(b=>b)){U.show[i]=x.checked=true;return alert('Keep at least one screen')}uiSave()})}
  if(!help)return [r];
  const d=document.createElement('div');d.className='row dim';d.id='h_'+k;d.textContent=typeof help=='function'?help():help;return [r,d]}
-function uiDraw(){const R=$('ui');R.innerHTML='';
+// v11.14: the box's button as it's set up now (each press shows what it does; a touch screen's button only holds),
+// and Go to in the order of the screens: PORTFOLIO (with STOCKS | CRYPTO inside), WATCH, ALERTS
+function boxBtns(){const u=U||{},a=u.act||[0,0,0,0,0],K=[['s','Press'],['d','Double'],['t','Triple'],['l','Hold'],['h','Hold 3 s']];
+ $('bb').innerHTML=K.map(([k,n],i)=>(u.touch?i==3:a[i])?'<button onclick=\"P(\'/press?t='+k+'\')\">'+n+'<small style=\"display:block;font-size:11px;opacity:.7\">'+(u.touch?'Screen on / off':ACTS[a[i]].replace(/ \(.*\)$/,'').replace(/^Timeframe .*/,'Timeframe'))+'</small></button>':'').join('');
+ const sh=u.show||[1,1,1,1],G=[[4,'Portfolio'],[1,'Stocks'],[2,'Crypto'],[0,'Watch'],[3,'Alerts']];
+ $('bg').innerHTML=G.filter(([v])=>v==4||sh[v]).map(([v,n])=>'<button onclick=\'b('+v+')\'>'+n+'</button>').join('')}
+function uiDraw(){if(AWAY)['bb','bg'].forEach(i=>{$(i).style.display=$(i).previousElementSibling.style.display='none'});else boxBtns();const R=$('ui');R.innerHTML='';
  UIG.forEach(([t,items,extra])=>{const c=document.createElement('div');c.className='card';
   c.append(el('<b class=grow>'+t+'</b>'+(extra||'')));items.forEach(it=>c.append(...uiRow(it)));R.append(c)});
  for(const g in PLACE){const p=$(g);p.innerHTML='';PLACE[g].forEach(it=>p.append(...uiRow(it)))}foot()}

@@ -1,8 +1,8 @@
 {
- "build": 1113,
- "name": "11.13",
- "notes": "Account syncs count fees as really paid (Binance.US, Gemini, Alpaca); Schwab reads older trades; readable Memorial Day tag",
- "size": 1802032,
- "sha256": "c3495a1561e36fd4400e5534efabe9b66c3140693bc999f1c95591c54e05fec1",
- "sig": "MEQCIEXoo/AK4qSdVYcdUn5sLkX/eeUZoJlCV68ChvV8KnVkAiBIhp/g6PiIJ5PxPjdVVfUE5I9EpDKJVFo3Tki8+rHuxw=="
+ "build": 1114,
+ "name": "11.14",
+ "notes": "Web app Screen tab buttons match the box; no wrap-around swipe on the main map",
+ "size": 1802624,
+ "sha256": "5a50db9effd08f4114658427a6894d84a79763c9c1b6aaabcee1944fa78a0e25",
+ "sig": "MEUCIFJaWjSiGen4eBbkG0Sk0NTsXovndGqPGpUFyfb3POSNAiEAzxXc6viy8Tf8XWiHzNc3famFUqCsmaOCRLuKh+Llvvo="
 }
