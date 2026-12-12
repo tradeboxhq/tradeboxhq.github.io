@@ -1,8 +1,8 @@
 {
- "build": 1026,
- "name": "10.26",
- "notes": "Holdings worth under $1 (leftovers after a sale) no longer get a row",
- "size": 1765248,
- "sha256": "b36474f6066d6456e647247a308d066cc9c3c3fbede34bc6699fdee0c8cac4c8",
- "sig": "MEYCIQCvqYZvRcuA12QWOszsyarsUtjJ3hkujTB0HlYDPpYYEgIhAIpD8BCdl4wVkK6DVuUyLz1QO+3NtaMs6vhmTdKHiBZo"
+ "build": 1100,
+ "name": "11.0",
+ "notes": "Live prices finished: 4 updates a second, cents under $1,000 everywhere, calmer flashes",
+ "size": 1765424,
+ "sha256": "fd8443dc7042b92e2c585b5e38e2a5b8d9fc89d478e4b49dfe57f1c7f5dc8b88",
+ "sig": "MEYCIQD/3Pz7XtRTDELCaDucAzTJRqAxSHW9QN95tdplqcjLzQIhAMbOeD4zcx8zdJt2GvhETM/UrJaUBuxND1QVpgqSFBIg"
 }
