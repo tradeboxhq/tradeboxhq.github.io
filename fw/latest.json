@@ -1,8 +1,8 @@
 {
- "build": 1104,
- "name": "11.4",
- "notes": "Converting a coin counts as selling it, at the value Coinbase recorded.",
- "size": 1771008,
- "sha256": "b101e39c8888bfe98d779868b9d410fe3416c41dc4990246c9e14f22e93560a2",
- "sig": "MEUCIFSJcKtFZze6IggGyYxReDRR0vwvEJFTTLbOVGytAmkUAiEA/hQKdEH6NmKo2KqbQAlMxE9iVGDuO0j7EHpJ8lSFZa4="
+ "build": 1105,
+ "name": "11.5",
+ "notes": "The settings page stays current while it's open.",
+ "size": 1771552,
+ "sha256": "bff8e9f1a6d666daae472ec04a18f03ac64fe1b18b44b40f72dd595c7331effa",
+ "sig": "MEUCIQCvBb2WK5QX88g5hXJ/mCyuNBfoWpY/EEgraM0kHbfaugIgaUlzFCjK9ITqPuM490ynpsxhz23txuRwenMKz1QmfxE="
 }
