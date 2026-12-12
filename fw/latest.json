@@ -1,8 +1,8 @@
 {
- "build": 1108,
- "name": "11.8",
- "notes": "Profit pages keep the totals at the top and scroll your trades under them; Crypto is the left column after hours.",
- "size": 1777392,
- "sha256": "37f5e8d2e64f31effc6ca54b43fb681cd1ed7e110b476f8e45cacca435d007b6",
- "sig": "MEYCIQCwxkmo3J8tm9s9ErAon9ZxZqdKldt1IZF2lW23AI62EgIhAN0eGZ+Ujgt28eJ41ikXAJ9cKKaInEb8tQe2lYWpBgvU"
+ "build": 1109,
+ "name": "11.9",
+ "notes": "The robot's mood follows the page he's on, and he has new jobs: polishing, pushing, climbing and sliding the chart, sitting on a ledge.",
+ "size": 1784864,
+ "sha256": "95387b120aedf9571fb89e067893eb7c87c87cf4b67ab10673925bcce9e08bd2",
+ "sig": "MEUCICzWMNhwLlClcnPyjCb8Cbf0pbAwnyPHPR58YVQo5DhwAiEAqBpV2dXXLdqIEoSWA0rJ7GBvvBVf2P1NcE7zImjRGks="
 }
