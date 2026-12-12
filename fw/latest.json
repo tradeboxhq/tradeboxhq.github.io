@@ -1,8 +1,8 @@
 {
- "build": 1102,
- "name": "11.2",
- "notes": "The robot casts a soft shadow on the ground.",
- "size": 1769216,
- "sha256": "bab3bfa93a8771743d3902e56234c7c8bdf0b972ad50acba9c69ba1d05ea6554",
- "sig": "MEUCIDgX7mbLKwa7248Kh0nKEoXdcW0cXaf7MGvaCoBOpwj9AiEAxn/DraQVVBPbeos8oVM/LYbCrrnLg5WRhIpWanVDE6I="
+ "build": 1103,
+ "name": "11.3",
+ "notes": "Tap the robot on details pages, full details titles, coins first on the watchlist after hours.",
+ "size": 1770352,
+ "sha256": "03b752b249154d61094e24cafee2e7c14bec1b5fd2b22c34c8bdb81b9721e266",
+ "sig": "MEQCIGkgszqsghyVd31PThdlVKynw2HrmyXrmPJ3Y8Hm/vXMAiB0/EovUR785ZMMcR2A/VR3qjX04aBo0WYujZ3FS1PoCA=="
 }
