@@ -1,8 +1,8 @@
 {
- "build": 1112,
- "name": "11.12",
- "notes": "Away view: prices every second, less data, a monthly data guard; fixes a restart while viewing from away",
- "size": 1799760,
- "sha256": "c2f3b04861ca50b038baa06af0c352212a9abc062e446ed5eb4552efcf3e9fa9",
- "sig": "MEUCIQDEhYxMh90JJIFw1ZYYVxKyGuvwAz8dVUblOXVbLW8FzQIgcNKHDMB+zTmKwgHGhAlSqMtptRNUYn8ZHffLZVP/qmk="
+ "build": 1113,
+ "name": "11.13",
+ "notes": "Account syncs count fees as really paid (Binance.US, Gemini, Alpaca); Schwab reads older trades; readable Memorial Day tag",
+ "size": 1802032,
+ "sha256": "c3495a1561e36fd4400e5534efabe9b66c3140693bc999f1c95591c54e05fec1",
+ "sig": "MEQCIEXoo/AK4qSdVYcdUn5sLkX/eeUZoJlCV68ChvV8KnVkAiBIhp/g6PiIJ5PxPjdVVfUE5I9EpDKJVFo3Tki8+rHuxw=="
 }
