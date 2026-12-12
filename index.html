@@ -141,7 +141,7 @@ const $=i=>document.getElementById(i);
 const AWAY=location.protocol!='http:'||location.hostname=='localhost';   // (localhost: testing on a computer)
 // A saved icon can keep an old copy of the away page for a while: ask the web for the page each time, and if it's
 // a newer one (make_viewer.py writes the build into PAGE_V), reload once so the new copy shows.
-const PAGE_V=1111;
+const PAGE_V=1112;
 if(AWAY&&location.protocol=='https:')fetch(location.pathname,{cache:'no-cache'}).then(r=>r.text()).then(t=>{const v=(t.match(/PAGE_V=(\d+)/)||[])[1];
  if(v&&+v!=PAGE_V&&sessionStorage.tbpv!=v){sessionStorage.tbpv=v;location.reload()}}).catch(()=>{});
 if(AWAY)(function(){
@@ -171,12 +171,13 @@ if(AWAY)(function(){
   ws.onclose=()=>{clearInterval(pT);status();setTimeout(open,5000)}}
  function got(t,p){
   if((t&0xF0)==0x20){if(p[1]){say('The relay refused the login: set this device up again from tradebox.local.');ws.onclose=null;ws.close();return}
-   send(0x82,[0,1,...str(T('s')),0,...str(T('f')),0]);ping();clearInterval(pT);
+   send(0x82,[0,1,...str(T('s')),0,...str(T('f')),0,...str(T('p')),0]);ping();clearInterval(pT);
    pT=setInterval(()=>{send(0xC0,[]);if(!document.hidden)ping()},30000);status()}
   else if((t&0xF0)==0x30){const tl=(p[0]<<8)|p[1],tp=new TextDecoder().decode(p.slice(2,2+tl)),d=p.slice(2+tl+((t&6)?2:0));
    if(d.length<28)return;
    crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12),additionalData:E.encode(tp)},key,d.slice(12)).then(x=>{x=new Uint8Array(x);
     if(tp==T('s')){snap=JSON.parse(new TextDecoder().decode(x));status();waits.s.splice(0).forEach(f=>f());if(!first&&typeof load=='function')load();first=false}
+    else if(tp==T('p')){const j=JSON.parse(new TextDecoder().decode(x));if(snap&&j.px){Object.assign(snap.px,j.px);snap.away=j.t;if(C&&C.px&&!first){Object.assign(C.px,j.px);try{draw()}catch(e){}}status()}}
     else if(tp==T('f')){const y=frameIn(x);if(y){fr=y;frSeq++;waits.f.splice(0).forEach(f=>f())}}}).catch(()=>{if(tp==T('s'))say('Can\'t unlock the data: the box has a new key. Set this device up again from tradebox.local.')})}}
  // color screen: whole pictures ('c') and changed rows ('d') are put together here; the page gets whole ones ('i')
  let cW=0,cH=0,cHd=null,cI=null,cSeq=-1;
@@ -208,6 +209,7 @@ function homeTip(){if(AWAY)return;let b=$('away');const app=INAPP,r=C.relay||{};
 // ---- Settings > View from anywhere
 function rlDraw(){const r=C.relay||{};$('rh').value=r.host||'';$('ru').value=r.user||'';$('rp').value='';$('rp').placeholder=r.pl?'(saved, '+r.pl+' characters)':'';
  $('rs').textContent=!r.host?'Off.':r.up?'Connected'+(r.ago>=0?', last sent '+(r.ago<90?r.ago+' s':Math.round(r.ago/60)+' min')+' ago':'')+(r.watch?'. Someone is viewing from away now.':'.'):'Not connected: '+(r.msg||'trying')+'.';
+ if(r.host&&r.mbMax)$('rs').textContent+=' This month: about '+(r.mb||0)+' MB of the free '+r.mbMax+' MB'+(r.guard==2?' (nearly used up: the away view sends very little until the 1st).':r.guard==1?' (over 80 %: the away view is slowed down until the 1st).':'.');
  $('rpair').style.display=r.host?'':'none'}
 function fwDraw(){const f=C.fw||{};$('fwv').textContent='This box runs v'+(f.name||'?');$('fwr').textContent=f.msg||''}
 async function fwCheck(){$('fwr').textContent='Checking...';try{const r=await fetch('/update/check',{cache:'no-store'});const j=await r.json();

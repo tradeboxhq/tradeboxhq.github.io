@@ -1,8 +1,8 @@
 {
- "build": 1111,
- "name": "11.11",
- "notes": "If a live stream drops, prices on screen are looked up every 2 s until it's back",
- "size": 1796368,
- "sha256": "04cc93f146950321b85be680b211105430fc05984d129c66dd9b6ec06eb7bf19",
- "sig": "MEYCIQCRyuSnFwp1PuxTUdy7CXA6WThF7QcecvBqtUde69NjUwIhAPaPnfPFwWjqq6R+Vn88pADGtKx8Q+z1c23bBnJgXBOV"
+ "build": 1112,
+ "name": "11.12",
+ "notes": "Away view: prices every second, less data, a monthly data guard; fixes a restart while viewing from away",
+ "size": 1799760,
+ "sha256": "c2f3b04861ca50b038baa06af0c352212a9abc062e446ed5eb4552efcf3e9fa9",
+ "sig": "MEUCIQDEhYxMh90JJIFw1ZYYVxKyGuvwAz8dVUblOXVbLW8FzQIgcNKHDMB+zTmKwgHGhAlSqMtptRNUYn8ZHffLZVP/qmk="
 }
