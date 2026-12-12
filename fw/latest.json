@@ -1,8 +1,8 @@
 {
- "build": 1105,
- "name": "11.5",
- "notes": "The settings page stays current while it's open.",
- "size": 1771552,
- "sha256": "bff8e9f1a6d666daae472ec04a18f03ac64fe1b18b44b40f72dd595c7331effa",
- "sig": "MEUCIQCvBb2WK5QX88g5hXJ/mCyuNBfoWpY/EEgraM0kHbfaugIgaUlzFCjK9ITqPuM490ynpsxhz23txuRwenMKz1QmfxE="
+ "build": 1106,
+ "name": "11.6",
+ "notes": "Sold rows go after a day, realized / unrealized, a profit / loss page, 1D line on short charts, robot fixes.",
+ "size": 1774896,
+ "sha256": "e82932d59ecb2ca9d7cc8176e764fd031df6f7bb92b3aaeb2a2f3d3365746fdc",
+ "sig": "MEUCID1qEGGynL74op9yiNRCFFZwA+EzFWvBIenNjFayWpzgAiEA34xgTy5Ry/+4bwL1w7opVtGV/hzSoW39pOAa29cqgHU="
 }
