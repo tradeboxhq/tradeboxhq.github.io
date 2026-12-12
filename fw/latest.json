@@ -1,8 +1,8 @@
 {
- "build": 1114,
- "name": "11.14",
- "notes": "Web app Screen tab buttons match the box; no wrap-around swipe on the main map",
- "size": 1802624,
- "sha256": "5a50db9effd08f4114658427a6894d84a79763c9c1b6aaabcee1944fa78a0e25",
- "sig": "MEUCIFJaWjSiGen4eBbkG0Sk0NTsXovndGqPGpUFyfb3POSNAiEAzxXc6viy8Tf8XWiHzNc3famFUqCsmaOCRLuKh+Llvvo="
+ "build": 1115,
+ "name": "11.15",
+ "notes": "Details pages: owned and alerts lines stay, only extra details scroll; robot centred in the top bar",
+ "size": 1803088,
+ "sha256": "6c6da0701e9add251163fd7649a1cd27ca15e6ba76bf538cd232503f4e6fe03a",
+ "sig": "MEUCIQCxSNNAPvVv0cS1oROL86vYMOK2mte7UyKi2zlb7wwN1wIgVZVxA88ti/ISPAdZ0ENQTKraZUPlbgziZBqaZ8Am7Bw="
 }
