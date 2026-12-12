@@ -1,8 +1,8 @@
 {
- "build": 1106,
- "name": "11.6",
- "notes": "Sold rows go after a day, realized / unrealized, a profit / loss page, 1D line on short charts, robot fixes.",
- "size": 1774896,
- "sha256": "e82932d59ecb2ca9d7cc8176e764fd031df6f7bb92b3aaeb2a2f3d3365746fdc",
- "sig": "MEUCID1qEGGynL74op9yiNRCFFZwA+EzFWvBIenNjFayWpzgAiEA34xgTy5Ry/+4bwL1w7opVtGV/hzSoW39pOAa29cqgHU="
+ "build": 1107,
+ "name": "11.7",
+ "notes": "A PORTFOLIO screen with everything together; swipe in to Stocks and Crypto; profit cards on the front pages.",
+ "size": 1776752,
+ "sha256": "370b383ee5451027c93de83518b9c1d2e3c65ce5dab97b096bfc4441c024cab1",
+ "sig": "MEUCICdWqd6WOGuuTR0ZQxj1nY7hDfhW6XJeVBO9AUCXlPY4AiEA6IJFenrks4yxDANIeZFcYlrBB/Isk4wkNnelbD6ZIQg="
 }
