@@ -1,8 +1,8 @@
 {
- "build": 1025,
- "name": "10.25",
- "notes": "Live prices: every trade from Coinbase and Finnhub, on screen within a second or two",
- "size": 1765008,
- "sha256": "559bd8fc0d5da6067bcd067c92c2f12bb183da4eae3385293945bb1d47f867aa",
- "sig": "MEUCIQCsu1xNMmytoSGJvUkBuj2BOaV99yJK2lfTz27+e9dZ2gIgARd8PH5wrLUN4M52dpqfUUNmb0nK+3bBLGRaZThE+34="
+ "build": 1026,
+ "name": "10.26",
+ "notes": "Holdings worth under $1 (leftovers after a sale) no longer get a row",
+ "size": 1765248,
+ "sha256": "b36474f6066d6456e647247a308d066cc9c3c3fbede34bc6699fdee0c8cac4c8",
+ "sig": "MEYCIQCvqYZvRcuA12QWOszsyarsUtjJ3hkujTB0HlYDPpYYEgIhAIpD8BCdl4wVkK6DVuUyLz1QO+3NtaMs6vhmTdKHiBZo"
 }
