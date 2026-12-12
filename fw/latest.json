@@ -1,8 +1,8 @@
 {
- "build": 1103,
- "name": "11.3",
- "notes": "Tap the robot on details pages, full details titles, coins first on the watchlist after hours.",
- "size": 1770352,
- "sha256": "03b752b249154d61094e24cafee2e7c14bec1b5fd2b22c34c8bdb81b9721e266",
- "sig": "MEQCIGkgszqsghyVd31PThdlVKynw2HrmyXrmPJ3Y8Hm/vXMAiB0/EovUR785ZMMcR2A/VR3qjX04aBo0WYujZ3FS1PoCA=="
+ "build": 1104,
+ "name": "11.4",
+ "notes": "Converting a coin counts as selling it, at the value Coinbase recorded.",
+ "size": 1771008,
+ "sha256": "b101e39c8888bfe98d779868b9d410fe3416c41dc4990246c9e14f22e93560a2",
+ "sig": "MEUCIFSJcKtFZze6IggGyYxReDRR0vwvEJFTTLbOVGytAmkUAiEA/hQKdEH6NmKo2KqbQAlMxE9iVGDuO0j7EHpJ8lSFZa4="
 }
