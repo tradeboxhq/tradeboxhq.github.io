@@ -34,8 +34,16 @@ label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#
 #pinbox form{background:#191b1f;border:1px solid #2c2f36;border-radius:14px;padding:22px 24px;width:270px;text-align:center;display:flex;flex-direction:column;gap:12px}
 #pinbox .pt{font-size:18px;font-weight:600;color:#fff}#pinbox input{font-size:26px;letter-spacing:.35em;text-align:center;width:100%}
 #away{background:#1b2a3d;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:13px}#away a{color:#7fb0ff}
+#start{position:fixed;inset:0;z-index:40;background:#111;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+#start img{width:112px;height:112px;border-radius:24px}#start h1{margin:4px 0 18px;font-size:30px;letter-spacing:.5px}
+#start button{width:min(320px,86vw);padding:16px;border-radius:14px;font-size:19px;font-weight:600;text-align:left;display:block}
+#start button small{display:block;font-weight:400;font-size:13.5px;color:#8a8d93;margin-top:4px}#start button{outline:none;-webkit-tap-highlight-color:transparent;transition:background .1s}#start button.press{background:#1b1d22}
 </style></head><body>
-<div id=tabs><button id=tmenu>Menu</button><button data-t=screen>Screen</button><button data-t=own>What you own</button><button data-t=alerts>Watch &amp; alerts</button><button data-t=settings>Settings</button><button id=lock title="Forget the PIN in this browser" style="margin-left:auto;display:none">&#128274; Lock</button></div>
+<div id=start><img src=tb-logo.png?v=7 alt=""><h1>Trade Box</h1>
+<button id=sHome>At home<small>On your Wi-Fi: everything, settings too</small></button>
+<button id=sAway>Away<small>From anywhere: view only</small></button></div>
+<script>if(location.protocol!='http:'||location.hostname=='localhost')document.getElementById('start').style.display='flex'</script>
+<div id=tabs><button data-t=screen>Screen</button><button data-t=own>What you own</button><button data-t=alerts>Watch &amp; alerts</button><button data-t=settings>Settings</button><button id=lock title="Forget the PIN in this browser" style="margin-left:auto;display:none">&#128274; Lock</button></div>
 <section id=t_screen><canvas id=c width=320 height=240></canvas><br>
 <div class=dim id=tchint style="margin:6px auto 0;max-width:640px;font-size:12px">Touch the picture like a touch screen: tap a row for details, tap the top for the timeframe, swipe left / right for screens, up / down for pages, hold for the hold action.</div>
 <div class=padl>The box's button</div><div class=pad><button onclick="P('/press?t=s')" title="Next row">Press</button><button onclick="P('/press?t=d')" title="Details">Double</button><button onclick="P('/press?t=t')" title="Timeframe">Triple</button><button onclick="P('/press?t=l')" title="Screen on / off">Hold</button><button onclick="P('/press?t=h')">Hold 3 s</button></div>
@@ -133,7 +141,7 @@ const $=i=>document.getElementById(i);
 const AWAY=location.protocol!='http:'||location.hostname=='localhost';   // (localhost: testing on a computer)
 // A saved icon can keep an old copy of the away page for a while: ask the web for the page each time, and if it's
 // a newer one (make_viewer.py writes the build into PAGE_V), reload once so the new copy shows.
-const PAGE_V=1023;
+const PAGE_V=1024;
 if(AWAY&&location.protocol=='https:')fetch(location.pathname,{cache:'no-cache'}).then(r=>r.text()).then(t=>{const v=(t.match(/PAGE_V=(\d+)/)||[])[1];
  if(v&&+v!=PAGE_V&&sessionStorage.tbpv!=v){sessionStorage.tbpv=v;location.reload()}}).catch(()=>{});
 if(AWAY)(function(){
@@ -153,7 +161,7 @@ if(AWAY)(function(){
  const T=c=>'tb/'+R.i+'/'+c;
  const ping=()=>send(0x30,[...str(T('w')),49]);
  function status(){const a=snap?Math.round((Date.now()/1000-snap.away)/60):null;
-  say('Away view (view only)'+(snap?' &middot; updated '+(a<1?'just now':a+' min ago'):'')+(ws&&ws.readyState==1?'':' &middot; connecting...')+' &middot; <a href="http://tradebox.local/#settings">Change settings (home Wi-Fi)</a>')}
+  say('Away view (view only)'+(snap?' &middot; updated '+(a<1?'just now':a+' min ago'):'')+(ws&&ws.readyState==1?'':' &middot; connecting...'))}   // (v10.24: no link out to tradebox.local: Away stays Away)
  async function open(){if(!key){try{key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(R.k),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt'])}catch(e){say('This browser can\'t unlock the data (it needs a secure https page).');return}}
   ws=new WebSocket('wss://'+R.h+':'+(R.w||8084)+'/mqtt','mqtt');ws.binaryType='arraybuffer';buf=new Uint8Array(0);status();
   ws.onopen=()=>send(0x10,[...str('MQTT'),4,0xC2,0,60,...str('tbv-'+Math.random().toString(36).slice(2,10)),...str(R.u),...str(R.p)]);
@@ -189,7 +197,7 @@ if(AWAY)(function(){
    if(!fr)return new Response(new Uint8Array(0),{headers:{'X-Seq':'w','X-Fmt':'i'}});lastF=frSeq;
    const q=new DataView(fr.buffer).getUint32(0,true);return new Response(fr.slice(6),{headers:{'X-Seq':q+(fr[4]?'d':''),'X-Fmt':'i'}})}
   return new Response('View only: change things at home on tradebox.local.',{status:403})};
- open()})();
+ window.awayOpen=open})();   // (connects once Away is picked on the start menu: not while you sit on the menu)
 // ---- On tradebox.local: point to the away page, the one to save (tradebox.local only works on the home Wi-Fi)
 function homeTip(){if(AWAY)return;let b=$('away');const app=INAPP,r=C.relay||{};
  const show=r.host?(app||!localStorage.tbpaired):app;
@@ -766,12 +774,15 @@ function play(id,vol){if(!AC||!TU||!TU.t[id])return;const t0=AC.currentTime+0.05
    e.gain.setValueAtTime(a*g*Math.exp(-4*(1+p*k)),end-0.01);e.gain.linearRampToValueAtTime(0,end);
    o.connect(e).connect(AC.destination);o.start(st);o.stop(end+0.02)})}}
 function go(){tab(location.hash.slice(1)||(location.pathname=='/manage'?'settings':'screen'));load()}
-// ---- No start menu (v10.20). The away page is the app: it opens straight in, and its first tab button takes you
-// out to the local page (tradebox.local) in the browser, for everything else and the settings. The local page has
-// no way back: you leave it (close it) and you're back in the app, so it's plain you're on a separate web page.
-(function(){const b=$('tmenu');
- if(!AWAY){b.remove();go();return}
- b.innerHTML='Local / Settings &#8599;';b.title='Opens tradebox.local in the browser (only on your home Wi-Fi)';
- b.onclick=()=>{const L='http://tradebox.local/';if(!window.open(L,'_blank'))location.href=L};
- go()})();
+// ---- The start menu (v10.24). The app (the away page) opens on it, and it's one way: At home opens tradebox.local
+// as its own page on top (the menu waits underneath: close that page and you're back on the menu), Away goes into
+// the away view for good. Neither side has a way back to the menu (open the app again for it). tradebox.local
+// itself opens straight in.
+(function(){const m=$('start');
+ if(!AWAY){m.remove();go();return}
+ // like an app icon: a button darkens while it's pressed, and a quick tap still shows it for a moment
+ const tap=(b,f,now)=>{b.onpointerdown=()=>b.classList.add('press');b.onpointercancel=b.onpointerleave=()=>b.classList.remove('press');
+  b.onclick=()=>{b.classList.add('press');if(now)f();setTimeout(()=>{b.classList.remove('press');if(!now)f()},130)}};
+ tap($('sHome'),()=>{const L='http://tradebox.local/';if(!window.open(L,'_blank'))location.href=L},true);   // (opened right in the tap)
+ tap($('sAway'),()=>{m.remove();if(window.awayOpen)awayOpen();go()})})();
 </script></body></html>

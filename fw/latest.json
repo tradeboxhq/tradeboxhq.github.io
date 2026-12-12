@@ -1,8 +1,8 @@
 {
- "build": 1023,
- "name": "10.23",
- "notes": "Review fixes: charts never stuck on loading, faster history, bells swing on Stocks/Crypto rows",
- "size": 1735424,
- "sha256": "787b266d3b108b6817a448798e1e09c80f1c4f9dd4591a929fa0285504713722",
- "sig": "MEYCIQCf5AfotacO3j0gjohFBjYIo7hNewf1Krx6xywhRHLWrwIhAOukFJbEZwtkNNjeHgiI5xgTJ5EhNDNnMuUc18h5yTaK"
+ "build": 1024,
+ "name": "10.24",
+ "notes": "Robot personality: new faces, reacts to taps, rings the bells, holiday hats; start menu back in the app",
+ "size": 1746496,
+ "sha256": "3896ca93840c99cb2a984d3c341bbe24d633edfc3311c0e898aa25bcbd004f42",
+ "sig": "MEUCIQCK8vj/B3t7aKBawKH+jfy6kjFuLgCh0DKRwvtxgeuPSAIgaKyMEpFSZgRHJBdwv3tiiukDvnsekSUv5ykAPIWpaNc="
 }
