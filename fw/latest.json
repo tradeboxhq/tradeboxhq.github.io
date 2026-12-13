@@ -1,8 +1,8 @@
 {
- "build": 1117,
- "name": "11.17",
- "notes": "Smoother, many fixes, alert orange only for alerts, robot: new faces, even boots, sweat drop, antenna flop, night doze; split map square",
- "size": 1808624,
- "sha256": "593fd8dd978a3450b571a610ccbb7221ec39172b0bd700fa2ace8239c9cd7001",
- "sig": "MEQCIGignE77Zjs+o14zPJGHrzZIUFJSev4lbCMcdpG+azBhAiAK061vtocNL89OnRDbbxL1GW4E78jY+ab9Vz3N8ye4jQ=="
+ "build": 1118,
+ "name": "11.18",
+ "notes": "Away opens the away view as its own page on top, like At home",
+ "size": 1808976,
+ "sha256": "f085241ac3bf4a6a6e187898eb66963c07a9d0d8fc6ec422e2e37c5ff439bd76",
+ "sig": "MEUCIQDuV72hAWEcLO2sIDjFbzuqCsPWssu6Q02fSfpeurCwaAIgPvvBB4bUcXX4eLJ2K/g78MOaitcRCbQO9uG27/RGAG8="
 }
