@@ -1,8 +1,8 @@
 {
- "build": 1123,
- "name": "11.23",
- "notes": "Inside STOCKS / CRYPTO: the same screen map as outside, your page lit blue",
- "size": 1811216,
- "sha256": "ecbad3dc5ee536d222225744728384a04bb4b82ef1b4aa989b047b9688174862",
- "sig": "MEUCIGQcG6WxIpPEDEhcYXm2VgVGtpGwLLsqMZ60tV5Xzev/AiEAi4f6ljNqCdkILisZO7kKjBmQzxMusoR12d+v/cchw3o="
+ "build": 1124,
+ "name": "11.24",
+ "notes": "Fix: a details page's timeframe chip changes the timeframe instead of closing the page",
+ "size": 1811328,
+ "sha256": "d4451ab0481482b6ee029bea6e351a865e400775e5dd3d8f143f5a5e96f3e251",
+ "sig": "MEUCIGVSaAZGPVNhj6+mdyJ2UPPcb4EN/GPtvq8/5ZFCPtjzAiEAjPRfqglS30T6ANv/d6QWgy5I/lAgyFj/hbkDTMYTXLU="
 }
