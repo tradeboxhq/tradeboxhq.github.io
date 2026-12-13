@@ -1,8 +1,8 @@
 {
- "build": 1118,
- "name": "11.18",
- "notes": "Away opens the away view as its own page on top, like At home",
- "size": 1808976,
- "sha256": "f085241ac3bf4a6a6e187898eb66963c07a9d0d8fc6ec422e2e37c5ff439bd76",
- "sig": "MEUCIQDuV72hAWEcLO2sIDjFbzuqCsPWssu6Q02fSfpeurCwaAIgPvvBB4bUcXX4eLJ2K/g78MOaitcRCbQO9uG27/RGAG8="
+ "build": 1119,
+ "name": "11.19",
+ "notes": "Screen map: a thin line per STOCKS / CRYPTO page under PORTFOLIO",
+ "size": 1809120,
+ "sha256": "8a92b7159fe0905568bd1cbf4cfc16ec22288b5c46efa31896e53da9249638bc",
+ "sig": "MEQCIEFmcIBkwYDOZqEHEQXOjswZVieV7IgJ8s/8B9b/pUKwAiA2uA7c96l8u56wjoSDoxooBE5TugWL1n/QOIf9zlgazA=="
 }
