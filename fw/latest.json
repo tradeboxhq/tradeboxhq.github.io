@@ -1,8 +1,8 @@
 {
  "build": 1124,
  "name": "11.24",
- "notes": "Fix: a details page's timeframe chip changes the timeframe; row dots all the time (coins green)",
- "size": 1811376,
- "sha256": "3d5fdc763802a3f4d5b6fe8329ddf11929f45f7d13165a2cac6024b1d31c9ddf",
- "sig": "MEUCIDXBLyfR6XDgzV0/FTRWU7AdASCMRnR51uUyjpzvYoE1AiEAjUnNrv3xFN4zHJImUQoVu73euhXf0wHwhbMSHCykFA4="
+ "notes": "Fix: details-page timeframe chip; row dots all the time (coins green); WATCH rows say you own",
+ "size": 1811312,
+ "sha256": "823060af93df68b8698df58f372bb372ff6333dc2d9b133a20f98960f80e0ee5",
+ "sig": "MEUCIFa0gPw7k8qVDQTtEmW147gk/Ub58Jqna/8w8RZy686zAiEAsmSEZ2LQ8lniYLYv1frleznPmKW6J0oC0FhyKsMFmPk="
 }
