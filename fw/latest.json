@@ -1,8 +1,8 @@
 {
- "build": 1124,
- "name": "11.24",
- "notes": "Fix: details-page timeframe chip; row dots all the time (coins green); WATCH rows say you own",
+ "build": 1125,
+ "name": "11.25",
+ "notes": "Swipes sideways land on the top of the next screen",
  "size": 1811312,
- "sha256": "823060af93df68b8698df58f372bb372ff6333dc2d9b133a20f98960f80e0ee5",
- "sig": "MEUCIFa0gPw7k8qVDQTtEmW147gk/Ub58Jqna/8w8RZy686zAiEAsmSEZ2LQ8lniYLYv1frleznPmKW6J0oC0FhyKsMFmPk="
+ "sha256": "75e8052b8524cadd3c3e3f162dfb5617493d3c9ed11759d1945780ae91e70458",
+ "sig": "MEUCIQDylO1ln+3gfsmykAJCOcWXiqDBngQKK+svjg0hoU5FewIgXUHwHBJ7Bs5tpnlJEXr3TdZrz97MVNZ9IWokfE8N0Z0="
 }
