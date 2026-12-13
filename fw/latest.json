@@ -1,8 +1,8 @@
 {
- "build": 1120,
- "name": "11.20",
- "notes": "Market hours: a colored border around the clock, dots on stock rows while closed, open / close notes",
- "size": 1810848,
- "sha256": "741308ce04119235a25777e823979dcc6f4eb773c63e8b2776233742e89ee4e3",
- "sig": "MEQCIFM/S2S2IUBm/8wlm2HdSN5cMQbzZ/fetEc6zlSv2cHiAiBf3T9zgjFx/mQO37zvrQp3Cxccop35vUsVvmh2ij90oA=="
+ "build": 1121,
+ "name": "11.21",
+ "notes": "10 times a second: prices, alerts and the away view; finer 15m / 1H charts",
+ "size": 1810976,
+ "sha256": "9c049a5f394c7b19d6ee4bbe7d6173762e40f0a75b69448381fe38b6bb761a68",
+ "sig": "MEUCIQDCgl544M22K23xg7W2Ewbd/Dakfm78ijkLAVyA1Fdc4wIgCMiC8V7nLEDVkPT55e6HydVAsIwHQRv1dVwwYcKPIQY="
 }
