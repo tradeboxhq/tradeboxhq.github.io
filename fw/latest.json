@@ -1,8 +1,8 @@
 {
- "build": 1134,
- "name": "11.34",
- "notes": "Fix: SOLD / HELD amounts on the 7-inch screen",
- "size": 1872592,
- "sha256": "c0a315aa4079dad95394a87d34ae4da9224834f0b3e286d29a96cce14d1c274e",
- "sig": "MEUCIAO1rZrXA8ITl++HpB+KNHvaxK4/Qb8wuDrGzarG67dpAiEAi8oyMZz4QyqrrzlG9PcQAhYFR1IJyD9GWzoNSQMfBcU="
+ "build": 1135,
+ "name": "11.35",
+ "notes": "1H chart: a price every second",
+ "size": 1872496,
+ "sha256": "5ca0d973169a040b91de1db1103360eaa5fbc20855c0c1484638fb7f176bad98",
+ "sig": "MEUCIQCi9+Y+KCOf7mbyHuwukvkUBCOMFnP92H1KmJfjXlJU8AIgV1UGnr6YFyXpVq/VWlXuagGxp90PP6/NtARPqbp62C8="
 }
