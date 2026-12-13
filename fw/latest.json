@@ -1,8 +1,8 @@
 {
- "build": 1129,
- "name": "11.29",
- "notes": "The map stands still",
- "size": 1817504,
- "sha256": "ae20aac5ba01510c547b93dbf0243425010f4ebb3e3addf894aae7be2c5cee2f",
- "sig": "MEUCIQDIBCtlUwcGADg1bRwmnsbd+rW5ZlfrjzIppBAlE9LkdwIgDPO2QeSwdxGl8/CL8aP1+3FG0OpmzHWo6oN9FYbtcHM="
+ "build": 1130,
+ "name": "11.30",
+ "notes": "7-inch preview: the box draws the new 800x480 screen for the 7in preview page; fix for the viewing timer after ~25 days",
+ "size": 1885184,
+ "sha256": "a66fcf560bcb4c84c9601f46b149a39df868daaa7607eac38562177d9602516d",
+ "sig": "MEQCIHKzuTz4WFXGHkfFNxfrGt/IkzAIwkpj2uGbbkE0BqDeAiBLbp4cw/WwYaPQuUvuBjElMPlqKmFk69ZavpmzNTCE6g=="
 }

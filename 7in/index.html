@@ -1,0 +1,169 @@
+<!doctype html><html><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name=theme-color content=#0b0e13><meta name=apple-mobile-web-app-capable content=yes><meta name=mobile-web-app-capable content=yes>
+<meta name=apple-mobile-web-app-status-bar-style content=black>
+<title>Trade Box 7"</title>
+<link rel=apple-touch-icon href=../tb-logo.png?v=8><link rel=icon type=image/png href=../tb-logo.png?v=8>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0b0e13;color:#dde3ea;font:14px system-ui,sans-serif;
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#c{display:block;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none;cursor:pointer;background:#0b0e13}
+#off{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;pointer-events:none}
+#off div{max-width:520px;color:#8a919c;font-size:16px;line-height:1.5}#off b{color:#c8ced6;display:block;font-size:19px;margin-bottom:4px}
+#st{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);max-width:calc(100% - 24px);box-sizing:border-box;
+ background:rgba(15,18,24,.86);border:1px solid #2a303a;border-radius:10px;padding:7px 13px;font-size:13px;color:#b9c0ca;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .4s;pointer-events:none}
+#st a{color:#8ab4ff;pointer-events:auto}#st.wrap{white-space:normal;text-align:center}
+#fs{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));width:34px;height:34px;border-radius:9px;border:1px solid #2a303a;
+ background:rgba(15,18,24,.7);color:#c8ced6;font-size:18px;line-height:1;cursor:pointer;padding:0;transition:opacity .4s;display:none}
+.hide{opacity:0!important}#fs.hide{pointer-events:none}
+.rip{position:fixed;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid rgba(255,255,255,.55);pointer-events:none;animation:rip .35s ease-out forwards}
+@keyframes rip{from{transform:scale(.4);opacity:1}to{transform:scale(1.4);opacity:0}}
+</style></head><body>
+<div id=wrap><canvas id=c width=800 height=480></canvas><div id=off><div><b>The box's screen is off right now</b>Night mode, or a long press on its button. The picture comes back here when the screen is back on.</div></div></div>
+<button id=fs title="Full screen" aria-label="Full screen">&#x26F6;</button>
+<div id=st>Starting...</div>
+<script>
+'use strict';
+// Trade Box 7" preview: the box's 800x480 screen, live, through your own relay (the same pairing as the away page).
+// Touches on the picture go back to the box as taps and swipes in 800x480 coordinates, locked with the same key
+// (AES-256-GCM, topic as AAD), with the time (always rising) so they can't be played again.
+const $=id=>document.getElementById(id),W=800,H=480;
+const CV=$('c'),X=CV.getContext('2d'),IM=X.createImageData(W,H),PX32=new Uint32Array(IM.data.buffer);
+const LE=new Uint8Array(new Uint32Array([1]).buffer)[0]==1;
+
+// ---- Layout: fill the window, keep 5:3, letterbox in the box's background colour
+function fit(){const vw=innerWidth,vh=innerHeight,s=Math.min(vw/W,vh/H);
+ CV.style.width=Math.floor(W*s)+'px';CV.style.height=Math.floor(H*s)+'px'}
+addEventListener('resize',fit);fit();
+function setBg(r,g,b){const c='rgb('+r+','+g+','+b+')';document.documentElement.style.background=document.body.style.background=CV.style.background=c;
+ const m=document.querySelector('meta[name=theme-color]');if(m)m.content=c}
+
+// ---- Status line (hides after a few seconds) and full-screen button
+let stT=null;
+function say(h,keep,wrap){const s=$('st');s.innerHTML=h;s.classList.toggle('wrap',!!wrap);s.classList.remove('hide');$('fs').classList.remove('hide');
+ clearTimeout(stT);if(!keep)stT=setTimeout(()=>{s.classList.add('hide');$('fs').classList.add('hide')},4000)}
+const FSE=document.documentElement,canFs=!!(FSE.requestFullscreen||FSE.webkitRequestFullscreen);
+if(canFs){$('fs').style.display='block';$('fs').onclick=()=>{
+ const on=document.fullscreenElement||document.webkitFullscreenElement;
+ if(on)(document.exitFullscreen||document.webkitExitFullscreen).call(document);else(FSE.requestFullscreen||FSE.webkitRequestFullscreen).call(FSE)}}
+addEventListener('mousemove',()=>{if($('st').classList.contains('hide')){$('fs').classList.remove('hide');clearTimeout(stT);stT=setTimeout(()=>$('fs').classList.add('hide'),2500)}});
+
+// ---- Pairing: same storage and link format as the away page (localStorage.tbrelay, or #pair=... in the address)
+(function(){const m=location.hash.match(/^#pair=([\w-]+)/);
+ if(m){try{const j=JSON.parse(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')));if(j.h&&j.k&&j.i)localStorage.tbrelay=JSON.stringify(j)}catch(e){}}
+ else if(localStorage.tbrelay)history.replaceState(null,'',location.pathname+'#pair='+btoa(localStorage.tbrelay).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''))})();
+let R=null;try{R=localStorage.tbrelay?JSON.parse(localStorage.tbrelay):null}catch(e){}
+
+// ---- Pictures: 4 bytes picture number, 1 byte dark, 'c' (whole, packed) or 'd' (changed rows since <base>).
+// Packed: W, H (2 bytes each), palette size, palette RGB, then runs: (color<<3)|n, n<7 = n+1 pixels, 7 = 8 + next byte.
+let cI=null,cW=0,cH=0,cSeq=-1,pal=null,np=0,dark=false,lastFrameAt=0,frames=0;
+function rleTo(d,i,dst,rows,w){let ri=0,x=0,y=rows?rows[0]:0;const nr=rows?rows.length:dst.length/w;
+ while(i<d.length&&ri<nr){const b=d[i++],c=b>>3;let n=b&7;n=n<7?n+1:8+d[i++];
+  while(n-->0){dst[y*w+x]=c;if(++x==w){x=0;ri++;if(ri>=nr)return;y=rows?rows[ri]:ri}}}}
+function frameIn(x){if(x.length<6)return;const f=x[5],dv=new DataView(x.buffer,x.byteOffset,x.byteLength),q=dv.getUint32(0,true);
+ if(f!=99&&f!=100)return;
+ lastFrameAt=Date.now();
+ if(x[4]){if(!dark){dark=true;showDark()}return}
+ const h=f==99?6:10;if(x.length<h+5)return;
+ const n=x[h+4],e=h+5+n*3,w=x[h]|x[h+1]<<8,hh=x[h+2]|x[h+3]<<8;
+ if(w!=W||hh!=H)return;                             // only the 7" picture belongs here
+ if(f==99){cW=w;cH=hh;cI=new Uint8Array(w*hh);rleTo(x,e,cI,null,w)}
+ else{if(!cI||dv.getUint32(6,true)!=cSeq||w!=cW||hh!=cH)return;const rows=[];
+  for(let y=0;y<hh;y++)if(x[e+(y>>3)]&(1<<(y&7)))rows.push(y);
+  if(rows.length)rleTo(x,e+((hh+7)>>3),cI,rows,w)}
+ cSeq=q;np=n;pal=new Uint32Array(32);
+ for(let k=0;k<32;k++){const o=h+5+k*3,r=k<n?x[o]:0,g=k<n?x[o+1]:0,b=k<n?x[o+2]:0;pal[k]=LE?(255<<24|b<<16|g<<8|r)>>>0:(r<<24|g<<16|b<<8|255)>>>0}
+ if(n>0)setBg(x[h+5],x[h+6],x[h+7]);                // C_BG is palette index 0
+ if(dark){dark=false;$('off').style.display='none'}
+ if(!drawQ){drawQ=true;requestAnimationFrame(paint)}
+ if(!frames++)say('Live')}
+let drawQ=false;
+function paint(){drawQ=false;if(!cI||dark)return;for(let k=0,N=W*H;k<N;k++)PX32[k]=pal[cI[k]&31];X.putImageData(IM,0,0)}
+function showDark(){X.fillStyle='#000';X.fillRect(0,0,W,H);setBg(0,0,0);$('off').style.display='flex';say('The box\'s screen is off')}
+
+// ---- Relay: MQTT 3.1.1 over secure WebSocket, same as the away page
+const E=new TextEncoder(),D=new TextDecoder();
+let ws=null,key=null,buf=new Uint8Array(0),pT=null,up=false;
+const str=t=>{const b=E.encode(t);return[b.length>>8,b.length&255,...b]};
+const vl=n=>{const o=[];do{let d=n%128;n=Math.floor(n/128);if(n)d|=128;o.push(d)}while(n);return o};
+function send(t,body){if(!ws||ws.readyState!=1)return false;const b=body instanceof Uint8Array?body:Uint8Array.from(body),h=[t,...vl(b.length)],o=new Uint8Array(h.length+b.length);
+ o.set(h);o.set(b,h.length);ws.send(o);return true}
+const T=c=>'tb/'+R.i+'/'+c;
+function pub(topic,payload){const t=str(topic),o=new Uint8Array(t.length+payload.length);o.set(t);o.set(payload,t.length);return send(0x30,o)}
+const ping=()=>pub(T('w'),E.encode('7'));             // "watching the 7-inch picture" (the box streams while pinged)
+async function open(){
+ if(!key){try{key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(R.k),c=>c.charCodeAt(0)),'AES-GCM',false,['encrypt','decrypt'])}
+  catch(e){say('This browser can\'t unlock the data (it needs a secure https page).',true,true);return}}
+ say('Connecting to your relay...',true);
+ ws=new WebSocket('wss://'+R.h+':'+(R.w||8084)+'/mqtt','mqtt');ws.binaryType='arraybuffer';buf=new Uint8Array(0);
+ ws.onopen=()=>send(0x10,[...str('MQTT'),4,0xC2,0,60,...str('tb7-'+Math.random().toString(36).slice(2,10)),...str(R.u),...str(R.p)]);
+ ws.onmessage=e=>{const a=new Uint8Array(e.data),b=new Uint8Array(buf.length+a.length);b.set(buf);b.set(a,buf.length);buf=b;
+  for(;;){let n=0,m=1,i=1,c;do{if(i>=buf.length)return;c=buf[i++];n+=(c&127)*m;m*=128}while(c&128);
+   if(buf.length<i+n)return;const t=buf[0],p=buf.slice(i,i+n);buf=buf.slice(i+n);got(t,p)}};
+ ws.onerror=()=>{};
+ ws.onclose=()=>{up=false;clearInterval(pT);say('Connection lost: trying again...',true);setTimeout(open,5000)}}
+function got(t,p){
+ if((t&0xF0)==0x20){if(p[1]){say('The relay refused the login: set this device up again from tradebox.local.',true,true);ws.onclose=null;ws.close();return}
+  up=true;send(0x82,[0,1,...str(T('f7')),0]);ping();clearInterval(pT);
+  pT=setInterval(()=>{send(0xC0,[]);if(!document.hidden)ping()},30000);
+  say(frames?'Live':'Connected: waiting for the box\'s 7" picture...',!frames)}
+ else if((t&0xF0)==0x30){const tl=(p[0]<<8)|p[1],tp=D.decode(p.slice(2,2+tl)),d=p.slice(2+tl+((t&6)?2:0));
+  if(tp!=T('f7')||d.length<28)return;
+  crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12),additionalData:E.encode(tp)},key,d.slice(12))
+   .then(x=>frameIn(new Uint8Array(x)))
+   .catch(()=>say('Can\'t unlock the picture: the box has a new key. Set this device up again from tradebox.local.',true,true))}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&up)ping()});
+setInterval(()=>{if(up&&frames&&!dark&&Date.now()-lastFrameAt>45000)say('No new picture from the box for a while...',true)},15000);
+
+// ---- Touch: taps and swipes, in 800x480 coordinates, sent locked to tb/<id>/t (the box: relayTap / touch7At)
+// Message (must match relayTap in Trade_Box.ino exactly): 12-byte random nonce + 14 bytes locked + 16-byte tag
+// (AES-256-GCM, this box's key, the topic as the extra data). Inside, 14 bytes: 'T', this device's time in ms since
+// 1970 (8 bytes, low byte first; each one later than the last, the box drops anything not newer), the gesture
+// ('t' tap, 'L' / 'R' / 'U' / 'D' swipe: the way the finger moved, as on the box's own page), x and y where the
+// touch started (2 bytes each, low byte first). Holds and double taps aren't sent: from here the box only takes
+// taps and swipes (a double tap is one tap).
+let lastT=0;
+const SWIPE_PX=24,SWIPE_MIN=40,TAP_GAP=300;
+async function sendIn(g,x,y){
+ if(!up||!key){say('Not connected: that touch was not sent');return}
+ const t=Math.max(Date.now(),lastT+1);lastT=t;
+ const m=new Uint8Array(14);m[0]=84;let v=t;for(let i=1;i<=8;i++){m[i]=v%256;v=Math.floor(v/256)}
+ m[9]=g.charCodeAt(0);m[10]=x&255;m[11]=x>>8;m[12]=y&255;m[13]=y>>8;
+ const topic=T('t'),iv=crypto.getRandomValues(new Uint8Array(12));
+ try{const c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:E.encode(topic),tagLength:128},key,m));
+  const p=new Uint8Array(12+c.length);p.set(iv);p.set(c,12);pub(topic,p)}catch(e){say('Could not lock that touch: not sent')}}
+function toBox(e){const r=CV.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+const cl=(v,hi)=>Math.max(0,Math.min(hi,Math.round(v)));
+function ripple(e){const d=document.createElement('div');d.className='rip';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),400)}
+let P=null,lastTap=0;   // P: the touch in progress
+CV.addEventListener('pointerdown',e=>{
+ if(P||(e.pointerType=='mouse'&&e.button!==0))return;
+ const b=toBox(e);if(b.x<0||b.y<0||b.x>=W||b.y>=H)return;
+ e.preventDefault();try{CV.setPointerCapture(e.pointerId)}catch(_){}
+ P={id:e.pointerId,x:b.x,y:b.y,moved:false};
+ ripple(e)});
+CV.addEventListener('pointermove',e=>{if(!P||e.pointerId!=P.id)return;const b=toBox(e);
+ if(!P.moved&&Math.hypot(b.x-P.x,b.y-P.y)>=SWIPE_PX)P.moved=true});
+function end(e,cancel){if(!P||e.pointerId!=P.id)return;const p=P;P=null;if(cancel)return;
+ const b=toBox(e),x=cl(p.x,W-1),y=cl(p.y,H-1),dx=b.x-p.x,dy=b.y-p.y;
+ if(p.moved){
+  if(Math.abs(dx)>=SWIPE_MIN&&Math.abs(dx)>Math.abs(dy))sendIn(dx<0?'L':'R',x,y);
+  else if(Math.abs(dy)>=SWIPE_MIN&&Math.abs(dy)>Math.abs(dx))sendIn(dy<0?'U':'D',x,y);
+  return}
+ const now=performance.now();if(now-lastTap<TAP_GAP)return;lastTap=now;   // a double tap counts once
+ sendIn('t',x,y)}
+CV.addEventListener('pointerup',e=>end(e,false));
+CV.addEventListener('pointercancel',e=>end(e,true));
+CV.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('gesturestart',e=>e.preventDefault());
+// a tap on the letterbox just brings the status line and the full-screen button back
+document.getElementById('wrap').addEventListener('pointerdown',e=>{if(e.target!==CV)say(up?(dark?'The box\'s screen is off':frames?'Live':'Connected: waiting for the box\'s 7" picture...'):'Connecting...')});
+
+// ---- Start
+X.fillStyle='#0b0e13';X.fillRect(0,0,W,H);
+if(!R)say('Not set up on this device yet. At home, on your Wi-Fi: <a href="http://tradebox.local/#settings">open tradebox.local</a> &gt; Settings &gt; View from anywhere &gt; <b>Set up this device</b>, then open this page from the same browser.',true,true);
+else if(!window.crypto||!crypto.subtle)say('This browser can\'t unlock the data (it needs a secure https page).',true,true);
+else open();
+</script></body></html>
