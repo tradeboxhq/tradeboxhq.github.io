@@ -61,7 +61,7 @@ label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#
 <div class=card><div class=row><b>Add a buy or a sell</b></div>
 <div class=row><select id=lx onchange="lxSet()"><option value=0>Buy<option value=1>Sell</select><input id=ls class=s placeholder="VOO or BTC/USD" autocapitalize=characters><span id=ln class=dim></span><input id=lq class=n placeholder=shares inputmode=decimal><input id=lp class=n placeholder="or $ (USD)" inputmode=decimal><label class=dim><span id=lw>bought</span> <input id=ld class=d type=date></label><label class=dim>at <input id=lh class=h maxlength=8 placeholder="16:14" title="24-hour time, like 16:14"></label><label class=dim>: <input id=lsec class=sec type=number min=0 max=59 step=1 inputmode=numeric placeholder=sec title=seconds> <span id=lz>Eastern time</span></label><button onclick="addLot()">Add</button></div>
 <div class="row dim">When you bought it: the date, and the time on a 24-hour clock, the way statements show it (16:14 = 4:14 pm; hours and minutes, then the seconds in the small box if your statement has them). <b>Stocks: Eastern (New York) time. Coins: UTC.</b> Those are each market's own clock; the box's clock setting doesn't change this.. The 1W / 1M / 1Y numbers only count from then; with no date they count from when the box first had the buy. $ paid = the total incl. fees. Leave it empty and the box looks up the market price at that minute instead (fees not included). <b>A sell:</b> the shares or coins you sold and the $ you got after fees; from that minute the charts count the $ you got instead of the shares (a flat line, not a drop), and what's left keeps its average cost (like Coinbase).</div></div>
-<div class=card><div class=row><b class=grow>Import a file</b><input type=file id=csvf accept=".csv,text/csv" onchange="csvPick(this)"></div><div class="row dim">A CSV of your transactions from Vanguard, Fidelity, Schwab, Coinbase or most other brokers (their activity / history page has a Download button). The buys and sells in it are added like ones you typed; ones already here are skipped. Dividends, transfers and cash are left out.</div></div>
+<div class=card><div class=row><b class=grow>Import a file</b><label class=dim title="Tick for a file of stock trades whose layout looks like a crypto one (such as Coinbase stocks): its tickers stay stocks, not coins"><input type=checkbox id=csvstk> These are stocks</label><input type=file id=csvf accept=".csv,text/csv" onchange="csvPick(this)"></div><div class="row dim">A CSV of your transactions from Vanguard, Fidelity, Schwab, Coinbase (crypto or stocks) or most other brokers (their activity / history page has a Download button). The buys and sells in it are added like ones you typed; ones already here are skipped. Dividends, transfers and cash are left out. Fees count: a buy's cost includes its fee and a sell's money is after it (when the file's total leaves the fee out, its fee column is added). For a Coinbase stocks file, tick <b>These are stocks</b> first unless the file says which rows are stocks.</div></div>
 <h2>Connected accounts</h2><div id=accs class=card></div>
 </section><section id=t_alerts>
 <h2>Watchlist</h2><div id=watch class=card></div>
@@ -146,7 +146,7 @@ const $=i=>document.getElementById(i);
 const AWAY=location.protocol!='http:'||location.hostname=='localhost';   // (localhost: testing on a computer)
 // A saved icon can keep an old copy of the away page for a while: ask the web for the page each time, and if it's
 // a newer one (make_viewer.py writes the build into PAGE_V), reload once so the new copy shows.
-const PAGE_V=1132084;
+const PAGE_V=1133559;
 if(AWAY&&location.protocol=='https:')fetch(location.pathname,{cache:'no-cache'}).then(r=>r.text()).then(t=>{const v=(t.match(/PAGE_V=(\d+)/)||[])[1];
  if(v&&+v!=PAGE_V&&sessionStorage.tbpv!=v){sessionStorage.tbpv=v;location.reload()}}).catch(()=>{});
 if(AWAY)(function(){
@@ -386,53 +386,77 @@ function drawAcc(){const R=$('accs');R.innerHTML='';const A=C.acc||{};
   R.append(f);
   if(a.len)f.lastChild.onclick=()=>{if(confirm('Disconnect '+name+'? Its synced buys and sells go away after Save.')){$('ai_'+k).value='-';changed()}};
   f.querySelectorAll('input,textarea').forEach(e=>e.addEventListener('input',changed));
+  if(k=='cb')R.append(el('<label class=grow><input type=checkbox id=cbstk onchange="changed()"'+(a.stk?' checked':'')+'> Also bring in stock trades from Coinbase</label><span class=dim style="font-size:12px">Off: crypto only, as before. On: your Coinbase stock buys and sells (with their fees) sync too, as stocks. If the key can\'t see them, the line above says so; then import the stocks CSV from Coinbase\'s website instead.</span>'));
   if(k=='sw'&&a.len){const s=A.sw||{};R.append(el('<button onclick="swGo()">Sign in to Schwab</button><input id=swurl style="flex:1;min-width:220px" autocomplete=off placeholder="then paste the https://127.0.0.1/?code=... address here"><button onclick="swDone()">Finish</button><span class=dim>'+(s.rta?'signed in '+ago(s.rta)+' (good for 7 days)':'')+'</span>'))}
   R.append(el('<span class=dim style="font-size:12px">'+help+'</span>'))})}
-function accFields(){const o={};let any=false;for(const [k] of ACC){const i=$('ai_'+k),s=$('as_'+k);const id=i?i.value.trim():'',sec=s?s.value.trim():'';if(id||sec){o[k]={id,sec};any=true}}return any?o:false}
+function accFields(){const o={};let any=false;for(const [k] of ACC){const i=$('ai_'+k),s=$('as_'+k);const id=i?i.value.trim():'',sec=s?s.value.trim():'';if(id||sec){o[k]={id,sec};any=true}}const ck=$('cbstk');if(ck&&ck.checked!=!!((C.acc||{}).cb||{}).stk){o.cb=Object.assign(o.cb||{id:'',sec:''},{stk:ck.checked});any=true}return any?o:false}
 function accClear(){for(const [k] of ACC){const i=$('ai_'+k),s=$('as_'+k);if(i)i.value='';if(s)s.value=''}}
 async function syncNow(){try{alert(await send('/acct/sync',{}))}catch(e){alert(e.message)}}
 async function swGo(){try{const r=await fetch('/acct/schwab',{cache:'no-store'});const t=await r.text();if(!r.ok)return alert(t);window.open(t,'_blank')}catch(e){alert(e.message)}}
 async function swDone(){const u=$('swurl').value.trim();if(!u)return alert('Paste the address Schwab sent you to');try{alert(await send('/acct/schwab',{url:u}));$('swurl').value=''}catch(e){alert(e.message)}}
 const accName=k=>(ACC.find(a=>a[0]==['','cb','kr','ge','bn','rh','ap','sw'][k])||[0,'an account'])[1];
-// ---- import a CSV of transactions (Vanguard, Fidelity, Schwab, Coinbase, most brokers): read here in the browser
+// ---- import a CSV of transactions (Vanguard, Fidelity, Schwab, Coinbase crypto and stocks, most brokers): read here in the browser
+// v11.33: fees count like the Coinbase sync: a buy's $ includes its fee, a sell's is after it. A total that already
+// includes them (Net Amount, Coinbase's "Total (inclusive of fees...)") is used as it is; a total that is just
+// price x shares, or no total, gets the fee column(s) added to a buy / taken off a sell. Stock or coin per row (an
+// asset-class column, else the file's layout, else the "These are stocks" box); a reversal row cancels its trade.
 function csvRows(t){const R=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
  if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
  else if(c=='"')q=true;else if(c==','){row.push(f);f=''}
  else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);R.push(row);row=[];f=''}else f+=c}
  if(f||row.length){row.push(f);R.push(row)}return R}
-function csvPick(inp){const fl=inp.files&&inp.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{csvImport(String(rd.result));inp.value=''};rd.readAsText(fl)}
-function csvImport(text){const R=csvRows(text.replace(/^﻿/,''));let hi=-1,h=[];
- for(let i=0;i<R.length&&i<80;i++){const x=R[i].map(v=>v.trim().toLowerCase());if(x.some(v=>/date|timestamp/.test(v))&&x.some(v=>/^(symbol|ticker|asset)$/.test(v))&&x.some(v=>/quantity|shares/.test(v))){hi=i;h=x;break}}
+function csvPick(inp){const fl=inp.files&&inp.files[0];if(!fl)return;const stk=!!($('csvstk')&&$('csvstk').checked);const rd=new FileReader();rd.onload=()=>{csvImport(String(rd.result),stk);inp.value=''};rd.readAsText(fl)}
+function csvImport(text,stk){const R=csvRows(text.replace(/^\ufeff/,''));let hi=-1,h=[];
+ for(let i=0;i<R.length&&i<80;i++){const x=R[i].map(v=>v.trim().toLowerCase());if(x.some(v=>/date|timestamp|^time$|^trade time/.test(v))&&x.some(v=>/^(symbol|ticker|asset|instrument|security|stock|product)$/.test(v))&&x.some(v=>/quantity|shares|^size$|^units$/.test(v))){hi=i;h=x;break}}
  if(hi<0)return alert("Couldn't find the columns in that file (it needs a date, a symbol and a quantity). Download the transactions / activity history as CSV.");
+ const isFee=x=>/fee|commission|spread/.test(x)&&!/incl|excl|before|after|net|currency/.test(x);
  const col=(...res)=>{for(const re of res){const j=h.findIndex(x=>re.test(x));if(j>=0)return j}return -1};
- const cD=col(/^trade date/,/^run date/,/^timestamp/,/^date$/,/date/),cA=col(/^transaction type/,/^action/,/^type$/,/type|action/),cS=col(/^symbol$/,/^ticker$/,/^asset$/),
-  cQ=col(/^quantity transacted/,/^quantity/,/^shares/,/quantity|shares/),cT=col(/^total/,/^net amount/,/^amount/,/^principal/,/amount/),cP=col(/^price at transaction/,/^share price/,/^price/,/price/),cX=col(/description|investment name|notes/);
+ const colX=(no,...res)=>{for(const re of res){const j=h.findIndex(x=>re.test(x)&&!no(x));if(j>=0)return j}return -1};
+ const cD=col(/^trade date/,/^run date/,/^timestamp/,/^date$/,/date/,/^trade time/,/^time$/),cA=col(/^transaction type/,/^action/,/^type$/,/^side$/,/type|action/),cS=col(/^symbol$/,/^ticker$/,/^asset$/,/^instrument$/,/^security$/,/^stock$/,/^product$/),
+  cQ=colX(isFee,/^quantity transacted/,/^quantity/,/^shares/,/quantity|shares/,/^size$/,/^units$/),cT=colX(isFee,/^total \(incl/,/total \(incl/,/^total/,/^net amount/,/^amount/,/^principal/,/amount/),cP=colX(x=>isFee(x)||/currency/.test(x),/^price at transaction/,/^share price/,/^price/,/price/),cX=col(/description|investment name|notes/),
+  cG=colX(isFee,/^subtotal/,/subtotal/,/^gross/,/excl|before fee/,/^principal/),cK=col(/asset (type|class)|product type|instrument type|security type|asset category/);
+ let cF=h.map((x,j)=>isFee(x)?j:-1).filter(j=>j>=0);const cFt=cF.filter(j=>/^total/.test(h[j]));if(cFt.length)cF=cFt;
+ const incl=cT>=0&&/incl|net|after/.test(h[cT]);
  const coins=h.includes('asset')||h.some(v=>/quantity transacted/.test(v));
  const num=v=>{v=String(v||'').trim();const neg=/^\(.*\)$/.test(v)||/^-/.test(v.replace(/[$\s]/g,''));const n=parseFloat(v.replace(/[^0-9.]/g,''));return isNaN(n)?NaN:neg?-n:n};
- const add=[];let other=0,dup=0;
+ const add=[],rev=[];let other=0,dup=0,nfee=0,nrevMiss=0;
  for(let i=hi+1;i<R.length;i++){const r=R[i];if(r.length<3||!r[cS])continue;
-  const act=(cA>=0?r[cA]||'':'').toUpperCase(),desc=(cX>=0?r[cX]||'':'').toUpperCase();
+  const act=(cA>=0?r[cA]||'':'').toUpperCase(),desc=(cX>=0?r[cX]||'':'').toUpperCase(),kind=(cK>=0?r[cK]||'':'').toUpperCase();
   let s=r[cS].trim().toUpperCase().replace(/^\$/,'');
   const sell=/SELL|SOLD|REDEMPTION/.test(act),buy=!sell&&/BUY|BOUGHT|REINVEST|PURCHASE|CONVERT/.test(act);
   let q=num(r[cQ]);
-  if(!buy&&!sell){other++;continue}
+  const rv=/REVERS/.test(act);
+  if(!buy&&!sell&&!rv){other++;continue}
   if(/CONVERT/.test(act)&&q<0)continue;
   if(!(Math.abs(q)>0)){other++;continue}q=Math.abs(q);
   if(/^(USD|USDC|USDT|DAI|PYUSD|GUSD|EUR|EURC)$/.test(s)||(s.length==5&&/XX$/.test(s))||/MONEY MARKET|SETTLEMENT FUND|SWEEP/.test(desc)){other++;continue}
-  if(coins&&!s.includes('/'))s+='/USD';
+  const coin=stk?false:/CRYPTO|DIGITAL|COIN/.test(kind)?true:/STOCK|EQUIT|ETF|SHARE|FUND|SECURIT/.test(kind)?false:coins;
+  if(!coin)s=s.replace(/-(USD|USDC)$/,'').replace(/^([A-Z]{1,5})-([A-Z])$/,'$1.$2');
+  if(coin&&!s.includes('/'))s+='/USD';
   if(!okSym(s)){other++;continue}
-  let p=Math.abs(num(cT>=0?r[cT]:''));if(!(p>0)&&cP>=0)p=Math.abs(num(r[cP]))*q;if(!(p>0))p=0;
+  const fee=cF.reduce((a,j)=>{const v=Math.abs(num(r[j]));return a+(v>0?v:0)},0),px=cP>=0?Math.abs(num(r[cP])):NaN;
+  let gross=cG>=0?Math.abs(num(r[cG])):NaN;if(!(gross>0))gross=px>0?px*q:0;
+  const tot=cT>=0?Math.abs(num(r[cT])):NaN,wf=sell?gross-fee:gross+fee;let p=tot;
+  if(tot>0){if(!incl&&fee>0&&cG>=0&&gross>0&&Math.abs(tot-gross)<=0.005){p=wf;nfee++}}
+  else if(gross>0){p=fee>0?wf:gross;if(fee>0)nfee++}
+  if(!(p>0))p=gross>0?gross:0;
   const d=(r[cD]||'').trim();let t=0,m;
-  if((m=/(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2}):(\d{2})(?::(\d{2}))?/.exec(d)))t=Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0))/1000;
-  else if((m=/(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(d)))t=fromParts(m[3]+'-'+m[1].padStart(2,'0')+'-'+m[2].padStart(2,'0'),'',s);
+  if((m=/(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?\s*(Z|UTC|GMT|[+-]\d{2}:?\d{2})?/i.exec(d))){t=Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0))/1000;
+   const z=/^([+-])(\d{2}):?(\d{2})$/.exec(m[7]||'');if(z)t-=(z[1]=='-'?-1:1)*(z[2]*3600+z[3]*60)}
+  else if((m=/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:,?\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([AP])?\.?M?\.?)?/i.exec(d))){let hh='';
+   if(m[4]!=null){let H=+m[4];const ap=(m[7]||'').toUpperCase();if(ap)H=H%12+(ap=='P'?12:0);if(H<24)hh=String(H).padStart(2,'0')+':'+m[5]+':'+(m[6]||'00')}
+   t=fromParts(m[3]+'-'+m[1].padStart(2,'0')+'-'+m[2].padStart(2,'0'),hh,s)}
   else if((m=/(\d{4})-(\d{2})-(\d{2})/.exec(d)))t=fromParts(m[0],'',s);
+  if(rv){rev.push({s,q,x:sell?1:buy?0:-1});continue}
   const x=sell?1:0,same=l=>l.s==s&&(l.x?1:0)==x&&Math.abs(l.q-q)<=0.03*q&&(!l.t||!t||Math.abs(l.t-t)<=2*86400);
   if(C.lots.some(same)||(C.sync||[]).some(same)){dup++;continue}
   add.push(x?{s,q,p,t,e:0,n:0,x:1}:{s,q,p,t,e:0,n:0})}
- if(!add.length)return alert('Nothing new to add'+(dup?' ('+dup+' already there)':'')+(other?' ('+other+' rows were dividends, transfers or cash)':'')+'.');
+ let nrev=0;rev.forEach(v=>{const j=add.findIndex(l=>l.s==v.s&&(v.x<0||(l.x?1:0)==v.x)&&Math.abs(l.q-v.q)<=1e-6+0.001*v.q);if(j>=0){add.splice(j,1);nrev++}else nrevMiss++});
+ const rmiss=nrevMiss?' ('+nrevMiss+(nrevMiss==1?' reversal whose trade is':' reversals whose trades are')+' not in this file, so maybe already in your list: if so, remove '+(nrevMiss==1?'that trade':'them')+' by hand.)':'';
+ if(!add.length)return alert('Nothing new to add'+(dup?' ('+dup+' already there)':'')+(other?' ('+other+' rows were dividends, transfers or cash)':'')+'.'+rmiss);
  const room=C.max.lots-C.lots.length;if(add.length>room)return alert('That file has '+add.length+' new buys and sells, and there is room for '+room+' more (buys and sells share '+C.max.lots+' places). Remove some, or export a shorter date range.');
  const nb=add.filter(l=>!l.x).length,ns=add.length-nb,tk=[...new Set(add.map(l=>l.s))];
- if(!confirm('Add '+nb+' buys and '+ns+' sells of '+tk.join(', ')+'?'+(dup?' ('+dup+' already there are skipped.)':'')+(other?' ('+other+' rows were dividends, transfers or cash: skipped.)':'')+' Press Save afterwards.'))return;
+ if(!confirm('Add '+nb+' buys and '+ns+' sells of '+tk.join(', ')+'?'+(dup?' ('+dup+' already there are skipped.)':'')+(other?' ('+other+' rows were dividends, transfers or cash: skipped.)':'')+(nfee?' (Fees added to '+nfee+' trades: a buy costs its fee too, a sell brings in less.)':'')+(nrev?' ('+nrev+' reversed trades left out.)':'')+rmiss+' Press Save afterwards.'))return;
  add.forEach(l=>C.lots.push(l));changed();draw()}
 function draw(){
  const L=$('lots');L.innerHTML='';

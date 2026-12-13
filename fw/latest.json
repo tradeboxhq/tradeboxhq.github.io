@@ -1,8 +1,8 @@
 {
- "build": 1132,
- "name": "11.32",
- "notes": "The 7-inch design is now the only screen: the web app shows it at home and away with taps; the old 2.8-inch design is removed",
- "size": 1844384,
- "sha256": "3d43d743a7113ca631749f85947d759e156da723bc3f3362a380a2cf0c94a582",
- "sig": "MEYCIQCLI8cl/Z538vPOhis+J/wSQQhflMoh5K/42RUlUkTHIQIhAKxtE0NAaGO3jMeWDu9H/wQR3C6nTdkLhWBtuJtJATnl"
+ "build": 1133,
+ "name": "11.33",
+ "notes": "Bigger 7-inch type; chart blinks on any move; Coinbase stocks (switch + CSV with fees)",
+ "size": 1872624,
+ "sha256": "ca0c1d0870d8c5ea21d84e26bff1102ecedbe41bc2d97c2cc6aba11f1250d3db",
+ "sig": "MEYCIQC3hAFMaa1hLpl1VgSIbcmRwAMuoHw4E9jHdSWqN706zwIhAMWiD/pUTcxQiJDOLLcXyE858HS4Co6PZpZ+OItHQqy9"
 }
