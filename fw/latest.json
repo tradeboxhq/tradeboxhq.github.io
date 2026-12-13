@@ -1,8 +1,8 @@
 {
- "build": 1128,
- "name": "11.28",
- "notes": "The rolling map",
- "size": 1818928,
- "sha256": "fbb5b419d9e795907f854bc729d7f08f41820fa76d7b7f02fc3dfa4a58072f92",
- "sig": "MEUCIQD9tH4L5rDhAPH8P2p7qsaAepMQE3lcJheFfOZpky4FPgIgcufkTBWQ9WQsn24r6X8iddbhHOBEJ4z9rrH8NMhw9GI="
+ "build": 1129,
+ "name": "11.29",
+ "notes": "The map stands still",
+ "size": 1817504,
+ "sha256": "ae20aac5ba01510c547b93dbf0243425010f4ebb3e3addf894aae7be2c5cee2f",
+ "sig": "MEUCIQDIBCtlUwcGADg1bRwmnsbd+rW5ZlfrjzIppBAlE9LkdwIgDPO2QeSwdxGl8/CL8aP1+3FG0OpmzHWo6oN9FYbtcHM="
 }
