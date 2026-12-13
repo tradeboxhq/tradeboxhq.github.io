@@ -1,8 +1,8 @@
 {
  "build": 1121,
  "name": "11.21",
- "notes": "10 times a second: prices, alerts and the away view; finer 15m / 1H charts",
- "size": 1810976,
- "sha256": "9c049a5f394c7b19d6ee4bbe7d6173762e40f0a75b69448381fe38b6bb761a68",
- "sig": "MEUCIQDCgl544M22K23xg7W2Ewbd/Dakfm78ijkLAVyA1Fdc4wIgCMiC8V7nLEDVkPT55e6HydVAsIwHQRv1dVwwYcKPIQY="
+ "notes": "10 times a second: prices, alerts and the away view; finer 15m / 1H charts; totals roll on every cent",
+ "size": 1811264,
+ "sha256": "e6438e0b579492bd427faae5fd843f7b9c5a5da092a9a01d3378857a29afa2b7",
+ "sig": "MEUCIQCwF6gLlCRa+S01GZIsuMR8cdRold1oKkV3FdXXP8ElUQIgO29lfmhuSFzdep0X3HcJOiuKxGqcQxb/ah4OEwY+IZQ="
 }
