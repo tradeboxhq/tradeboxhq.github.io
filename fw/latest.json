@@ -1,8 +1,8 @@
 {
- "build": 1126,
- "name": "11.26",
- "notes": "PORTFOLIO 1D counts from 24 h ago",
- "size": 1811984,
- "sha256": "e804691f28e85a080a76d332edc08993e13ec85249083c550b28659302e9411f",
- "sig": "MEQCIAq5OSm8A4Gl1pUjzMx2Y69aji3Lz+Rw91YaLwYra/f/AiBUUhtt0TA/k9RnUMImosy92ZE10qxHSLju+yWSvMgwMQ=="
+ "build": 1127,
+ "name": "11.27",
+ "notes": "Stock history from Alpaca; Twelve Data optional",
+ "size": 1817552,
+ "sha256": "1213f4fbcdd094e0e620fd3b04e762ffc7f3f5511d354ca9de47417c70716172",
+ "sig": "MEYCIQCW9QAIE7yy7yh+q2ZplqKaL/2n2IOpmQu5q+jqUmowhgIhAJzbl1C6Byr5Dnv8354V2xsxTm4yrU2RjALwVYGrf591"
 }
