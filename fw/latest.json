@@ -1,8 +1,8 @@
 {
- "build": 1121,
- "name": "11.21",
- "notes": "10 times a second: prices, alerts and the away view; finer 15m / 1H charts; totals roll on every cent",
- "size": 1811264,
- "sha256": "e6438e0b579492bd427faae5fd843f7b9c5a5da092a9a01d3378857a29afa2b7",
- "sig": "MEUCIQCwF6gLlCRa+S01GZIsuMR8cdRold1oKkV3FdXXP8ElUQIgO29lfmhuSFzdep0X3HcJOiuKxGqcQxb/ah4OEwY+IZQ="
+ "build": 1122,
+ "name": "11.22",
+ "notes": "Short charts: the dashed line is where the window starts",
+ "size": 1811024,
+ "sha256": "0bc071fbb548758bb10576e3a06f359cf4e1a879039ee13b2c051b8b2ae79853",
+ "sig": "MEUCIQDsqpFcqJ2k1cu6gFG0IvKHuuHq1dmZ9jVVFoLChYuybQIgOEyeutnO8t2KYO63ZHMqbqDs5S/otW1nwm+txa584eM="
 }
