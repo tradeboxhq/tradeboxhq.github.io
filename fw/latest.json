@@ -1,8 +1,8 @@
 {
- "build": 1127,
- "name": "11.27",
- "notes": "Stock history from Alpaca; Twelve Data optional",
- "size": 1817552,
- "sha256": "1213f4fbcdd094e0e620fd3b04e762ffc7f3f5511d354ca9de47417c70716172",
- "sig": "MEYCIQCW9QAIE7yy7yh+q2ZplqKaL/2n2IOpmQu5q+jqUmowhgIhAJzbl1C6Byr5Dnv8354V2xsxTm4yrU2RjALwVYGrf591"
+ "build": 1128,
+ "name": "11.28",
+ "notes": "The rolling map",
+ "size": 1818928,
+ "sha256": "7ea977b3559b885cd93038addd391f3815eeb324185414220692e59e901c45ef",
+ "sig": "MEUCIBiBehFJDvUjeDkJd806jHdU/UutuKrxKkb5RcTZRXekAiEAntty5keh6RxiXmh7/U5RPvagy0n2y3nFldFpjZjf2LQ="
 }
