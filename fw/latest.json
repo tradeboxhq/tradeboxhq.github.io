@@ -1,8 +1,8 @@
 {
- "build": 1122,
- "name": "11.22",
- "notes": "Short charts: the dashed line is where the window starts",
- "size": 1811024,
- "sha256": "0bc071fbb548758bb10576e3a06f359cf4e1a879039ee13b2c051b8b2ae79853",
- "sig": "MEUCIQDsqpFcqJ2k1cu6gFG0IvKHuuHq1dmZ9jVVFoLChYuybQIgOEyeutnO8t2KYO63ZHMqbqDs5S/otW1nwm+txa584eM="
+ "build": 1123,
+ "name": "11.23",
+ "notes": "Inside STOCKS / CRYPTO: the same screen map as outside, your page lit blue",
+ "size": 1811216,
+ "sha256": "ecbad3dc5ee536d222225744728384a04bb4b82ef1b4aa989b047b9688174862",
+ "sig": "MEUCIGQcG6WxIpPEDEhcYXm2VgVGtpGwLLsqMZ60tV5Xzev/AiEAi4f6ljNqCdkILisZO7kKjBmQzxMusoR12d+v/cchw3o="
 }
