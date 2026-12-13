@@ -1,8 +1,8 @@
 {
- "build": 1131,
- "name": "11.31",
- "notes": "Flashes only when a number you see changes; 1W chart loads faster; 1M/1Y no longer flat after a restart",
- "size": 1886160,
- "sha256": "aa9d6f812898038dab2f9390e6cf95e23814b42b38ca39cf3dea7ebe7009a53f",
- "sig": "MEUCIBF4HmVcSm7s/UL3f6Ejft4b0QYMshDZwkcozrsIxrJmAiEAhsniO+wf/M089pXap4chQi8gISqC5qjaf2qtAIVYQ6Y="
+ "build": 1132,
+ "name": "11.32",
+ "notes": "The 7-inch design is now the only screen: the web app shows it at home and away with taps; the old 2.8-inch design is removed",
+ "size": 1844384,
+ "sha256": "3d43d743a7113ca631749f85947d759e156da723bc3f3362a380a2cf0c94a582",
+ "sig": "MEYCIQCLI8cl/Z538vPOhis+J/wSQQhflMoh5K/42RUlUkTHIQIhAKxtE0NAaGO3jMeWDu9H/wQR3C6nTdkLhWBtuJtJATnl"
 }

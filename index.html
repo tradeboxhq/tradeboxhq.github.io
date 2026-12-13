@@ -15,12 +15,17 @@ button:disabled{opacity:.5}.dim{color:#8a8d93;font-size:13px}.bad{color:#f5a623}
 #tabs{position:sticky;top:0;z-index:2;background:#111;display:flex;gap:6px;padding:8px 0;border-bottom:1px solid #26282d;overflow-x:auto}
 #tabs button{background:none;color:#aaa;white-space:nowrap}#tabs button.on{background:#2f6fde;color:#fff}
 #t_screen{text-align:center}
-canvas{box-sizing:border-box;width:100%;max-width:660px;border:10px solid #000;border-radius:14px;background:#05070a;margin-top:12px;box-shadow:0 6px 24px #0008}
+body.scr{max-width:1240px}
+canvas{display:block;box-sizing:border-box;width:min(100%,max(300px,calc((100vh - 140px)*5/3)));aspect-ratio:5/3;height:auto;margin:12px auto 0;border-radius:10px;background:#0b0e13;box-shadow:0 6px 24px #0008;image-rendering:auto}
+@supports(height:100dvh){canvas{width:min(100%,max(300px,calc((100dvh - 140px)*5/3)))}}
+canvas.up{image-rendering:pixelated;image-rendering:crisp-edges}
+.rip{position:fixed;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid rgba(255,255,255,.55);pointer-events:none;animation:rip .35s ease-out forwards}
+@keyframes rip{from{transform:scale(.4);opacity:1}to{transform:scale(1.4);opacity:0}}
 .pad{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:8px;max-width:660px;margin:6px auto 0}
 .pad button{padding:11px 4px}.padl{font-size:12px;color:#8a8d93;text-transform:uppercase;letter-spacing:.06em;margin:16px 0 0}
 #tabs{scrollbar-width:none}#tabs::-webkit-scrollbar{display:none}@media(max-width:480px){#tabs button{padding:8px 9px;font-size:13.5px}}
 #sb.on{background:#2f6fde;color:#fff}
-body.away [data-t=settings],body.away #t_settings,body.away #bar,body.away #savehint,body.away #lock,body.away #t_screen button,body.away #t_screen .padl,body.away #t_screen .pad,body.away #tchint,
+body.away [data-t=settings],body.away #t_settings,body.away #bar,body.away #savehint,body.away #lock,body.away #t_screen button,body.away #t_screen .padl,body.away #t_screen .pad,body.away #tchint .hl,
 body.away #t_own .card:not(#lots):not(#accs),body.away #t_alerts .card:not(#watch):not(#alerts),
 body.away #lots button,body.away #watch button,body.away #alerts button,body.away #accs button,body.away #accs input{display:none!important}
 body.away input,body.away select{background:transparent;border-color:transparent;color:inherit;-webkit-appearance:none;appearance:none;pointer-events:none}
@@ -41,11 +46,11 @@ label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#
 </style></head><body>
 <div id=start><img src=tb-logo.png?v=8 alt=""><h1>Trade Box</h1>
 <button id=sHome>At home<small>On your Wi-Fi: everything, settings too</small></button>
-<button id=sAway>Away<small>From anywhere: view only</small></button></div>
+<button id=sAway>Away<small>From anywhere: see it, touch the screen</small></button></div>
 <script>if(location.protocol!='http:'||location.hostname=='localhost')document.getElementById('start').style.display='flex'</script>
 <div id=tabs><button data-t=screen>Screen</button><button data-t=own>What you own</button><button data-t=alerts>Watch &amp; alerts</button><button data-t=settings>Settings</button><button id=lock title="Forget the PIN in this browser" style="margin-left:auto;display:none">&#128274; Lock</button></div>
-<section id=t_screen><canvas id=c width=320 height=240></canvas><br>
-<div class=dim id=tchint style="margin:6px auto 0;max-width:640px;font-size:12px">Touch the picture like a touch screen: tap a row for details, tap the top for the timeframe, swipe left / right for screens, up / down for pages, hold for the hold action.</div>
+<section id=t_screen><canvas id=c width=800 height=480></canvas>
+<div class=dim id=tchint style="margin:6px auto 0;max-width:640px;font-size:12px">Touch the picture like the box's screen: tap a row for details, tap the top for the timeframe, swipe left / right for screens, up / down for pages<span class=hl>, hold for the hold action</span>.</div>
 <div class=padl>The box's button</div><div class=pad id=bb></div>
 <div class=padl>Go to</div><div class=pad id=bg></div>
 <div class=pad style="grid-template-columns:auto;justify-content:center;margin-top:14px"><button id=sb onclick='snd()'>&#128264; Sound here: off</button></div>
@@ -122,7 +127,7 @@ label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#
 <div id=g_qv></div>
 </div>
 <h2>View from anywhere</h2>
-<div class=card><div class="row dim">See this page from anywhere (view only: the screen, what you own, watch &amp; alerts). The box sends it through your own free relay account, locked with a key that only this box and the devices you set up here have: the relay company only ever sees scrambled data. Changing anything still needs this page on your home Wi-Fi.</div>
+<div class=card><div class="row dim">See this page from anywhere (the screen, which you can tap and swipe there too, what you own, watch &amp; alerts). The box sends it through your own free relay account, locked with a key that only this box and the devices you set up here have: the relay company only ever sees scrambled data. Changing anything still needs this page on your home Wi-Fi.</div>
 <div class=row><label class=grow>Relay address <span class=dim>(EMQX Cloud: your deployment's address, like abc123.ala.us-east-1.emqxsl.com)</span><br><input id=rh maxlength=120 autocapitalize=none autocomplete=off style="width:100%"></label></div>
 <div class=row><label class=grow>Relay login<br><input id=ru maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label><label class=grow>Relay password<br><input id=rp type=password maxlength=120 autocomplete=new-password style="width:100%"></label></div>
 <div class=row><button onclick="rlSave()">Save relay</button><span id=rs class="dim grow"></span></div>
@@ -141,7 +146,7 @@ const $=i=>document.getElementById(i);
 const AWAY=location.protocol!='http:'||location.hostname=='localhost';   // (localhost: testing on a computer)
 // A saved icon can keep an old copy of the away page for a while: ask the web for the page each time, and if it's
 // a newer one (make_viewer.py writes the build into PAGE_V), reload once so the new copy shows.
-const PAGE_V=1131;
+const PAGE_V=1132084;
 if(AWAY&&location.protocol=='https:')fetch(location.pathname,{cache:'no-cache'}).then(r=>r.text()).then(t=>{const v=(t.match(/PAGE_V=(\d+)/)||[])[1];
  if(v&&+v!=PAGE_V&&sessionStorage.tbpv!=v){sessionStorage.tbpv=v;location.reload()}}).catch(()=>{});
 if(AWAY)(function(){
@@ -159,10 +164,10 @@ if(AWAY)(function(){
  const vl=n=>{const o=[];do{let d=n%128;n=Math.floor(n/128);if(n)d|=128;o.push(d)}while(n);return o};
  const send=(t,body)=>{if(ws&&ws.readyState==1)ws.send(new Uint8Array([t,...vl(body.length),...body]))};
  const T=c=>'tb/'+R.i+'/'+c;
- const ping=()=>send(0x30,[...str(T('w')),49]);
+ const ping=k=>{send(0x30,[...str(T('w')),k?56:49]);send(0x30,[...str(T('w')),55])};
  function status(){const a=snap?Math.round((Date.now()/1000-snap.away)/60):null;
-  say('Away view (view only)'+(snap?' &middot; updated '+(a<1?'just now':a+' min ago'):'')+(ws&&ws.readyState==1?'':' &middot; connecting...'))}   // (v10.24: no link out to tradebox.local: Away stays Away)
- async function open(){if(!key){try{key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(R.k),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt'])}catch(e){say('This browser can\'t unlock the data (it needs a secure https page).');return}}
+  say('Away view'+(snap?' &middot; updated '+(a<1?'just now':a+' min ago'):'')+(ws&&ws.readyState==1?'':' &middot; connecting...'))}   // (v10.24: no link out to tradebox.local: Away stays Away)
+ async function open(){if(!key){try{key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(R.k),c=>c.charCodeAt(0)),'AES-GCM',false,['encrypt','decrypt'])}catch(e){say('This browser can\'t unlock the data (it needs a secure https page).');return}}
   ws=new WebSocket('wss://'+R.h+':'+(R.w||8084)+'/mqtt','mqtt');ws.binaryType='arraybuffer';buf=new Uint8Array(0);status();
   ws.onopen=()=>send(0x10,[...str('MQTT'),4,0xC2,0,60,...str('tbv-'+Math.random().toString(36).slice(2,10)),...str(R.u),...str(R.p)]);
   ws.onmessage=e=>{const a=new Uint8Array(e.data),b=new Uint8Array(buf.length+a.length);b.set(buf);b.set(a,buf.length);buf=b;
@@ -171,14 +176,14 @@ if(AWAY)(function(){
   ws.onclose=()=>{clearInterval(pT);status();setTimeout(open,5000)}}
  function got(t,p){
   if((t&0xF0)==0x20){if(p[1]){say('The relay refused the login: set this device up again from tradebox.local.');ws.onclose=null;ws.close();return}
-   send(0x82,[0,1,...str(T('s')),0,...str(T('f')),0,...str(T('p')),0]);ping();clearInterval(pT);
+   send(0x82,[0,1,...str(T('s')),0,...str(T('f7')),0,...str(T('p')),0]);ping(1);clearInterval(pT);
    pT=setInterval(()=>{send(0xC0,[]);if(!document.hidden)ping()},30000);status()}
   else if((t&0xF0)==0x30){const tl=(p[0]<<8)|p[1],tp=new TextDecoder().decode(p.slice(2,2+tl)),d=p.slice(2+tl+((t&6)?2:0));
    if(d.length<28)return;
    crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12),additionalData:E.encode(tp)},key,d.slice(12)).then(x=>{x=new Uint8Array(x);
     if(tp==T('s')){snap=JSON.parse(new TextDecoder().decode(x));status();waits.s.splice(0).forEach(f=>f());if(!first&&typeof load=='function')load();first=false}
     else if(tp==T('p')){const j=JSON.parse(new TextDecoder().decode(x));if(snap&&j.px){Object.assign(snap.px,j.px);snap.away=j.t;if(C&&C.px&&!first){Object.assign(C.px,j.px);try{draw()}catch(e){}}status()}}
-    else if(tp==T('f')){const y=frameIn(x);if(y){fr=y;frSeq++;waits.f.splice(0).forEach(f=>f())}}}).catch(()=>{if(tp==T('s'))say('Can\'t unlock the data: the box has a new key. Set this device up again from tradebox.local.')})}}
+    else if(tp==T('f7')){const y=frameIn(x);if(y){fr=y;frSeq++;waits.f.splice(0).forEach(f=>f())}}}).catch(()=>{if(tp==T('s'))say('Can\'t unlock the data: the box has a new key. Set this device up again from tradebox.local.')})}}
  // color screen: whole pictures ('c') and changed rows ('d') are put together here; the page gets whole ones ('i')
  let cW=0,cH=0,cHd=null,cI=null,cSeq=-1;
  function frameIn(x){const f=x[5],dv=new DataView(x.buffer,x.byteOffset,x.byteLength),q=dv.getUint32(0,true);
@@ -198,6 +203,12 @@ if(AWAY)(function(){
    if(!fr)return new Response(new Uint8Array(0),{headers:{'X-Seq':'w','X-Fmt':'i'}});lastF=frSeq;
    const q=new DataView(fr.buffer).getUint32(0,true);return new Response(fr.slice(6),{headers:{'X-Seq':q+(fr[4]?'d':''),'X-Fmt':'i'}})}
   return new Response('View only: change things at home on tradebox.local.',{status:403})};
+ let lastT=0;
+ window.awayTap=async(g,x,y)=>{if(!ws||ws.readyState!=1||!key){say('Not connected: that touch was not sent.');setTimeout(status,3000);return}
+  const t=Math.max(Date.now(),lastT+1);lastT=t;const m=new Uint8Array(14);m[0]=84;let v=t;for(let i=1;i<=8;i++){m[i]=v%256;v=Math.floor(v/256)}
+  m[9]=g.charCodeAt(0);m[10]=x&255;m[11]=x>>8;m[12]=y&255;m[13]=y>>8;const tp=T('t'),iv=crypto.getRandomValues(new Uint8Array(12));
+  try{const c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:E.encode(tp),tagLength:128},key,m));
+   send(0x30,[...str(tp),...iv,...c])}catch(e){say('Could not lock that touch: not sent.');setTimeout(status,3000)}};
  window.awayOpen=open})();   // (connects once Away is picked on the start menu: not while you sit on the menu)
 // ---- On tradebox.local: point to the away page, the one to save (tradebox.local only works on the home Wi-Fi)
 function homeTip(){if(AWAY)return;let b=$('away');const app=INAPP,r=C.relay||{};
@@ -543,12 +554,9 @@ const fxText=()=>U.cur?'The box works it out from US dollars at 1 USD = '+rateNo
 const UIG=[
  ['Clock & currency',[['clock24','Clock (New York time)','s',['12-hour','24-hour']],['colon','Clock colon ticks','b'],
   ['cur','Currency','s',()=>C.curs],['rate','Exchange rate: 1 USD in your currency','rate',0,fxText]]],
- ['Screen',[['scr','Screen chip','s',['ILI9341','ST7789'],'The 2.8" screen\'s chip, named in its listing. Changing this restarts the box.'],
-  ['touch','Touch screen (no cursor: tap a row to open it)','b'],['light','Bright mode (light background; off = dark mode)','b'],
-  ['scrInv','Colors look like a photo negative (fix)','b'],['scrBgr','Red and blue swapped (fix)','b'],
+ ['Screen',[['touch','Touch screen (no cursor: tap a row to open it)','b'],['light','Bright mode (light background; off = dark mode)','b'],
   ['bright','Brightness','s',['Low','Medium','High']],['night','At night','s',['Nothing','Dim','Turn the screen off']],
-  ['nightFrom','Night starts','s',hrs],['nightTo','Night ends','s',hrs,'At night with the screen off, a press turns it on for 5 minutes.'],
-  ['flip','Upside down (mounted the other way)','b']]],
+  ['nightFrom','Night starts','s',hrs],['nightTo','Night ends','s',hrs,'At night with the screen off, a press turns it on for 5 minutes.']]],
  ['Software updates',[['autoUpd','Install updates by itself (at night, around 3 am)','b',0,'New versions of the Trade Box software, signed by Trade Box. Settings &gt; Software shows the version and has Check now.']]],
  ['Screens & switching',[['show','Screens','show'],['autoSwitch','Start in rotating mode at power-on','b'],['pageSec','Seconds per page','n',[3,120,1]],
   ['resumeMin','Rotating mode, when you press the button','s',mins([0,1,2,5,10,30],'Stop rotating').map(([v,t])=>[v,v?'Rotate again after '+t:t])],
@@ -557,11 +565,11 @@ const UIG=[
  ['Button',[['a0','Press','act',0],['a1','Double press','act',1],['a2','Triple press','act',2],['a3','Hold (short)','act',3],
   ['a4','Hold 3 seconds','act',4,'If "Hold 3 seconds" does something, a hold acts when you let go (hold on past 3 s for the other).'],
   ['holdMs','Hold time (ms). With Touch screen on, the button only does one thing: hold 1.5 s for the screen off / on','n',[300,2500,50]],['tapGapMs','Most time between taps (ms)','n',[200,700,10]],['anyWakes','Any press turns the screen on','b']]],
- ['Animations',[['aSlide','Slide between screens','b'],['aDraw','Charts draw themselves in','b'],['aBlip','Blip on a chart when it gets new data','b'],
+ ['Animations',[['aSlide','Screen map glides to the new page','b'],['aDraw','Charts draw themselves in','b'],['aBlip','Blip on a chart when it gets new data','b'],
   ['aTimer','Page square fills up until it switches','b'],['aRoll','Totals roll to new numbers','b'],['aFlash','Price change: the row\'s arrow bumps up or down','b'],
   ['aBells','Bells ring on alerts that went off','b'],['aPopup','Alert pop-up drops in and flashes','b'],
   ['aMarket','Market open / close moment','b'],['aConfetti','Confetti on a big day','b'],['bigDayPct','Big day = stocks up (%)','n',[0.1,50,0.1]],
-  ['mascot','The robot (lives in the top bar, takes notes around the screen)','b'],['botCol','The robot','s',['Dark','Classic (grey, mint face)']],['aSpin','Loading ring in the top bar','b'],['screenFx','Turning the screen on / off','s',['Just switch','Old TV']]],
+  ['mascot','The robot (lives in the top bar, takes notes around the screen)','b'],['botCol','The robot','s',['Dark','Classic (grey, mint face)']],['aSpin','Loading ring in the top bar','b']],
   '<button onclick="allAnim(1)">All on</button><button onclick="allAnim(0)">All off</button>'],
  ['Alerts',[['popup','Pop-up on the screen','b'],['popupSec','Pop-up seconds','n',[3,120,1]],['phone','Notifications','b'],
   ['notifyChanges','Notify me when settings change','b','','Says what changed: buys, watchlist, alerts, connections, display (display changes come as one message when you leave this page, or a minute after your last one).'],
@@ -719,20 +727,28 @@ addEventListener('pagehide',leaving);
 const TABS=['screen','own','alerts','settings'];let cur='';
 function tab(t){if(!TABS.includes(t)||(AWAY&&t=='settings'))t='screen';cur=t;
  TABS.forEach(x=>{$('t_'+x).style.display=x==t?'':'none';document.querySelector('[data-t='+x+']').className=x==t?'on':''});
- $('savehint').style.display=$('bar').style.display=t=='screen'?'none':'';
+ $('savehint').style.display=$('bar').style.display=t=='screen'?'none':'';document.body.classList.toggle('scr',t=='screen');if(t=='screen')setTimeout(crisp,0);
  if(!AWAY&&location.hash!='#'+t)history.replaceState(null,'','#'+t);if(t=='screen')live();window.scrollTo(0,0)}
 document.querySelectorAll('#tabs button[data-t]').forEach(x=>x.onclick=()=>tab(x.dataset.t));
 // ---- Screen: the box's own display buffer, asked for again as soon as one arrives (only while this tab shows)
-const CV=$('c'),X=CV.getContext('2d');let im=X.createImageData(320,240),AC=null,TU=null,seq=-1,fseq=null,looping=false;
+const CV=$('c'),X=CV.getContext('2d');let im=X.createImageData(800,480),AC=null,TU=null,seq=-1,fseq=null,looping=false;
 // Color screen pictures: size, palette, then one byte per run: (color<<3)|n, n<7 = n+1 pixels, 7 = 8 + next byte.
 function rleTo(d,i,dst,rows,W){let ri=0,x=0,y=rows?rows[0]:0;const nr=rows?rows.length:dst.length/W;
  while(i<d.length&&ri<nr){const b=d[i++],c=b>>3;let n=b&7;n=n<7?n+1:8+d[i++];
   while(n-->0){dst[y*W+x]=c;if(++x==W){x=0;ri++;if(ri>=nr)return;y=rows?rows[ri]:ri}}}}
+// v11.32: the picture is the 7" screen (800x480; any size the box sends is fine). Painted 4 bytes at a time.
+const LE=new Uint8Array(new Uint32Array([1]).buffer)[0]==1;
 function drawC(d,f,dark){if(d.length<5)return;const W=d[0]|d[1]<<8,H=d[2]|d[3]<<8,np=d[4],P=d.subarray(5,5+np*3),N=W*H;
- if(CV.width!=W||CV.height!=H){CV.width=W;CV.height=H;im=X.createImageData(W,H)}
- let px=null;if(!dark){if(f=='i')px=d.subarray(5+np*3);else{px=new Uint8Array(N);rleTo(d,5+np*3,px,null,W)}}
- for(let k=0,o=0;k<N;k++,o+=4){const c=px&&px[k]<np?px[k]*3:-1;im.data[o]=c<0?0:P[c];im.data[o+1]=c<0?0:P[c+1];im.data[o+2]=c<0?0:P[c+2];im.data[o+3]=255}
+ if(CV.width!=W||CV.height!=H){CV.width=W;CV.height=H;im=X.createImageData(W,H);crisp()}
+ if(np)CV.style.background='rgb('+P[0]+','+P[1]+','+P[2]+')';   // (the picture's background: palette 0)
+ if(dark){X.fillStyle='#000';X.fillRect(0,0,W,H);return}
+ const pal=new Uint32Array(256);for(let k=0;k<256;k++){const r=k<np?P[k*3]:0,g=k<np?P[k*3+1]:0,b=k<np?P[k*3+2]:0;pal[k]=LE?(255<<24|b<<16|g<<8|r)>>>0:(r<<24|g<<16|b<<8|255)>>>0}
+ let px;if(f=='i')px=d.subarray(5+np*3);else{px=new Uint8Array(N);rleTo(d,5+np*3,px,null,W)}
+ const o=new Uint32Array(im.data.buffer);for(let k=0;k<N;k++)o[k]=pal[px[k]];
  X.putImageData(im,0,0)}
+// sharp pixels when the picture is shown at about a whole 2x, 3x...; smooth otherwise (uneven blocks look jagged)
+function crisp(){const s=CV.clientWidth*(window.devicePixelRatio||1)/CV.width;CV.classList.toggle('up',s>=1.9&&Math.abs(s-Math.round(s))<0.12)}
+addEventListener('resize',crisp);
 const nap=ms=>new Promise(r=>setTimeout(r,ms));
 // Under the screen: live, or why it's black (the box's own screen is off: night, or a long press).
 function liveNote(q){const off=q&&String(q).endsWith('d');$('s').innerHTML=off?'<b>The box\'s screen is off right now</b> (night mode, or a long press on its button). It shows here again when the screen is back on.':'live - '+new Date().toLocaleTimeString()}
@@ -751,17 +767,20 @@ async function live(){if(looping)return;looping=true;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cur=='screen')live()});
 function P(u){fetch(u,{method:'POST',headers:{'X-TB':'1'}})}
 function b(v){P('/btn?v='+v)}
-// touching the screen picture: like the touch screen (tap, hold, swipes; see touchAt on the box)
-(function(){const c=document.getElementById('c');if(!c||AWAY)return;c.style.touchAction='none';c.style.cursor='pointer';
+// touching the screen picture: like the box's screen (tap, hold, swipes; see touch7At on the box). v11.32: on the
+// 7" picture (800x480 spots), at home (/touch7) and away (locked, through the relay: taps and swipes, no hold)
+(function(){const c=document.getElementById('c');if(!c)return;c.style.touchAction='none';c.style.cursor='pointer';
 let d=null,lt=0;
-const at=e=>{const r=c.getBoundingClientRect(),w=c.clientWidth,h=c.clientHeight;return[Math.max(0,Math.min(319,Math.round((e.clientX-r.left-c.clientLeft)*320/w))),Math.max(0,Math.min(239,Math.round((e.clientY-r.top-c.clientTop)*240/h))) ]};
-const T=(g,p)=>P('/touch?g='+g+'&x='+p[0]+'&y='+p[1]);
-c.addEventListener('pointerdown',e=>{try{c.setPointerCapture(e.pointerId)}catch(x){}d={p:at(e),t:Date.now()}});
+const at=e=>{const r=c.getBoundingClientRect(),w=c.clientWidth||1,h=c.clientHeight||1,W=c.width,H=c.height;return[Math.max(0,Math.min(W-1,Math.round((e.clientX-r.left-c.clientLeft)*W/w))),Math.max(0,Math.min(H-1,Math.round((e.clientY-r.top-c.clientTop)*H/h))) ]};
+const AG={tap:'t',swl:'L',swr:'R',swu:'U',swd:'D'};
+const T=(g,p)=>{if(!AWAY){P('/touch7?g='+g+'&x='+p[0]+'&y='+p[1]);return}if(AG[g]&&window.awayTap)awayTap(AG[g],p[0],p[1])};
+const rip=e=>{const r=document.createElement('div');r.className='rip';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),400)};
+c.addEventListener('pointerdown',e=>{if(e.pointerType=='mouse'&&e.button!==0)return;try{c.setPointerCapture(e.pointerId)}catch(x){}d={p:at(e),t:Date.now()};rip(e)});
 c.addEventListener('pointerup',e=>{if(!d)return;const q=at(e),dx=q[0]-d.p[0],dy=q[1]-d.p[1],D=d;d=null;
-if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){T(dx<0?'swl':'swr',D.p);return}
-if(Math.abs(dy)>30&&Math.abs(dy)>Math.abs(dx)){T(dy<0?'swu':'swd',D.p);return}
-if(Math.abs(dx)+Math.abs(dy)>12)return;
-if(Date.now()-D.t>600){T('long',D.p);return}
+if(Math.abs(dx)>100&&Math.abs(dx)>Math.abs(dy)){T(dx<0?'swl':'swr',D.p);return}
+if(Math.abs(dy)>60&&Math.abs(dy)>Math.abs(dx)){T(dy<0?'swu':'swd',D.p);return}
+if(Math.abs(dx)+Math.abs(dy)>30)return;
+if(Date.now()-D.t>600){if(!AWAY)T('long',D.p);return}
 const now=Date.now();if(now-lt<300)return;lt=now;T('tap',D.p)});
 c.addEventListener('pointercancel',()=>{d=null});c.addEventListener('contextmenu',e=>e.preventDefault())})();
 // Sound: when the box plays a sound, this page plays the same notes (the box sends them at /tunes).
