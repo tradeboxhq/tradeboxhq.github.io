@@ -1,8 +1,8 @@
 {
  "build": 1125,
  "name": "11.25",
- "notes": "Swipes sideways land on the top of the next screen",
- "size": 1811312,
- "sha256": "75e8052b8524cadd3c3e3f162dfb5617493d3c9ed11759d1945780ae91e70458",
- "sig": "MEUCIQDylO1ln+3gfsmykAJCOcWXiqDBngQKK+svjg0hoU5FewIgXUHwHBJ7Bs5tpnlJEXr3TdZrz97MVNZ9IWokfE8N0Z0="
+ "notes": "Swipes land on the top of the next screen and go round the ends",
+ "size": 1811264,
+ "sha256": "c63f6166a5d3db67191315dd12777a5baab815c9d9b016bd1ff1dedb21fc6136",
+ "sig": "MEUCIFlQlJoZMJZOgGjh9Ow72WEJ+EGm2QplDX7ruQgnVhOeAiEAg+gMgAQj85yIXIZXbEqup24rUoh31i+fwuRksiF4PRo="
 }
