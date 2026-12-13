@@ -1,8 +1,8 @@
 {
- "build": 1119,
- "name": "11.19",
- "notes": "Screen map: a thin line per STOCKS / CRYPTO page under PORTFOLIO",
- "size": 1809120,
- "sha256": "8a92b7159fe0905568bd1cbf4cfc16ec22288b5c46efa31896e53da9249638bc",
- "sig": "MEQCIEFmcIBkwYDOZqEHEQXOjswZVieV7IgJ8s/8B9b/pUKwAiA2uA7c96l8u56wjoSDoxooBE5TugWL1n/QOIf9zlgazA=="
+ "build": 1120,
+ "name": "11.20",
+ "notes": "Market hours: a colored border around the clock, dots on stock rows while closed, open / close notes",
+ "size": 1810848,
+ "sha256": "741308ce04119235a25777e823979dcc6f4eb773c63e8b2776233742e89ee4e3",
+ "sig": "MEQCIFM/S2S2IUBm/8wlm2HdSN5cMQbzZ/fetEc6zlSv2cHiAiBf3T9zgjFx/mQO37zvrQp3Cxccop35vUsVvmh2ij90oA=="
 }
