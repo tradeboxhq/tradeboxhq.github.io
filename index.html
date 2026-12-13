@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta name=viewport content="width=device-width,initial-scale=1">
-<title>Trade Box</title><link rel=apple-touch-icon href=tb-logo.png?v=7><link rel=icon type=image/png href=tb-logo.png?v=7><link rel="shortcut icon" href=tb-logo.png?v=7><meta name=theme-color content=#111111>
+<title>Trade Box</title><link rel=apple-touch-icon href=tb-logo.png?v=8><link rel=icon type=image/png href=tb-logo.png?v=8><link rel="shortcut icon" href=tb-logo.png?v=8><meta name=theme-color content=#111111>
 <style>
 body{background:#111;color:#ddd;font:15px system-ui,sans-serif;margin:0 auto;padding:14px 14px 0;max-width:680px}
 a{color:#8ab4ff}h1{font-size:21px;margin:10px 0 4px}h2{font-size:14px;margin:26px 0 6px;color:#fff;text-transform:uppercase;letter-spacing:.06em}
@@ -39,7 +39,7 @@ label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#
 #start button{width:min(320px,86vw);padding:16px;border-radius:14px;font-size:19px;font-weight:600;text-align:left;display:block}
 #start button small{display:block;font-weight:400;font-size:13.5px;color:#8a8d93;margin-top:4px}#start button{outline:none;-webkit-tap-highlight-color:transparent;transition:background .1s}#start button.press{background:#1b1d22}
 </style></head><body>
-<div id=start><img src=tb-logo.png?v=7 alt=""><h1>Trade Box</h1>
+<div id=start><img src=tb-logo.png?v=8 alt=""><h1>Trade Box</h1>
 <button id=sHome>At home<small>On your Wi-Fi: everything, settings too</small></button>
 <button id=sAway>Away<small>From anywhere: view only</small></button></div>
 <script>if(location.protocol!='http:'||location.hostname=='localhost')document.getElementById('start').style.display='flex'</script>
@@ -127,7 +127,7 @@ label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#
 <div class=row><label class=grow>Relay login<br><input id=ru maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label><label class=grow>Relay password<br><input id=rp type=password maxlength=120 autocomplete=new-password style="width:100%"></label></div>
 <div class=row><button onclick="rlSave()">Save relay</button><span id=rs class="dim grow"></span></div>
 <div class=row id=rpair><button onclick="rlPair(1)">Set up this device</button><button onclick="rlPair(0)">Link for another device</button><button onclick="rlNew()">New key</button></div>
-<div class="row dim">Once: make a free account at emqx.com (EMQX Cloud), create a free Serverless deployment, and under Access Control &gt; Authentication add a login (any name, a long password). Put its address, login and password here and Save. Then on each device you want it on (a phone, a computer...), open this page at home and press Set up this device: the away page opens with everything filled in. Save <b>that</b> page (Add to Home Screen, or a bookmark): it works at home and away, while tradebox.local only works on your home Wi-Fi. The link works like a password: don't share it. New key: every device you set up stops working until you set it up again.</div></div>
+<div class="row dim">Once: make a free account at emqx.com (EMQX Cloud), create a free Serverless deployment, and under Access Control &gt; Authentication add a login (any name, a long password). Put its address, login and password here and Save. Then on each device you want it on, open this page at home and press Set up this device: the away page opens with everything filled in. Save <b>that</b> page (Add to Home Screen, or a bookmark): it works at home and away, while tradebox.local only works on your home Wi-Fi. The link works like a password: don't share it. New key: every device you set up stops working until you set it up again.</div></div>
 <h2>Software</h2>
 <div class=card><div class=row><span id=fwv class=grow></span><button onclick="fwCheck()">Check now</button></div><div class="row dim" id=fwr></div>
 <div class="row dim">Updates are signed: the box only installs ones from Trade Box. Your settings, keys and holdings stay. If an update doesn't start properly, the box goes back to the version before by itself. Turn automatic updates on or off under Display &amp; buttons &gt; Software updates (at the top of Settings).</div></div>
@@ -141,7 +141,7 @@ const $=i=>document.getElementById(i);
 const AWAY=location.protocol!='http:'||location.hostname=='localhost';   // (localhost: testing on a computer)
 // A saved icon can keep an old copy of the away page for a while: ask the web for the page each time, and if it's
 // a newer one (make_viewer.py writes the build into PAGE_V), reload once so the new copy shows.
-const PAGE_V=1116;
+const PAGE_V=1117;
 if(AWAY&&location.protocol=='https:')fetch(location.pathname,{cache:'no-cache'}).then(r=>r.text()).then(t=>{const v=(t.match(/PAGE_V=(\d+)/)||[])[1];
  if(v&&+v!=PAGE_V&&sessionStorage.tbpv!=v){sessionStorage.tbpv=v;location.reload()}}).catch(()=>{});
 if(AWAY)(function(){
@@ -751,9 +751,9 @@ async function live(){if(looping)return;looping=true;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cur=='screen')live()});
 function P(u){fetch(u,{method:'POST',headers:{'X-TB':'1'}})}
 function b(v){P('/btn?v='+v)}
-// touching the screen picture: like the touch screen (tap, double tap, hold, swipes; see touchAt on the box)
+// touching the screen picture: like the touch screen (tap, hold, swipes; see touchAt on the box)
 (function(){const c=document.getElementById('c');if(!c||AWAY)return;c.style.touchAction='none';c.style.cursor='pointer';
-let d=null,lt=0,lp=null;
+let d=null,lt=0;
 const at=e=>{const r=c.getBoundingClientRect(),w=c.clientWidth,h=c.clientHeight;return[Math.max(0,Math.min(319,Math.round((e.clientX-r.left-c.clientLeft)*320/w))),Math.max(0,Math.min(239,Math.round((e.clientY-r.top-c.clientTop)*240/h))) ]};
 const T=(g,p)=>P('/touch?g='+g+'&x='+p[0]+'&y='+p[1]);
 c.addEventListener('pointerdown',e=>{try{c.setPointerCapture(e.pointerId)}catch(x){}d={p:at(e),t:Date.now()}});
@@ -762,8 +762,7 @@ if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){T(dx<0?'swl':'swr',D.p);return}
 if(Math.abs(dy)>30&&Math.abs(dy)>Math.abs(dx)){T(dy<0?'swu':'swd',D.p);return}
 if(Math.abs(dx)+Math.abs(dy)>12)return;
 if(Date.now()-D.t>600){T('long',D.p);return}
-const now=Date.now();if(lp&&now-lt<300){clearTimeout(lp);lp=null;T('dbl',D.p);return}
-lt=now;lp=setTimeout(()=>{lp=null;T('tap',D.p)},300)});
+const now=Date.now();if(now-lt<300)return;lt=now;T('tap',D.p)});
 c.addEventListener('pointercancel',()=>{d=null});c.addEventListener('contextmenu',e=>e.preventDefault())})();
 // Sound: when the box plays a sound, this page plays the same notes (the box sends them at /tunes).
 async function snd(){const B=$('sb');

@@ -1,8 +1,8 @@
 {
- "build": 1116,
- "name": "11.16",
- "notes": "Tap PORTFOLIO for a portfolio details page; the map shows the way in under PORTFOLIO",
- "size": 1804704,
- "sha256": "385840f9bc79399f2a5fb731819ab3b69787ba4d17182f2e733ec2c9fb75d7dc",
- "sig": "MEYCIQC0xcZpl0JzL2ylddKyDQsBL+u7a1uiL1yJ7RH8EKUvNgIhALtVTwbY8M7WY+bumiC1s9m6WggTCoHOzkWstGEwzrsZ"
+ "build": 1117,
+ "name": "11.17",
+ "notes": "Smoother, many fixes, alert orange only for alerts, robot: new faces, even boots, sweat drop, antenna flop, night doze; split map square",
+ "size": 1808624,
+ "sha256": "593fd8dd978a3450b571a610ccbb7221ec39172b0bd700fa2ace8239c9cd7001",
+ "sig": "MEQCIGignE77Zjs+o14zPJGHrzZIUFJSev4lbCMcdpG+azBhAiAK061vtocNL89OnRDbbxL1GW4E78jY+ab9Vz3N8ye4jQ=="
 }
