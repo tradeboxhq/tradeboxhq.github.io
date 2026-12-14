@@ -1,8 +1,8 @@
 {
  "build": 1140,
  "name": "11.40",
- "notes": "Chart dot blink: white centre kept, only the edge changes colour",
+ "notes": "Smaller chart dot; blink changes only its edge colour",
  "size": 1913376,
- "sha256": "2451247c7c56b9563e85f9da21136a8b976cfb1d2e204c817ad85dd65a282612",
- "sig": "MEUCIFLyWrXtmGqy8YH1eX9C5SvLGvOfNrlqWAaw5ZhJfFJjAiEAngkEiSGJ53WKMiy1RsNVSTULE3+XtUWRlJqrKA8/oUI="
+ "sha256": "22e0a635939a656b9bd2da5baca39df42ac31a8f30b0b3e8adb3ca8a7fb2f37e",
+ "sig": "MEUCIBwMDpLalQuyEdI+wDzsQCDX6+22FP2rW8OoJeY3bkJ0AiEApKEqOVWath2Brq1SRlWWqrMSwhgEfVlJ+KICHt5Zk48="
 }
