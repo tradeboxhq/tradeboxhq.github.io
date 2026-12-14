@@ -1,8 +1,8 @@
 {
- "build": 1144,
- "name": "11.44",
- "notes": "Split bar on all front pages (every holding its own part), top movers, mini dot blink, grey flat lines",
- "size": 1932784,
- "sha256": "5f4421617ef228482dddc2e87a143db29c9486b85417c8a932cda2279fde0abd",
- "sig": "MEUCIDnQIJIlcEf2Wk014R3Ml3FgamhKpSZfx589c2FHbJ1FAiEAuoBLrcF+kNSMgysqwnCj0CdJU6RuM8itAIDOZQgJuew="
+ "build": 1145,
+ "name": "11.45",
+ "notes": "Not moving is grey everywhere (any 0.00% or $0.00 shows grey, no sign)",
+ "size": 1933904,
+ "sha256": "111a7996ef0807740724cad52158b9ecdf605f98a82246754f2c7f4ff0847ee8",
+ "sig": "MEUCIQCCF4/NBwbRV/TuJQq27jan5vXudSZsHUX1AAbMUi7nBAIgLodNm7L1vdYbCy8Ks4/sNXCxZ7tVrW9VsG2x7ceAq6Y="
 }
