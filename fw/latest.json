@@ -1,8 +1,8 @@
 {
- "build": 1140,
- "name": "11.40",
- "notes": "Smaller chart dot; blink changes only its edge colour",
- "size": 1913376,
- "sha256": "22e0a635939a656b9bd2da5baca39df42ac31a8f30b0b3e8adb3ca8a7fb2f37e",
- "sig": "MEUCIBwMDpLalQuyEdI+wDzsQCDX6+22FP2rW8OoJeY3bkJ0AiEApKEqOVWath2Brq1SRlWWqrMSwhgEfVlJ+KICHt5Zk48="
+ "build": 1141,
+ "name": "11.41",
+ "notes": "Settings-change notifications report only the net change",
+ "size": 1918144,
+ "sha256": "39c3dfe24fb86bdb3724468c5f18469d08434f1950928c31d6fa16359b868f1c",
+ "sig": "MEUCIEXhsUPEi267U3jx1aShEX2ir9rXAZ4qI/YAt1uU93bOAiEA8qVZ8irWey17hJ8/Fnz6pqnnJSXAMcxCyMA7jTTcX4o="
 }
