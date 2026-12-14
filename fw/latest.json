@@ -1,8 +1,8 @@
 {
- "build": 1146,
- "name": "11.46",
- "notes": "Charts and their dots move only when a number you can see changes",
- "size": 1934400,
- "sha256": "886d89af7e98ea927239f73e6d49d14c015723e7ea85d01ffe51b14019e860c2",
- "sig": "MEQCIEKEads5GkhDwI7whhbM20Qv01vOLDWDrX17hnjKSxOCAiAX7V3yuikcXD5qOegHAP1fQfeSz50qba97viquWDlgtw=="
+ "build": 1147,
+ "name": "11.47",
+ "notes": "Stocks / crypto split: whole percents, or tenths when a part is under 1%",
+ "size": 1934832,
+ "sha256": "4a2bb522fe92f7a3bec3f47ad83217c2e7e90cd903467a0613cf4eeae5009d15",
+ "sig": "MEUCIB2pn7bQ3LCr/qj8CVjQfNj/JQdYf9qFfg51WwAiNLYQAiEA1JmrSrN2I3XUNvtcAtD0RUbtp1TrgtpPSHsslIAEP6U="
 }
