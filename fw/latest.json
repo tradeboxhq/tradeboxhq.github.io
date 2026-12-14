@@ -1,8 +1,8 @@
 {
- "build": 1145,
- "name": "11.45",
- "notes": "Not moving is grey everywhere (any 0.00% or $0.00 shows grey, no sign)",
- "size": 1933904,
- "sha256": "111a7996ef0807740724cad52158b9ecdf605f98a82246754f2c7f4ff0847ee8",
- "sig": "MEUCIQCCF4/NBwbRV/TuJQq27jan5vXudSZsHUX1AAbMUi7nBAIgLodNm7L1vdYbCy8Ks4/sNXCxZ7tVrW9VsG2x7ceAq6Y="
+ "build": 1146,
+ "name": "11.46",
+ "notes": "Charts and their dots move only when a number you can see changes",
+ "size": 1934400,
+ "sha256": "886d89af7e98ea927239f73e6d49d14c015723e7ea85d01ffe51b14019e860c2",
+ "sig": "MEQCIEKEads5GkhDwI7whhbM20Qv01vOLDWDrX17hnjKSxOCAiAX7V3yuikcXD5qOegHAP1fQfeSz50qba97viquWDlgtw=="
 }
