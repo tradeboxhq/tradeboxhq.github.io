@@ -1,8 +1,8 @@
 {
  "build": 1144,
  "name": "11.44",
- "notes": "Split bar on all front pages, top movers, mini dot blink, grey flat lines",
- "size": 1932048,
- "sha256": "a17893399a0749a4e59f21879f5b15ad8f443cd2516f1d97235493e12b6fe6c2",
- "sig": "MEQCIANMO3E7xqfOoM/pd1mzdan2hA1VwE50EKtm1RbrNRaQAiBweHzgo2Lb0fiZzXLUyFnmMyiGUJRfCofY+jYe3TKYtA=="
+ "notes": "Split bar on all front pages (every holding its own part), top movers, mini dot blink, grey flat lines",
+ "size": 1932784,
+ "sha256": "5f4421617ef228482dddc2e87a143db29c9486b85417c8a932cda2279fde0abd",
+ "sig": "MEUCIDnQIJIlcEf2Wk014R3Ml3FgamhKpSZfx589c2FHbJ1FAiEAuoBLrcF+kNSMgysqwnCj0CdJU6RuM8itAIDOZQgJuew="
 }
