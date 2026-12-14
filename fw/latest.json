@@ -1,8 +1,8 @@
 {
- "build": 1135,
- "name": "11.35",
- "notes": "1H chart: a price every second",
- "size": 1872496,
- "sha256": "5ca0d973169a040b91de1db1103360eaa5fbc20855c0c1484638fb7f176bad98",
- "sig": "MEUCIQCi9+Y+KCOf7mbyHuwukvkUBCOMFnP92H1KmJfjXlJU8AIgV1UGnr6YFyXpVq/VWlXuagGxp90PP6/NtARPqbp62C8="
+ "build": 1136,
+ "name": "11.36",
+ "notes": "1H full hour right after a restart; 1W saved and loaded in the background, rough line first",
+ "size": 1876672,
+ "sha256": "4a50789392ef9b8e3e800f174d243498a1d0addab3964a5e318ea5a9061f65f5",
+ "sig": "MEUCIQCffxFmwmtMYPGd4a2pyVspDCg3rxB3PvC1qoPx3HRBMQIgSVM5jWGTVZqfTVIHLU4z29GktBINn6OmFYp+/0yEygQ="
 }
