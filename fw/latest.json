@@ -1,8 +1,8 @@
 {
- "build": 1137,
- "name": "11.37",
- "notes": "No more freezes; chart dot blinks on every move; robot never gets stuck",
- "size": 1882880,
- "sha256": "a16f3cead87faa3fd694a9d29fd5526c46853f13bb5921acd3e3962ff99c3f3f",
- "sig": "MEYCIQDm0VZXkix1dbnqDXSP8U91JEeh9migZqw621CUfFyDkQIhAIqLtTyR1Tuw5JNFJvxxgVxFbZTvFt6FduUu6RvGMFBX"
+ "build": 1138,
+ "name": "11.38",
+ "notes": "1024x600 bigger and bolder screen",
+ "size": 1913888,
+ "sha256": "82ce00065f73e9ca5a2f26d4c6b6be42c934f85aa5c232d12499d79c6fca68e7",
+ "sig": "MEUCICPGom2NsY6ZUmtr2kepepr3jUJ03/ySD9EsA2+MFQhfAiEAoM7K86YSOmovIJ9dCNXiD3CBZHNoBUM/nAvaW8cKL8Q="
 }

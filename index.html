@@ -16,8 +16,8 @@ button:disabled{opacity:.5}.dim{color:#8a8d93;font-size:13px}.bad{color:#f5a623}
 #tabs button{background:none;color:#aaa;white-space:nowrap}#tabs button.on{background:#2f6fde;color:#fff}
 #t_screen{text-align:center}
 body.scr{max-width:1240px}
-canvas{display:block;box-sizing:border-box;width:min(100%,max(300px,calc((100vh - 140px)*5/3)));aspect-ratio:5/3;height:auto;margin:12px auto 0;border-radius:10px;background:#0b0e13;box-shadow:0 6px 24px #0008;image-rendering:auto}
-@supports(height:100dvh){canvas{width:min(100%,max(300px,calc((100dvh - 140px)*5/3)))}}
+canvas{display:block;box-sizing:border-box;width:min(100%,max(300px,calc((100vh - 140px)*128/75)));aspect-ratio:auto 1024/600;height:auto;margin:12px auto 0;border-radius:10px;background:#0b0e13;box-shadow:0 6px 24px #0008;image-rendering:auto}
+@supports(height:100dvh){canvas{width:min(100%,max(300px,calc((100dvh - 140px)*128/75)))}}
 canvas.up{image-rendering:pixelated;image-rendering:crisp-edges}
 .rip{position:fixed;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid rgba(255,255,255,.55);pointer-events:none;animation:rip .35s ease-out forwards}
 @keyframes rip{from{transform:scale(.4);opacity:1}to{transform:scale(1.4);opacity:0}}
@@ -49,7 +49,7 @@ label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#
 <button id=sAway>Away<small>From anywhere: see it, touch the screen</small></button></div>
 <script>if(location.protocol!='http:'||location.hostname=='localhost')document.getElementById('start').style.display='flex'</script>
 <div id=tabs><button data-t=screen>Screen</button><button data-t=own>What you own</button><button data-t=alerts>Watch &amp; alerts</button><button data-t=settings>Settings</button><button id=lock title="Forget the PIN in this browser" style="margin-left:auto;display:none">&#128274; Lock</button></div>
-<section id=t_screen><canvas id=c width=800 height=480></canvas>
+<section id=t_screen><canvas id=c width=1024 height=600></canvas>
 <div class=dim id=tchint style="margin:6px auto 0;max-width:640px;font-size:12px">Touch the picture like the box's screen: tap a row for details, tap the top for the timeframe, swipe left / right for screens, up / down for pages<span class=hl>, hold for the hold action</span>.</div>
 <div class=padl>The box's button</div><div class=pad id=bb></div>
 <div class=padl>Go to</div><div class=pad id=bg></div>
@@ -146,7 +146,7 @@ const $=i=>document.getElementById(i);
 const AWAY=location.protocol!='http:'||location.hostname=='localhost';   // (localhost: testing on a computer)
 // A saved icon can keep an old copy of the away page for a while: ask the web for the page each time, and if it's
 // a newer one (make_viewer.py writes the build into PAGE_V), reload once so the new copy shows.
-const PAGE_V=1137559;
+const PAGE_V=1138024;
 if(AWAY&&location.protocol=='https:')fetch(location.pathname,{cache:'no-cache'}).then(r=>r.text()).then(t=>{const v=(t.match(/PAGE_V=(\d+)/)||[])[1];
  if(v&&+v!=PAGE_V&&sessionStorage.tbpv!=v){sessionStorage.tbpv=v;location.reload()}}).catch(()=>{});
 if(AWAY)(function(){
@@ -755,12 +755,12 @@ function tab(t){if(!TABS.includes(t)||(AWAY&&t=='settings'))t='screen';cur=t;
  if(!AWAY&&location.hash!='#'+t)history.replaceState(null,'','#'+t);if(t=='screen')live();window.scrollTo(0,0)}
 document.querySelectorAll('#tabs button[data-t]').forEach(x=>x.onclick=()=>tab(x.dataset.t));
 // ---- Screen: the box's own display buffer, asked for again as soon as one arrives (only while this tab shows)
-const CV=$('c'),X=CV.getContext('2d');let im=X.createImageData(800,480),AC=null,TU=null,seq=-1,fseq=null,looping=false;
+const CV=$('c'),X=CV.getContext('2d');let im=X.createImageData(1024,600),AC=null,TU=null,seq=-1,fseq=null,looping=false;
 // Color screen pictures: size, palette, then one byte per run: (color<<3)|n, n<7 = n+1 pixels, 7 = 8 + next byte.
 function rleTo(d,i,dst,rows,W){let ri=0,x=0,y=rows?rows[0]:0;const nr=rows?rows.length:dst.length/W;
  while(i<d.length&&ri<nr){const b=d[i++],c=b>>3;let n=b&7;n=n<7?n+1:8+d[i++];
   while(n-->0){dst[y*W+x]=c;if(++x==W){x=0;ri++;if(ri>=nr)return;y=rows?rows[ri]:ri}}}}
-// v11.32: the picture is the 7" screen (800x480; any size the box sends is fine). Painted 4 bytes at a time.
+// v11.32: the picture is the 7" screen (1024x600 since v11.38; any size the box sends is fine). Painted 4 bytes at a time.
 const LE=new Uint8Array(new Uint32Array([1]).buffer)[0]==1;
 function drawC(d,f,dark){if(d.length<5)return;const W=d[0]|d[1]<<8,H=d[2]|d[3]<<8,np=d[4],P=d.subarray(5,5+np*3),N=W*H;
  if(CV.width!=W||CV.height!=H){CV.width=W;CV.height=H;im=X.createImageData(W,H);crisp()}
@@ -792,18 +792,18 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cur=='scr
 function P(u){fetch(u,{method:'POST',headers:{'X-TB':'1'}})}
 function b(v){P('/btn?v='+v)}
 // touching the screen picture: like the box's screen (tap, hold, swipes; see touch7At on the box). v11.32: on the
-// 7" picture (800x480 spots), at home (/touch7) and away (locked, through the relay: taps and swipes, no hold)
+// 7" picture (its own spots, 1024x600), at home (/touch7, with its size) and away (locked, through the relay: taps and swipes, no hold)
 (function(){const c=document.getElementById('c');if(!c)return;c.style.touchAction='none';c.style.cursor='pointer';
 let d=null,lt=0;
 const at=e=>{const r=c.getBoundingClientRect(),w=c.clientWidth||1,h=c.clientHeight||1,W=c.width,H=c.height;return[Math.max(0,Math.min(W-1,Math.round((e.clientX-r.left-c.clientLeft)*W/w))),Math.max(0,Math.min(H-1,Math.round((e.clientY-r.top-c.clientTop)*H/h))) ]};
 const AG={tap:'t',swl:'L',swr:'R',swu:'U',swd:'D'};
-const T=(g,p)=>{if(!AWAY){P('/touch7?g='+g+'&x='+p[0]+'&y='+p[1]);return}if(AG[g]&&window.awayTap)awayTap(AG[g],p[0],p[1])};
+const T=(g,p)=>{if(!AWAY){P('/touch7?g='+g+'&x='+p[0]+'&y='+p[1]+'&w='+c.width+'&h='+c.height);return}if(AG[g]&&window.awayTap)awayTap(AG[g],p[0],p[1])};
 const rip=e=>{const r=document.createElement('div');r.className='rip';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),400)};
 c.addEventListener('pointerdown',e=>{if(e.pointerType=='mouse'&&e.button!==0)return;try{c.setPointerCapture(e.pointerId)}catch(x){}d={p:at(e),t:Date.now()};rip(e)});
 c.addEventListener('pointerup',e=>{if(!d)return;const q=at(e),dx=q[0]-d.p[0],dy=q[1]-d.p[1],D=d;d=null;
-if(Math.abs(dx)>100&&Math.abs(dx)>Math.abs(dy)){T(dx<0?'swl':'swr',D.p);return}
-if(Math.abs(dy)>60&&Math.abs(dy)>Math.abs(dx)){T(dy<0?'swu':'swd',D.p);return}
-if(Math.abs(dx)+Math.abs(dy)>30)return;
+if(Math.abs(dx)>128&&Math.abs(dx)>Math.abs(dy)){T(dx<0?'swl':'swr',D.p);return}
+if(Math.abs(dy)>75&&Math.abs(dy)>Math.abs(dx)){T(dy<0?'swu':'swd',D.p);return}
+if(Math.abs(dx)+Math.abs(dy)>38)return;
 if(Date.now()-D.t>600){if(!AWAY)T('long',D.p);return}
 const now=Date.now();if(now-lt<300)return;lt=now;T('tap',D.p)});
 c.addEventListener('pointercancel',()=>{d=null});c.addEventListener('contextmenu',e=>e.preventDefault())})();
