@@ -1,8 +1,8 @@
 {
- "build": 1141,
- "name": "11.41",
- "notes": "Settings-change notifications report only the net change",
- "size": 1918144,
- "sha256": "39c3dfe24fb86bdb3724468c5f18469d08434f1950928c31d6fa16359b868f1c",
- "sig": "MEUCIEXhsUPEi267U3jx1aShEX2ir9rXAZ4qI/YAt1uU93bOAiEA8qVZ8irWey17hJ8/Fnz6pqnnJSXAMcxCyMA7jTTcX4o="
+ "build": 1142,
+ "name": "11.42",
+ "notes": "Uses the empty screen space: bigger chart, row mini charts, two-column pages, portfolio split bar",
+ "size": 1924688,
+ "sha256": "51f76a86395eace3f512e7bd7a3d4239532be60db44a4cf28493d91afba9bf5f",
+ "sig": "MEYCIQCu/y1dH3nneNfIW5L2ViwOKxOJOu5UGBiMpdBmPM1jngIhANwIiMZhUVDKGLgs6kbVSlsC0k/NPXIYWp8426i8EhP3"
 }
