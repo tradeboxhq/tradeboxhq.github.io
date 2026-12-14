@@ -1,8 +1,8 @@
 {
- "build": 1139,
- "name": "11.39",
- "notes": "Chart dot blink: same size, color only",
- "size": 1913392,
- "sha256": "d9a87ab95e49f504aab38136e44c80249c350b5bc0c6f1ad04f3190fc1c9ef2d",
- "sig": "MEUCIQDaJVhGEFGw1UuCVlT4DzU7UE2LsWEhBDQ3TTKTYcvLdQIgA1Q/Qv6NMn84xvi3Y7hk1TIxr+mb4Deo9VKRn4TOuBU="
+ "build": 1140,
+ "name": "11.40",
+ "notes": "Chart dot blink: white centre kept, only the edge changes colour",
+ "size": 1913376,
+ "sha256": "2451247c7c56b9563e85f9da21136a8b976cfb1d2e204c817ad85dd65a282612",
+ "sig": "MEUCIFLyWrXtmGqy8YH1eX9C5SvLGvOfNrlqWAaw5ZhJfFJjAiEAngkEiSGJ53WKMiy1RsNVSTULE3+XtUWRlJqrKA8/oUI="
 }
