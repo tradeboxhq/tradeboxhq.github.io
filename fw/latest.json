@@ -1,8 +1,8 @@
 {
- "build": 1136,
- "name": "11.36",
- "notes": "1H full hour right after a restart; 1W saved and loaded in the background, rough line first",
- "size": 1876672,
- "sha256": "4a50789392ef9b8e3e800f174d243498a1d0addab3964a5e318ea5a9061f65f5",
- "sig": "MEUCIQCffxFmwmtMYPGd4a2pyVspDCg3rxB3PvC1qoPx3HRBMQIgSVM5jWGTVZqfTVIHLU4z29GktBINn6OmFYp+/0yEygQ="
+ "build": 1137,
+ "name": "11.37",
+ "notes": "No more freezes; chart dot blinks on every move; robot never gets stuck",
+ "size": 1882880,
+ "sha256": "a16f3cead87faa3fd694a9d29fd5526c46853f13bb5921acd3e3962ff99c3f3f",
+ "sig": "MEYCIQDm0VZXkix1dbnqDXSP8U91JEeh9migZqw621CUfFyDkQIhAIqLtTyR1Tuw5JNFJvxxgVxFbZTvFt6FduUu6RvGMFBX"
 }
