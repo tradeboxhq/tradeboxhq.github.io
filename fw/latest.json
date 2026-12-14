@@ -1,8 +1,8 @@
 {
- "build": 1142,
- "name": "11.42",
- "notes": "Uses the empty screen space: bigger chart, row mini charts, two-column pages, portfolio split bar",
- "size": 1924688,
- "sha256": "51f76a86395eace3f512e7bd7a3d4239532be60db44a4cf28493d91afba9bf5f",
- "sig": "MEYCIQCu/y1dH3nneNfIW5L2ViwOKxOJOu5UGBiMpdBmPM1jngIhANwIiMZhUVDKGLgs6kbVSlsC0k/NPXIYWp8426i8EhP3"
+ "build": 1143,
+ "name": "11.43",
+ "notes": "Mini charts follow the big charts' rules; split bar words above a narrow part",
+ "size": 1928144,
+ "sha256": "2df91d2892aaf4039e71c38228128811da85ec4edc2858856d77f5f245f4a50a",
+ "sig": "MEYCIQDCjuInFbw0obyV7NODyT1qDl3t43D4uQNVpVc0+8fcIwIhALryfOrmPPWNC8M/gp0gCwRkqVqTTREzlwHUkkyPJMeX"
 }
