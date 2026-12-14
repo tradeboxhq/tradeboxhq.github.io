@@ -1,8 +1,8 @@
 {
- "build": 1143,
- "name": "11.43",
- "notes": "Mini charts follow the big charts' rules; split bar words above a narrow part",
- "size": 1928144,
- "sha256": "2df91d2892aaf4039e71c38228128811da85ec4edc2858856d77f5f245f4a50a",
- "sig": "MEYCIQDCjuInFbw0obyV7NODyT1qDl3t43D4uQNVpVc0+8fcIwIhALryfOrmPPWNC8M/gp0gCwRkqVqTTREzlwHUkkyPJMeX"
+ "build": 1144,
+ "name": "11.44",
+ "notes": "Split bar on all front pages, top movers, mini dot blink, grey flat lines",
+ "size": 1932048,
+ "sha256": "a17893399a0749a4e59f21879f5b15ad8f443cd2516f1d97235493e12b6fe6c2",
+ "sig": "MEQCIANMO3E7xqfOoM/pd1mzdan2hA1VwE50EKtm1RbrNRaQAiBweHzgo2Lb0fiZzXLUyFnmMyiGUJRfCofY+jYe3TKYtA=="
 }
