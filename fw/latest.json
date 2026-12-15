@@ -1,8 +1,8 @@
 {
- "build": 1158,
- "name": "11.58",
- "notes": "No grey on charts except stocks on 1m / 15m / 1H (market closed)",
- "size": 1782864,
- "sha256": "82abc9e5a6e302295bcd0a7a6ce10e4c83ae139da2237b612f297af7e0b0cc90",
- "sig": "MEUCIQDUQuOen4DMmpUomRzcVw7ao3utzEjkJA2/oBB67BFDRwIgRReaMmXyVuVWYKsQCfHVOktcwTyBxNeOACCjq1aQmG4="
+ "build": 1159,
+ "name": "11.59",
+ "notes": "The 1m and 15m timeframes removed (1D, 1W, 1M, 1Y, 1H)",
+ "size": 1782432,
+ "sha256": "fc7fbe3c5348b8dd978d1f772b887a08404bb938bc589989d7d938c948582e80",
+ "sig": "MEUCIQC3HhYW3sgQb9rBeP17aDVcjv3mZMb527rJJmbVJu0BywIgd/Ol0cUw0JKN8x1W932u0mn87BbS34tCwb590+KHPCk="
 }
