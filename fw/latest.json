@@ -1,8 +1,8 @@
 {
- "build": 1148,
- "name": "11.48",
- "notes": "Stocks / crypto split: whole percents, or tenths when a part is under 1%",
- "size": 1934832,
- "sha256": "a53883c4755e57ba4a3bc3f8933172da141d163bbb3e8aa6b6d819cd6ccd9e37",
- "sig": "MEUCIQCgGWEtDS2NZAIRN4phS7JJ44Gp9qb5c2jSw6j/cpHGRAIgCL3NoaUMS4jBXFnCCp+rMYnSI/NO4kFSAdbQD/mnlGg="
+ "build": 1149,
+ "name": "11.49",
+ "notes": "Saved charts moved off the full settings storage onto the flash disk",
+ "size": 1938272,
+ "sha256": "13ce531da7bae734b9dfdd5f0f6d89bf6f5ad9563eadf63fa277f8994f67a161",
+ "sig": "MEYCIQCFX/6xkL20BGH3cLF8E5bCSkJRs1lAkfQWYDTQztZXcQIhAMjob8L+yv98PM7HI/5/E8OWrlZha0Jqk4Uicv5gDHRk"
 }
