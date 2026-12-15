@@ -1,8 +1,8 @@
 {
- "build": 1154,
- "name": "11.54",
- "notes": "Import a file removed (type other brokers' trades in by hand; Coinbase still syncs); no seconds box on trades",
- "size": 1782944,
- "sha256": "7e55d92ccf44df838718d3e333f81b2e50eaba673f93b9142d0a745deec87374",
- "sig": "MEUCIQDTD4RlVIXF9IedL0IoCk9IiVRKBfDgGLWxS/85dFni3AIgY+tF0ROiGRS7Rjy1w91MGY5FRmzeLvzPiKm6jCQudWo="
+ "build": 1155,
+ "name": "11.55",
+ "notes": "Charts follow the $ / % when you buy: a buy's cost comes off the line from the moment you bought, on every timeframe",
+ "size": 1783472,
+ "sha256": "fb26d5b32f6366bd5dac47c64a188715005529faecce5ac566b79a30ed15e125",
+ "sig": "MEUCIGpbvqz7dyuF+WclPkl4BsmVSJHsbk9S1nJ6QZ7PMKpjAiEAyh6ChFZkWl3z/A2iyEXUL3iKlkCzGAjRHwyqRuTEeXU="
 }
