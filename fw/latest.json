@@ -1,8 +1,8 @@
 {
- "build": 1153,
- "name": "11.53",
- "notes": "Coin big-move and wallet alerts go off; 1m-1Y total lines count every holding; Import a file reads Interactive Brokers files; alerted rows no longer glow (only the bell); connected accounts: Coinbase only.",
- "size": 1797088,
- "sha256": "fd3417949d773503d0f4ef1f720973cb8d148be49590a229dfbfc8ba20b4ac1e",
- "sig": "MEUCIGpV+gxHCLKEM95aX/ZBrRVgqXATFNBzgm66la8KsoSzAiEAlUfkRTu78seZZNEDk5htiI7ous4neEhNWyBL+po+cBo="
+ "build": 1154,
+ "name": "11.54",
+ "notes": "Import a file removed (type other brokers' trades in by hand; Coinbase still syncs); no seconds box on trades",
+ "size": 1782944,
+ "sha256": "7e55d92ccf44df838718d3e333f81b2e50eaba673f93b9142d0a745deec87374",
+ "sig": "MEUCIQDTD4RlVIXF9IedL0IoCk9IiVRKBfDgGLWxS/85dFni3AIgY+tF0ROiGRS7Rjy1w91MGY5FRmzeLvzPiKm6jCQudWo="
 }

@@ -7,7 +7,7 @@ a{color:#8ab4ff}h1{font-size:21px;margin:10px 0 4px}h2{font-size:14px;margin:26p
 .row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:9px 0;border-bottom:1px solid #26282d}
 .row:last-child{border-bottom:0}.grow{flex:1;min-width:120px}.row.dim{display:block;line-height:1.45}
 input,select{font:15px system-ui,sans-serif;background:#0f1013;color:#eee;border:1px solid #34363c;border-radius:7px;padding:7px;box-sizing:border-box;max-width:100%}
-input.n{width:100px}input.s{width:130px;text-transform:uppercase}input.d{width:150px}input.h{width:64px}input.sec{width:62px}
+input.n{width:100px}input.s{width:130px;text-transform:uppercase}input.d{width:150px}input.h{width:64px}
 button{font:600 14px system-ui,sans-serif;padding:8px 13px;border-radius:8px;border:0;background:#2c2f36;color:#eee;cursor:pointer}
 button.x{background:none;color:#ef6b6b;font-size:20px;padding:0 8px}button.go{background:#2f6fde;color:#fff;font-size:16px;padding:12px 20px}
 button:disabled{opacity:.5}.dim{color:#8a8d93;font-size:13px}.bad{color:#f5a623}.lby{color:#22c55e;font-weight:600}.lsl{color:#ef4444;font-weight:600}.hit{color:#4cd964;font-weight:700}
@@ -59,9 +59,8 @@ label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#
 <section id=t_own>
 <h2>What you own</h2><div id=lots class=card></div>
 <div class=card><div class=row><b>Add a buy or a sell</b></div>
-<div class=row><select id=lx onchange="lxSet()"><option value=0>Buy<option value=1>Sell</select><input id=ls class=s placeholder="VOO or BTC/USD" autocapitalize=characters><span id=ln class=dim></span><input id=lq class=n placeholder=shares inputmode=decimal><input id=lp class=n placeholder="or $ (USD)" inputmode=decimal><label class=dim><span id=lw>bought</span> <input id=ld class=d type=date></label><label class=dim>at <input id=lh class=h maxlength=8 placeholder="16:14" title="24-hour time, like 16:14"></label><label class=dim>: <input id=lsec class=sec type=number min=0 max=59 step=1 inputmode=numeric placeholder=sec title=seconds> <span id=lz>Eastern time</span></label><button onclick="addLot()">Add</button></div>
-<div class="row dim">When you bought it: the date, and the time on a 24-hour clock, the way statements show it (16:14 = 4:14 pm; hours and minutes, then the seconds in the small box if your statement has them). <b>Stocks: Eastern (New York) time. Coins: UTC.</b> Those are each market's own clock; the box's clock setting doesn't change this.. The 1W / 1M / 1Y numbers only count from then; with no date they count from when the box first had the buy. $ paid = the total incl. fees. Leave it empty and the box looks up the market price at that minute instead (fees not included). <b>A sell:</b> the shares or coins you sold and the $ you got after fees; from that minute the charts count the $ you got instead of the shares (a flat line, not a drop), and what's left keeps its average cost (like Coinbase).</div></div>
-<div class=card><div class=row><b class=grow>Import a file</b><label class=dim title="Tick for a file of stock trades whose layout looks like a crypto one (such as Coinbase stocks): its tickers stay stocks, not coins"><input type=checkbox id=csvstk> These are stocks</label><input type=file id=csvf accept=".csv,text/csv" onchange="csvPick(this)"></div><div class="row dim">A CSV of your transactions from Vanguard, Fidelity, Schwab, Interactive Brokers, Coinbase (crypto or stocks) or most other brokers (their activity / history page has a Download button). The buys and sells in it are added like ones you typed; ones already here are skipped. Dividends, transfers and cash are left out. Fees count: a buy's cost includes its fee and a sell's money is after it (when the file's total leaves the fee out, its fee column is added). For a Coinbase stocks file, tick <b>These are stocks</b> first unless the file says which rows are stocks. Interactive Brokers: a Flex Query (Trades section, as CSV) or an Activity Statement downloaded as CSV; US-dollar stocks and crypto come in at IBKR's own trade times.</div></div>
+<div class=row><select id=lx onchange="lxSet()"><option value=0>Buy<option value=1>Sell</select><input id=ls class=s placeholder="VOO or BTC/USD" autocapitalize=characters><span id=ln class=dim></span><input id=lq class=n placeholder=shares inputmode=decimal><input id=lp class=n placeholder="or $ (USD)" inputmode=decimal><label class=dim><span id=lw>bought</span> <input id=ld class=d type=date></label><label class=dim>at <input id=lh class=h maxlength=8 placeholder="16:14" title="24-hour time, like 16:14"></label><span id=lz class=dim>Eastern time</span><button onclick="addLot()">Add</button></div>
+<div class="row dim">When you bought it: the date, and the time on a 24-hour clock, the way statements show it (16:14 = 4:14 pm). <b>Stocks: Eastern (New York) time. Coins: UTC.</b> Those are each market's own clock; the box's clock setting doesn't change this.. The 1W / 1M / 1Y numbers only count from then; with no date they count from when the box first had the buy. $ paid = the total incl. fees. Leave it empty and the box looks up the market price at that minute instead (fees not included). <b>A sell:</b> the shares or coins you sold and the $ you got after fees; from that minute the charts count the $ you got instead of the shares (a flat line, not a drop), and what's left keeps its average cost (like Coinbase).</div></div>
 <h2>Connected accounts</h2><div id=accs class=card></div>
 </section><section id=t_alerts>
 <h2>Watchlist</h2><div id=watch class=card></div>
@@ -146,7 +145,7 @@ const $=i=>document.getElementById(i);
 const AWAY=location.protocol!='http:'||location.hostname=='localhost';   // (localhost: testing on a computer)
 // A saved icon can keep an old copy of the away page for a while: ask the web for the page each time, and if it's
 // a newer one (make_viewer.py writes the build into PAGE_V), reload once so the new copy shows.
-const PAGE_V=1153767;
+const PAGE_V=1154652;
 if(AWAY&&location.protocol=='https:')fetch(location.pathname,{cache:'no-cache'}).then(r=>r.text()).then(t=>{const v=(t.match(/PAGE_V=(\d+)/)||[])[1];
  if(v&&+v!=PAGE_V&&sessionStorage.tbpv!=v){sessionStorage.tbpv=v;location.reload()}}).catch(()=>{});
 if(AWAY)(function(){
@@ -314,14 +313,13 @@ function nyEpoch(d,hh,mm){const [y,m,dd]=d.split('-').map(Number);let t=Date.UTC
   const seen=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute)/1000;t+=Date.UTC(y,m-1,dd,hh,mm)/1000-seen}return t}
 // A day with no time: stocks count from that day's 9:30 open (a weekend buy fills Monday), crypto from midnight
 // (stocks: New York time; coins: UTC. A coin with no time counts from 00:00 UTC, when its daily bar starts)
-// time box (hh:mm) + seconds box -> "hh:mm:ss" ("" = no time); every browser shows the seconds box
+// time box (hh:mm) -> "hh:mm:00" ("" = no time); v11.54: no seconds box (no statement has them)
 // the time is typed on a 24-hour clock (16:14, or 1614); 4:14 pm also works. null = not a time
 const hm=v=>{v=(v||'').trim();if(!v)return '';const m=/^(\d{1,2}):?(\d{2})\s*([ap])?\.?m?\.?$/i.exec(v);if(!m)return null;
  let h=+m[1];const mi=+m[2],ap=(m[3]||'').toLowerCase();if(ap){if(h<1||h>12)return null;h=h%12+(ap=='p'?12:0)}
  return h>23||mi>59?null:String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')};
 const okTime=e=>{const v=hm(e.value);if(v===null)return false;e.value=v;return true};
-const hms=(h,sec)=>{h=hm(h);return h?h+':'+String(Math.min(59,Math.max(0,parseInt(sec)||0))).padStart(2,'0'):''};
-const okSec=e=>e.value===''||(/^\d{1,2}$/.test(e.value)&&+e.value<=59);
+const hms=h=>{h=hm(h);return h?h+':00':''};
 const fromParts=(d,h,s)=>{if(!d)return 0;const coin=s&&s.includes('/');
  if(h){const [hh,mm,ss]=(h+':0:0').split(':').map(Number);if(coin){const [y,m,dd]=d.split('-').map(Number);return Date.UTC(y,m-1,dd,hh,mm,ss||0)/1000}return nyEpoch(d,hh,mm)+(ss||0)}
  if(coin)return Date.parse(d+'T00:00:00Z')/1000;
@@ -369,7 +367,7 @@ function priceText(s,mult){const p=C.px[s];if(p!=null)return money(p*mult);
 const ACC=[['cb','Coinbase','API key name: organizations/.../apiKeys/...','Private key: -----BEGIN EC PRIVATE KEY----- ...','coinbase.com &gt; Settings &gt; <b>Developer settings</b> (opens the Coinbase Developer Platform) &gt; API Keys &gt; Secret API Keys &gt; <b>Create API key</b>. Give it a nickname; under API restrictions allow only <b>View</b>; under Advanced Settings change the signature algorithm to <b>ECDSA</b> (Ed25519 doesn\'t work). Copy the <b>API key name</b> (the long organizations/.../apiKeys/... one, not the nickname) into the first box and the <b>private key</b> (all of it, the BEGIN and END lines too) into the second: Coinbase shows it only once. IP allowlist: optional (your home\'s public IP; leave it open if your internet\'s address changes).']];
 function ago(t){if(!t)return '';const m=Math.round((Date.now()/1000-t)/60);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'}
 function drawAcc(){const R=$('accs');R.innerHTML='';const A=C.acc||{};
- R.append(el('<span class="dim grow">A read-only Coinbase key: the box reads your balances and trades every 15 min, so the numbers and charts follow your real accounts. A buy you typed that matches a synced trade isn\'t counted twice; anything else you type still counts. Keys stay hidden like the others, and a read-only key can\'t trade or move money. If a sync fails, the reason shows here. (Other brokers: Import a file.)</span><button onclick="syncNow()">Sync now</button>'));
+ R.append(el('<span class="dim grow">A read-only Coinbase key: the box reads your balances and trades every 15 min, so the numbers and charts follow your real accounts. A buy you typed that matches a synced trade isn\'t counted twice; anything else you type still counts. Keys stay hidden like the others, and a read-only key can\'t trade or move money. If a sync fails, the reason shows here. (Other brokers: add your trades by hand above.)</span><button onclick="syncNow()">Sync now</button>'));
  ACC.forEach(([k,name,l1,l2,help])=>{const a=A[k]||{};
   const st=!a.len?'<span class=dim>not connected</span>':a.bad?'<span class=bad>'+esc(a.msg||'not working')+'</span>':a.ok?'<span class=hit>synced '+ago(a.ok)+'</span> <span class=dim>'+esc(a.msg||'')+'</span>':'<span class=dim>connected: first sync soon</span>';
   const ph=a.len?'•'.repeat(Math.max(0,a.len-a.end.length))+a.end:l1;
@@ -380,136 +378,12 @@ function drawAcc(){const R=$('accs');R.innerHTML='';const A=C.acc||{};
   R.append(f);
   if(a.len)f.lastChild.onclick=()=>{if(confirm('Disconnect '+name+'? Its synced buys and sells go away after Save.')){$('ai_'+k).value='-';changed()}};
   f.querySelectorAll('input,textarea').forEach(e=>e.addEventListener('input',changed));
-  if(k=='cb')R.append(el('<label class=grow><input type=checkbox id=cbstk onchange="changed()"'+(a.stk?' checked':'')+'> Also bring in stock trades from Coinbase</label><span class=dim style="font-size:12px">Off: crypto only, as before. On: your Coinbase stock buys and sells (with their fees) sync too, as stocks. If the key can\'t see them, the line above says so; then import the stocks CSV from Coinbase\'s website instead.</span>'));
+  if(k=='cb')R.append(el('<label class=grow><input type=checkbox id=cbstk onchange="changed()"'+(a.stk?' checked':'')+'> Also bring in stock trades from Coinbase</label><span class=dim style="font-size:12px">Off: crypto only, as before. On: your Coinbase stock buys and sells (with their fees) sync too, as stocks. If the key can\'t see them, the line above says so; then type those trades in by hand instead.</span>'));
   R.append(el('<span class=dim style="font-size:12px">'+help+'</span>'))})}
 function accFields(){const o={};let any=false;for(const [k] of ACC){const i=$('ai_'+k),s=$('as_'+k);const id=i?i.value.trim():'',sec=s?s.value.trim():'';if(id||sec){o[k]={id,sec};any=true}}const ck=$('cbstk');if(ck&&ck.checked!=!!((C.acc||{}).cb||{}).stk){o.cb=Object.assign(o.cb||{id:'',sec:''},{stk:ck.checked});any=true}return any?o:false}
 function accClear(){for(const [k] of ACC){const i=$('ai_'+k),s=$('as_'+k);if(i)i.value='';if(s)s.value=''}}
 async function syncNow(){try{alert(await send('/acct/sync',{}))}catch(e){alert(e.message)}}
 const accName=k=>(ACC.find(a=>a[0]==['','cb'][k])||[0,'an account'])[1];
-// ---- import a CSV of transactions (Vanguard, Fidelity, Schwab, Coinbase crypto and stocks, most brokers): read here in the browser
-// v11.33: fees count like the Coinbase sync: a buy's $ includes its fee, a sell's is after it. A total that already
-// includes them (Net Amount, Coinbase's "Total (inclusive of fees...)") is used as it is; a total that is just
-// price x shares, or no total, gets the fee column(s) added to a buy / taken off a sell. Stock or coin per row (an
-// asset-class column, else the file's layout, else the "These are stocks" box); a reversal row cancels its trade.
-// v11.53: Interactive Brokers: an Activity Statement CSV ("Trades,Header,..." sections) or a Flex Query CSV (its own
-// column names: AssetClass, Buy/Sell, IBCommission...). US-dollar stocks and crypto only; the side from Buy/Sell, else
-// the quantity's sign; one level of detail (orders, else executions: closed lots and summaries repeat them); a
-// cancelled trade ("BUY (Ca.)" or code Ca) takes its trade out; IBKR's times are New York time; "BRK B" -> BRK.B.
-// null = not an IBKR file (then the general reader below).
-function ibTime(v,s){v=String(v||'').trim();if(!v)return 0;let y,mo,d,m,rest='';
- const M={JAN:1,FEB:2,MAR:3,APR:4,MAY:5,JUN:6,JUL:7,AUG:8,SEP:9,OCT:10,NOV:11,DEC:12};
- if((m=/^(\d{4})-?(\d{2})-?(\d{2})(.*)$/.exec(v))){y=+m[1];mo=+m[2];d=+m[3];rest=m[4]}
- else if((m=/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})(.*)$/.exec(v))){let a=+m[1],b=+m[2];if(a>12)[a,b]=[b,a];mo=a;d=b;y=+m[3];rest=m[4]}
- else if((m=/^(\d{1,2})-([A-Za-z]{3})-(\d{2,4})(.*)$/.exec(v))){d=+m[1];mo=M[m[2].toUpperCase()];y=+m[3];rest=m[4]}
- else return 0;
- if(y<100)y+=2000;if(!(mo>=1&&mo<=12&&d>=1&&d<=31))return 0;
- const ds=y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0'),tm=/(\d{2}):?(\d{2}):?(\d{2})/.exec(rest);
- if(!tm||+tm[1]>23||+tm[2]>59)return fromParts(ds,'',s);
- return nyEpoch(ds,+tm[1],+tm[2])+Math.min(59,+tm[3])}
-function ibkrRows(R){const lc=r=>r.map(v=>String(v||'').trim().toLowerCase().replace(/\s+/g,' '));
- const IBC=/^(ibcommission|levelofdetail|assetclass|clientaccountid|currencyprimary|ibexecid|conid)$/;
- const act=R.some(r=>r[0]=='Trades'&&r[1]=='Header');let flex=false;
- if(!act)for(let i=0;i<R.length&&i<60;i++){let x=lc(R[i]);if(x[0]=='header')x=x.slice(2);if(x.includes('symbol')&&x.some(v=>IBC.test(v))){flex=true;break}}
- if(!act&&!flex)return null;
- const T=[];let h=null;
- for(const r0 of R){
-  if(act){if(r0[0]!='Trades')continue;if(r0[1]=='Header'){h=lc(r0.slice(2));continue}if(r0[1]=='Data'&&h)T.push({r:r0.slice(2),h});continue}
-  let r=r0;const tag=String(r[0]||'').trim().toUpperCase();
-  if(/^(BOF|EOF|BOA|EOA|BOS|EOS)$/.test(tag))continue;
-  if(tag=='HEADER'||tag=='DATA')r=r.slice(2);
-  const x=lc(r);
-  if(x.includes('symbol')&&x.includes('quantity')&&!x.some(v=>/^[-+]?[\d.,]+$/.test(v))){h=x;continue}
-  if(!h||r.length<3||!['buy/sell','tradeprice','datetime','tradedate'].some(n=>h.includes(n)))continue;   // (open positions, cash...)
-  T.push({r,h})}
- const g=(e,...n)=>{for(const k of n){const j=e.h.indexOf(k);if(j>=0)return String(e.r[j]||'').trim()}return ''};
- const lvl=e=>g(e,act?'datadiscriminator':'levelofdetail').toUpperCase(),L=new Set(T.map(lvl));
- const keep=['ORDER','EXECUTION','TRADE'].find(v=>L.has(v))||'';
- const rows=[];let other=0,usd=0,kinds=0,nfee=0;
- for(const e of T){const lv=lvl(e);if(keep&&lv!=keep)continue;
-  const k=g(e,'assetclass','asset category').toUpperCase(),coin=/^CRYPTO/.test(k);
-  if(k&&!coin&&!/^(STK|STOCKS?)$/.test(k)){kinds++;continue}
-  const cur=g(e,'currencyprimary','currency').toUpperCase();if(cur&&cur!='USD'){usd++;continue}
-  let s=g(e,'symbol').toUpperCase().replace(/\s+/g,'.');if(!s){other++;continue}
-  if(coin&&!s.includes('/'))s+='/USD';
-  if(!okSym(s)){other++;continue}
-  const num=v=>{v=String(v||'').replace(/[$,\s]/g,'');const n=parseFloat(v);return isNaN(n)?NaN:n};
-  let q=num(g(e,'quantity'));if(!(Math.abs(q)>0)){other++;continue}
-  const bs=g(e,'buy/sell').toUpperCase(),code=g(e,'notes/codes','code');
-  const sell=bs?/SELL/.test(bs):q<0;q=Math.abs(q);
-  if(/\(CA/.test(bs)||/(^|;)\s*Ca\s*(;|$)/.test(code)){rows.push({s,q,x:bs?(sell?1:0):-1,rv:1});continue}   // (no Buy/Sell column: a cancel's sign is the reverse of its trade's, so either side)
-  const net=Math.abs(num(g(e,'netcash'))),pr=Math.abs(num(g(e,'proceeds'))),px=Math.abs(num(g(e,'tradeprice','t. price')));
-  const fee=Math.abs(num(g(e,'ibcommission','comm/fee','comm in usd')))||0;
-  const gross=pr>0?pr:px>0?px*q:0;let p=net>0?net:gross>0?(sell?gross-fee:gross+fee):0;
-  if(fee>0&&p>0)nfee++;if(!(p>0))p=0;
-  rows.push({s,q,x:sell?1:0,p,t:ibTime(g(e,'datetime','date/time')||g(e,'tradedate','date'),s)})}
- const note=(usd?' ('+usd+' trades not in US dollars were skipped.)':'')+(kinds?' ('+kinds+' options, futures, forex or bonds were skipped: the box follows stocks and crypto.)':'');
- return {rows,other,nfee,note}}
-function ibkrImport(ib){const add=[],rev=[];let dup=0;
- ib.rows.forEach(l=>{if(l.rv){rev.push({s:l.s,q:l.q,x:l.x});return}if(csvDup(l.s,l.x,l.q,l.t)){dup++;return}add.push(l.x?{s:l.s,q:l.q,p:l.p,t:l.t,e:0,n:0,x:1}:{s:l.s,q:l.q,p:l.p,t:l.t,e:0,n:0})});
- if(!ib.rows.length&&!ib.note)return alert('That looks like an Interactive Brokers file, but it has no trades in it. Make the Flex Query (or Activity Statement) with the Trades section, as CSV.');
- csvFinish(add,rev,dup,ib.other,ib.nfee,ib.note)}
-// one place for "already in your list" (typed or synced: same symbol and side, quantity within 3 %, within 2 days)
-const csvDup=(s,x,q,t)=>{const same=l=>l.s==s&&(l.x?1:0)==x&&Math.abs(l.q-q)<=0.03*q&&(!l.t||!t||Math.abs(l.t-t)<=2*86400);return C.lots.some(same)||(C.sync||[]).some(same)};
-function csvRows(t){const R=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
- if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
- else if(c=='"')q=true;else if(c==','){row.push(f);f=''}
- else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);R.push(row);row=[];f=''}else f+=c}
- if(f||row.length){row.push(f);R.push(row)}return R}
-function csvPick(inp){const fl=inp.files&&inp.files[0];if(!fl)return;const stk=!!($('csvstk')&&$('csvstk').checked);const rd=new FileReader();rd.onload=()=>{csvImport(String(rd.result),stk);inp.value=''};rd.readAsText(fl)}
-function csvImport(text,stk){const R=csvRows(text.replace(/^\ufeff/,''));let hi=-1,h=[];
- const ib=ibkrRows(R);if(ib)return ibkrImport(ib);
- for(let i=0;i<R.length&&i<80;i++){const x=R[i].map(v=>v.trim().toLowerCase());if(x.some(v=>/date|timestamp|^time$|^trade time/.test(v))&&x.some(v=>/^(symbol|ticker|asset|instrument|security|stock|product)$/.test(v))&&x.some(v=>/quantity|shares|^size$|^units$/.test(v))){hi=i;h=x;break}}
- if(hi<0)return alert("Couldn't find the columns in that file (it needs a date, a symbol and a quantity). Download the transactions / activity history as CSV.");
- const isFee=x=>/fee|commission|spread/.test(x)&&!/incl|excl|before|after|net|currency/.test(x);
- const col=(...res)=>{for(const re of res){const j=h.findIndex(x=>re.test(x));if(j>=0)return j}return -1};
- const colX=(no,...res)=>{for(const re of res){const j=h.findIndex(x=>re.test(x)&&!no(x));if(j>=0)return j}return -1};
- const cD=col(/^trade date/,/^run date/,/^timestamp/,/^date$/,/date/,/^trade time/,/^time$/),cA=col(/^transaction type/,/^action/,/^type$/,/^side$/,/type|action/),cS=col(/^symbol$/,/^ticker$/,/^asset$/,/^instrument$/,/^security$/,/^stock$/,/^product$/),
-  cQ=colX(isFee,/^quantity transacted/,/^quantity/,/^shares/,/quantity|shares/,/^size$/,/^units$/),cT=colX(isFee,/^total \(incl/,/total \(incl/,/^total/,/^net amount/,/^amount/,/^principal/,/amount/),cP=colX(x=>isFee(x)||/currency/.test(x),/^price at transaction/,/^share price/,/^price/,/price/),cX=col(/description|investment name|notes/),
-  cG=colX(isFee,/^subtotal/,/subtotal/,/^gross/,/excl|before fee/,/^principal/),cK=col(/asset (type|class)|product type|instrument type|security type|asset category/);
- let cF=h.map((x,j)=>isFee(x)?j:-1).filter(j=>j>=0);const cFt=cF.filter(j=>/^total/.test(h[j]));if(cFt.length)cF=cFt;
- const incl=cT>=0&&/incl|net|after/.test(h[cT]);
- const coins=h.includes('asset')||h.some(v=>/quantity transacted/.test(v));
- const num=v=>{v=String(v||'').trim();const neg=/^\(.*\)$/.test(v)||/^-/.test(v.replace(/[$\s]/g,''));const n=parseFloat(v.replace(/[^0-9.]/g,''));return isNaN(n)?NaN:neg?-n:n};
- const add=[],rev=[];let other=0,dup=0,nfee=0,nrevMiss=0;
- for(let i=hi+1;i<R.length;i++){const r=R[i];if(r.length<3||!r[cS])continue;
-  const act=(cA>=0?r[cA]||'':'').toUpperCase(),desc=(cX>=0?r[cX]||'':'').toUpperCase(),kind=(cK>=0?r[cK]||'':'').toUpperCase();
-  let s=r[cS].trim().toUpperCase().replace(/^\$/,'');
-  const sell=/SELL|SOLD|REDEMPTION/.test(act),buy=!sell&&/BUY|BOUGHT|REINVEST|PURCHASE|CONVERT/.test(act);
-  let q=num(r[cQ]);
-  const rv=/REVERS/.test(act);
-  if(!buy&&!sell&&!rv){other++;continue}
-  if(/CONVERT/.test(act)&&q<0)continue;
-  if(!(Math.abs(q)>0)){other++;continue}q=Math.abs(q);
-  if(/^(USD|USDC|USDT|DAI|PYUSD|GUSD|EUR|EURC)$/.test(s)||(s.length==5&&/XX$/.test(s))||/MONEY MARKET|SETTLEMENT FUND|SWEEP/.test(desc)){other++;continue}
-  const coin=stk?false:/CRYPTO|DIGITAL|COIN/.test(kind)?true:/STOCK|EQUIT|ETF|SHARE|FUND|SECURIT/.test(kind)?false:coins;
-  if(!coin)s=s.replace(/-(USD|USDC)$/,'').replace(/^([A-Z]{1,5})-([A-Z])$/,'$1.$2');
-  if(coin&&!s.includes('/'))s+='/USD';
-  if(!okSym(s)){other++;continue}
-  const fee=cF.reduce((a,j)=>{const v=Math.abs(num(r[j]));return a+(v>0?v:0)},0),px=cP>=0?Math.abs(num(r[cP])):NaN;
-  let gross=cG>=0?Math.abs(num(r[cG])):NaN;if(!(gross>0))gross=px>0?px*q:0;
-  const tot=cT>=0?Math.abs(num(r[cT])):NaN,wf=sell?gross-fee:gross+fee;let p=tot;
-  if(tot>0){if(!incl&&fee>0&&cG>=0&&gross>0&&Math.abs(tot-gross)<=0.005){p=wf;nfee++}}
-  else if(gross>0){p=fee>0?wf:gross;if(fee>0)nfee++}
-  if(!(p>0))p=gross>0?gross:0;
-  const d=(r[cD]||'').trim();let t=0,m;
-  if((m=/(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?\s*(Z|UTC|GMT|[+-]\d{2}:?\d{2})?/i.exec(d))){t=Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0))/1000;
-   const z=/^([+-])(\d{2}):?(\d{2})$/.exec(m[7]||'');if(z)t-=(z[1]=='-'?-1:1)*(z[2]*3600+z[3]*60)}
-  else if((m=/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:,?\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([AP])?\.?M?\.?)?/i.exec(d))){let hh='';
-   if(m[4]!=null){let H=+m[4];const ap=(m[7]||'').toUpperCase();if(ap)H=H%12+(ap=='P'?12:0);if(H<24)hh=String(H).padStart(2,'0')+':'+m[5]+':'+(m[6]||'00')}
-   t=fromParts(m[3]+'-'+m[1].padStart(2,'0')+'-'+m[2].padStart(2,'0'),hh,s)}
-  else if((m=/(\d{4})-(\d{2})-(\d{2})/.exec(d)))t=fromParts(m[0],'',s);
-  if(rv){rev.push({s,q,x:sell?1:buy?0:-1});continue}
-  const x=sell?1:0;
-  if(csvDup(s,x,q,t)){dup++;continue}
-  add.push(x?{s,q,p,t,e:0,n:0,x:1}:{s,q,p,t,e:0,n:0})}
- csvFinish(add,rev,dup,other,nfee,'')}
-function csvFinish(add,rev,dup,other,nfee,note){let nrev=0,nrevMiss=0;rev.forEach(v=>{const j=add.findIndex(l=>l.s==v.s&&(v.x<0||(l.x?1:0)==v.x)&&Math.abs(l.q-v.q)<=1e-6+0.001*v.q);if(j>=0){add.splice(j,1);nrev++}else nrevMiss++});
- const rmiss=nrevMiss?' ('+nrevMiss+(nrevMiss==1?' reversal whose trade is':' reversals whose trades are')+' not in this file, so maybe already in your list: if so, remove '+(nrevMiss==1?'that trade':'them')+' by hand.)':'';
- if(!add.length)return alert('Nothing new to add'+(dup?' ('+dup+' already there)':'')+(other?' ('+other+' rows were dividends, transfers or cash)':'')+'.'+rmiss+note);
- const room=C.max.lots-C.lots.length;if(add.length>room)return alert('That file has '+add.length+' new buys and sells, and there is room for '+room+' more (buys and sells share '+C.max.lots+' places). Remove some, or export a shorter date range.');
- const nb=add.filter(l=>!l.x).length,ns=add.length-nb,tk=[...new Set(add.map(l=>l.s))];
- if(!confirm('Add '+nb+' buys and '+ns+' sells of '+tk.join(', ')+'?'+(dup?' ('+dup+' already there are skipped.)':'')+(other?' ('+other+' rows were dividends, transfers or cash: skipped.)':'')+(nfee?' (Fees added to '+nfee+' trades: a buy costs its fee too, a sell brings in less.)':'')+(nrev?' ('+nrev+' reversed trades left out.)':'')+rmiss+note+' Press Save afterwards.'))return;
- add.forEach(l=>C.lots.push(l));changed();draw()}
 function draw(){
  const L=$('lots');L.innerHTML='';
  const syms=[...new Set(C.lots.map(l=>l.s).concat((C.sync||[]).map(l=>l.s)))];
@@ -523,11 +397,11 @@ function draw(){
    const ph=l.p?'':(l.e?'~'+l.e.toFixed(2)+' est.':(l.t?'looking up':'$ unknown'));
    const mt=(C.matched||[])[i]?'<span class=dim style="font-size:13px">matches a '+accName(C.matched[i])+' trade: not counted twice</span>':'';
    const nd=mt+(!l.t?'<span class=bad style="font-size:13px">no date: '+(l.n?'counts from '+new Date(l.n*1000).toLocaleDateString():'counts from when you save')+'</span>':'');
-   const r=el('<span class='+(l.x?'lsl':'lby')+' style="width:34px">'+(l.x?'sell':'buy')+'</span><label class=u><input class=n inputmode=decimal title=shares placeholder="'+(l.q>0?'':'shares soon')+'" value="'+(l.q>0?+l.q.toFixed(8):'')+'">shares</label><label class=u><input class=n inputmode=decimal title="'+(l.x?'$ you got':'$ paid')+'" placeholder="'+ph+'" value="'+(l.p||'')+'">'+(l.x?'$ you got':'$ paid')+'</label><label class=u><input class=d type=date title="day you '+(l.x?'sold':'bought')+'" value="'+dayOf(l.t,l.s)+'">day</label><label class=u><input class=h maxlength=8 placeholder="hh:mm" title="time you '+(l.x?'sold':'bought')+' (24-hour)" value="'+timeOf(l.t,l.s).slice(0,5)+'">time</label><label class=u><input class=sec type=number min=0 max=59 step=1 inputmode=numeric placeholder=sec title="seconds" value="'+(l.t?+timeOf(l.t,l.s).slice(6,8):'')+'">sec</label><button class=x title=delete>&times;</button>'+nd);
-   const [q,pd,dd,hh,sc]=r.querySelectorAll('input'),x=r.querySelector('button.x');
+   const r=el('<span class='+(l.x?'lsl':'lby')+' style="width:34px">'+(l.x?'sell':'buy')+'</span><label class=u><input class=n inputmode=decimal title=shares placeholder="'+(l.q>0?'':'shares soon')+'" value="'+(l.q>0?+l.q.toFixed(8):'')+'">shares</label><label class=u><input class=n inputmode=decimal title="'+(l.x?'$ you got':'$ paid')+'" placeholder="'+ph+'" value="'+(l.p||'')+'">'+(l.x?'$ you got':'$ paid')+'</label><label class=u><input class=d type=date title="day you '+(l.x?'sold':'bought')+'" value="'+dayOf(l.t,l.s)+'">day</label><label class=u><input class=h maxlength=8 placeholder="hh:mm" title="time you '+(l.x?'sold':'bought')+' (24-hour)" value="'+timeOf(l.t,l.s).slice(0,5)+'">time</label><button class=x title=delete>&times;</button>'+nd);
+   const [q,pd,dd,hh]=r.querySelectorAll('input'),x=r.querySelector('button.x');
    q.onchange=()=>{const v=parseFloat(q.value);if(v>0||(!l.x&&l.p>0&&!q.value)){l.q=v>0?v:0;l.e=0;changed()}else q.value=l.q||''};
    pd.onchange=()=>{const v=parseFloat(pd.value);if(!(v>0)&&!(l.q>0)){pd.value=l.p;return alert('Keep the shares or the $ amount')}l.p=v>0?v:0;if(!(l.q>0))l.e=0;changed()};
-   dd.onchange=hh.onchange=sc.onchange=()=>{if(!okTime(hh)){hh.value=timeOf(l.t,l.s).slice(0,5);return alert('Time: 24-hour clock, like 16:14')}if(!okSec(sc)){sc.value=l.t?+timeOf(l.t,l.s).slice(6,8):'';return alert('Seconds: 0 to 59')}l.t=fromParts(dd.value,hms(hh.value,sc.value),l.s);l.e=0;changed()};
+   dd.onchange=hh.onchange=()=>{if(!okTime(hh)){hh.value=timeOf(l.t,l.s).slice(0,5);return alert('Time: 24-hour clock, like 16:14')}l.t=fromParts(dd.value,hms(hh.value),l.s);l.e=0;changed()};
    x.onclick=()=>{C.lots.splice(i,1);changed();draw()};
    L.append(r)});
   if(syn.length){const show=syn.slice().sort((a,b)=>(b.t||b.n)-(a.t||a.n));const box=document.createElement('div');
@@ -554,8 +428,7 @@ function draw(){
 function foot(){$('foot').textContent='API use: about '+C.credits+' of '+C.limit+' credits per weekday, as it runs now. Room for '+C.max.lots+' buys and sells, '+C.max.watch+' watchlist tickers and '+C.max.alerts+' alerts.';
  const h=$('h_refreshMin');if(h)h.textContent=(C.live||'')+' This setting is only for what Twelve Data still prices: '+(C.tdN?C.tdN+' ticker'+(C.tdN>1?'s':'')+' now.':'nothing right now, so it uses no credits.')+' About '+C.credits+' of '+C.limit+' Twelve Data credits per weekday in all (charts history and close alerts included).'}
 function lxSet(){const x=$('lx').value=='1';$('lw').textContent=x?'sold':'bought';$('lp').placeholder=x?'$ you got':'or $ (USD)'}
-async function addLot(){const s=$('ls').value.trim().toUpperCase(),q=parseFloat($('lq').value),p=parseFloat($('lp').value),t=fromParts($('ld').value,hms($('lh').value,$('lsec').value),s),x=$('lx').value=='1';
- if(!okSec($('lsec')))return alert('Seconds: 0 to 59');
+async function addLot(){const s=$('ls').value.trim().toUpperCase(),q=parseFloat($('lq').value),p=parseFloat($('lp').value),t=fromParts($('ld').value,hms($('lh').value),s),x=$('lx').value=='1';
  if(!okTime($('lh')))return alert('Time: 24-hour clock, like 16:14 (4:14 pm also works)');
  if(!okSym(s))return alert('Ticker like VOO, or BTC/USD for crypto');
  if(x){const own=owned()[s]||0;
@@ -783,8 +656,8 @@ async function load(){try{const r=await fetch('/config',{cache:'no-store'});
  $('ak').innerHTML=T.map((t,i)=>'<option value='+i+'>'+t[0]+'</option>').join('');fields();
  $('as').oninput=()=>{if($('ak').value==3&&$('as').value.includes('/'))$('f1').value=2};
  $('ls').oninput=()=>{lookup('ls','ln');const c=$('ls').value.includes('/');if(!lzTyped)nowFill();else $('lz').textContent=c?'UTC':'Eastern time'};$('ws').oninput=()=>lookup('ws','wn');
- const nowFill=()=>{const n=Math.floor(Date.now()/1000),s=$('ls').value.trim().toUpperCase();$('ld').value=dayOf(n,s);$('lh').value=timeOf(n,s).slice(0,5);$('lsec').value=+timeOf(n,s).slice(6,8);$('lz').textContent=s.includes('/')?'UTC':'Eastern time'};
- let lzTyped=false;$('ld').oninput=$('lh').oninput=$('lsec').oninput=()=>lzTyped=true;nowFill();draw();$('msg').textContent='';drawConn();drawAcc();rlDraw();fwDraw();homeTip();U=C.ui;uiDraw();
+ const nowFill=()=>{const n=Math.floor(Date.now()/1000),s=$('ls').value.trim().toUpperCase();$('ld').value=dayOf(n,s);$('lh').value=timeOf(n,s).slice(0,5);$('lz').textContent=s.includes('/')?'UTC':'Eastern time'};
+ let lzTyped=false;$('ld').oninput=$('lh').oninput=()=>lzTyped=true;nowFill();draw();$('msg').textContent='';drawConn();drawAcc();rlDraw();fwDraw();homeTip();U=C.ui;uiDraw();
  if(AWAY)document.querySelectorAll('input,select,textarea').forEach(e=>{e.readOnly=true;e.tabIndex=-1});
  ['cs','cp','ck','ct','cpin'].concat(KS.map(k=>'k_'+k)).forEach(i=>$(i).addEventListener('input',changed));
  $('lock').style.display=C.pin?'':'none';
