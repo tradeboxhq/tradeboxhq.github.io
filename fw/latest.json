@@ -1,8 +1,8 @@
 {
- "build": 1155,
- "name": "11.55",
- "notes": "Charts follow the $ / % when you buy: a buy's cost comes off the line from the moment you bought, on every timeframe",
- "size": 1783472,
- "sha256": "fb26d5b32f6366bd5dac47c64a188715005529faecce5ac566b79a30ed15e125",
- "sig": "MEUCIGpbvqz7dyuF+WclPkl4BsmVSJHsbk9S1nJ6QZ7PMKpjAiEAyh6ChFZkWl3z/A2iyEXUL3iKlkCzGAjRHwyqRuTEeXU="
+ "build": 1156,
+ "name": "11.56",
+ "notes": "Charts back as in v11.54 (a buy is a step up from when you made it); no % on the PORTFOLIO split bar",
+ "size": 1782864,
+ "sha256": "d1f96383941802e0e32c6a92e075305096000398cc86632ef4411942232695c1",
+ "sig": "MEUCIHoCgzdx/kd/pu7yqvRHTaib4qYtkmhlRgJj8envJ7erAiEA2vJFXybYbll+WhQFZ36zyV3lXoB0L+ZOzOxi5B59RSo="
 }
