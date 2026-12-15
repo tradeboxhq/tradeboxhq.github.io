@@ -1,8 +1,8 @@
 {
- "build": 1151,
- "name": "11.51",
- "notes": "Repairs a flash disk that says it is full with almost nothing on it",
- "size": 1943072,
- "sha256": "3f83117221e853592ef6a2a76b906fefc6760ccc1470f28241756cfaf24c9938",
- "sig": "MEQCIG3EYjOPLPfOMBLd5tM4o+ZBfGPUK+RvB9BZlHY9dsL2AiAszlyFx132Ov5RFK4Samz1CXYy77YPKauD08LstSpcuw=="
+ "build": 1152,
+ "name": "11.52",
+ "notes": "Mini charts green above / red below their start line, no end dot; the big chart's dot sends out a ring on each new price; STOCKS <-> CRYPTO swipes keep the page.",
+ "size": 1943264,
+ "sha256": "48ada6bc6815cabe17cc8b9776f4f1f2b19b3a8ab3ae59c59b28c8f698f27689",
+ "sig": "MEUCICE3245Ex7iRolcAx7IoswQczdgt4xdJgZep6SM67fHMAiEAvnkzWRenI7a6frDXP57Ku6vQ+iKJ3/1ZaAj205sKV60="
 }
