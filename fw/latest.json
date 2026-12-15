@@ -1,8 +1,8 @@
 {
- "build": 1156,
- "name": "11.56",
- "notes": "Charts back as in v11.54 (a buy is a step up from when you made it); no % on the PORTFOLIO split bar",
- "size": 1782864,
- "sha256": "d1f96383941802e0e32c6a92e075305096000398cc86632ef4411942232695c1",
- "sig": "MEUCIHoCgzdx/kd/pu7yqvRHTaib4qYtkmhlRgJj8envJ7erAiEA2vJFXybYbll+WhQFZ36zyV3lXoB0L+ZOzOxi5B59RSo="
+ "build": 1157,
+ "name": "11.57",
+ "notes": "SOLD / HELD renamed REALIZED / UNREALIZED; a sell drops the chart line like a broker's chart",
+ "size": 1782736,
+ "sha256": "53cbc193648d1879b8c5fd3caae629f1f8812749120fe6090fc467f6b3e17be9",
+ "sig": "MEQCIApUrWQCtZSmcjjOhB1xCk13aPudEkKsYrhe7X2qScZvAiBv5NTnBRYBWqWo0F0nbrUKdhgqVmLF5XOxPnoH0sXorA=="
 }
