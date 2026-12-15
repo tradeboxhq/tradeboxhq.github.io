@@ -1,8 +1,8 @@
 {
- "build": 1152,
- "name": "11.52",
- "notes": "Mini charts green above / red below their start line, no end dot; the big chart's dot sends out a ring on each new price; STOCKS <-> CRYPTO swipes keep the page.",
- "size": 1943264,
- "sha256": "48ada6bc6815cabe17cc8b9776f4f1f2b19b3a8ab3ae59c59b28c8f698f27689",
- "sig": "MEUCICE3245Ex7iRolcAx7IoswQczdgt4xdJgZep6SM67fHMAiEAvnkzWRenI7a6frDXP57Ku6vQ+iKJ3/1ZaAj205sKV60="
+ "build": 1153,
+ "name": "11.53",
+ "notes": "Coin big-move and wallet alerts go off; 1m-1Y total lines count every holding; Import a file reads Interactive Brokers files; alerted rows no longer glow (only the bell); connected accounts: Coinbase only.",
+ "size": 1797088,
+ "sha256": "fd3417949d773503d0f4ef1f720973cb8d148be49590a229dfbfc8ba20b4ac1e",
+ "sig": "MEUCIGpV+gxHCLKEM95aX/ZBrRVgqXATFNBzgm66la8KsoSzAiEAlUfkRTu78seZZNEDk5htiI7ous4neEhNWyBL+po+cBo="
 }

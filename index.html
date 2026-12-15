@@ -61,7 +61,7 @@ label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#
 <div class=card><div class=row><b>Add a buy or a sell</b></div>
 <div class=row><select id=lx onchange="lxSet()"><option value=0>Buy<option value=1>Sell</select><input id=ls class=s placeholder="VOO or BTC/USD" autocapitalize=characters><span id=ln class=dim></span><input id=lq class=n placeholder=shares inputmode=decimal><input id=lp class=n placeholder="or $ (USD)" inputmode=decimal><label class=dim><span id=lw>bought</span> <input id=ld class=d type=date></label><label class=dim>at <input id=lh class=h maxlength=8 placeholder="16:14" title="24-hour time, like 16:14"></label><label class=dim>: <input id=lsec class=sec type=number min=0 max=59 step=1 inputmode=numeric placeholder=sec title=seconds> <span id=lz>Eastern time</span></label><button onclick="addLot()">Add</button></div>
 <div class="row dim">When you bought it: the date, and the time on a 24-hour clock, the way statements show it (16:14 = 4:14 pm; hours and minutes, then the seconds in the small box if your statement has them). <b>Stocks: Eastern (New York) time. Coins: UTC.</b> Those are each market's own clock; the box's clock setting doesn't change this.. The 1W / 1M / 1Y numbers only count from then; with no date they count from when the box first had the buy. $ paid = the total incl. fees. Leave it empty and the box looks up the market price at that minute instead (fees not included). <b>A sell:</b> the shares or coins you sold and the $ you got after fees; from that minute the charts count the $ you got instead of the shares (a flat line, not a drop), and what's left keeps its average cost (like Coinbase).</div></div>
-<div class=card><div class=row><b class=grow>Import a file</b><label class=dim title="Tick for a file of stock trades whose layout looks like a crypto one (such as Coinbase stocks): its tickers stay stocks, not coins"><input type=checkbox id=csvstk> These are stocks</label><input type=file id=csvf accept=".csv,text/csv" onchange="csvPick(this)"></div><div class="row dim">A CSV of your transactions from Vanguard, Fidelity, Schwab, Coinbase (crypto or stocks) or most other brokers (their activity / history page has a Download button). The buys and sells in it are added like ones you typed; ones already here are skipped. Dividends, transfers and cash are left out. Fees count: a buy's cost includes its fee and a sell's money is after it (when the file's total leaves the fee out, its fee column is added). For a Coinbase stocks file, tick <b>These are stocks</b> first unless the file says which rows are stocks.</div></div>
+<div class=card><div class=row><b class=grow>Import a file</b><label class=dim title="Tick for a file of stock trades whose layout looks like a crypto one (such as Coinbase stocks): its tickers stay stocks, not coins"><input type=checkbox id=csvstk> These are stocks</label><input type=file id=csvf accept=".csv,text/csv" onchange="csvPick(this)"></div><div class="row dim">A CSV of your transactions from Vanguard, Fidelity, Schwab, Interactive Brokers, Coinbase (crypto or stocks) or most other brokers (their activity / history page has a Download button). The buys and sells in it are added like ones you typed; ones already here are skipped. Dividends, transfers and cash are left out. Fees count: a buy's cost includes its fee and a sell's money is after it (when the file's total leaves the fee out, its fee column is added). For a Coinbase stocks file, tick <b>These are stocks</b> first unless the file says which rows are stocks. Interactive Brokers: a Flex Query (Trades section, as CSV) or an Activity Statement downloaded as CSV; US-dollar stocks and crypto come in at IBKR's own trade times.</div></div>
 <h2>Connected accounts</h2><div id=accs class=card></div>
 </section><section id=t_alerts>
 <h2>Watchlist</h2><div id=watch class=card></div>
@@ -146,7 +146,7 @@ const $=i=>document.getElementById(i);
 const AWAY=location.protocol!='http:'||location.hostname=='localhost';   // (localhost: testing on a computer)
 // A saved icon can keep an old copy of the away page for a while: ask the web for the page each time, and if it's
 // a newer one (make_viewer.py writes the build into PAGE_V), reload once so the new copy shows.
-const PAGE_V=1152911;
+const PAGE_V=1153767;
 if(AWAY&&location.protocol=='https:')fetch(location.pathname,{cache:'no-cache'}).then(r=>r.text()).then(t=>{const v=(t.match(/PAGE_V=(\d+)/)||[])[1];
  if(v&&+v!=PAGE_V&&sessionStorage.tbpv!=v){sessionStorage.tbpv=v;location.reload()}}).catch(()=>{});
 if(AWAY)(function(){
@@ -366,18 +366,12 @@ function priceText(s,mult){const p=C.px[s];if(p!=null)return money(p*mult);
  if(C.bad.includes(s))return '<span class=bad>no price: check the ticker</span>';
  return '<span class=dim>'+(s in C.px?'price soon':'price after you save')+'</span>'}
 // ---- connected accounts (Settings is where keys live; this card is on What you own)
-const ACC=[['cb','Coinbase','API key name: organizations/.../apiKeys/...','Private key: -----BEGIN EC PRIVATE KEY----- ...','coinbase.com &gt; Settings &gt; <b>Developer settings</b> (opens the Coinbase Developer Platform) &gt; API Keys &gt; Secret API Keys &gt; <b>Create API key</b>. Give it a nickname; under API restrictions allow only <b>View</b>; under Advanced Settings change the signature algorithm to <b>ECDSA</b> (Ed25519 doesn\'t work). Copy the <b>API key name</b> (the long organizations/.../apiKeys/... one, not the nickname) into the first box and the <b>private key</b> (all of it, the BEGIN and END lines too) into the second: Coinbase shows it only once. IP allowlist: optional (your home\'s public IP; leave it open if your internet\'s address changes).'],
-['kr','Kraken','API key','Private key','kraken.com &gt; account icon (top right) &gt; Settings &gt; API &gt; <b>Create API key</b>: tick only <b>Query Funds</b>, <b>Query Open Orders &amp; Trades</b> and <b>Query Closed Orders &amp; Trades</b>, then Generate key. Paste the API key and the Private key.'],
-['ge','Gemini','API key','API secret','gemini.com &gt; Settings &gt; API &gt; <b>Create a new API key</b>: pick the <b>Auditor</b> role (read-only). Paste the API key and the API secret (shown once).'],
-['bn','Binance.US','API key','Secret key','binance.us &gt; hover your email &gt; <b>API Management</b> &gt; Create API &gt; <b>System generated</b> (self-generated Ed25519 / RSA keys don\'t work here). Leave only <b>Enable Read</b> on (the default). Paste the API key and the Secret key (shown once).'],
-['rh','Robinhood','API key (starts rh-api-)','Your Ed25519 private key (base64)','Robinhood crypto only (not its stocks), on a computer: robinhood.com &gt; your crypto account settings &gt; API trading &gt; <b>Add key</b>. Robinhood asks for a public key: make an Ed25519 key pair with any key generator, give Robinhood the public key, allow read-only actions, and paste the API key it gives you plus your private key (base64) here.'],
-['ap','Alpaca','Key ID of your live account','Secret key','app.alpaca.markets: pick your <b>live</b> account (top left), then on the Home page &gt; API Keys &gt; <b>Generate New Keys</b>. Paste the Key ID and the Secret Key (shown once). Live keys are different from the paper ones under Settings &gt; Live prices.'],
-['sw','Schwab','App Key','Secret','developer.schwab.com: register, ask for <b>Trader API - Individual</b> access, then Create App: API product <b>Accounts and Trading Production</b>, callback URL exactly <b>https://127.0.0.1</b>. Wait until the app says <b>Ready For Use</b> (a few days; "Approved - Pending" isn\'t enough). Paste its App Key and Secret here, Save, then Sign in. Schwab asks you to sign in again every 7 days (the box sends a reminder).']];
+const ACC=[['cb','Coinbase','API key name: organizations/.../apiKeys/...','Private key: -----BEGIN EC PRIVATE KEY----- ...','coinbase.com &gt; Settings &gt; <b>Developer settings</b> (opens the Coinbase Developer Platform) &gt; API Keys &gt; Secret API Keys &gt; <b>Create API key</b>. Give it a nickname; under API restrictions allow only <b>View</b>; under Advanced Settings change the signature algorithm to <b>ECDSA</b> (Ed25519 doesn\'t work). Copy the <b>API key name</b> (the long organizations/.../apiKeys/... one, not the nickname) into the first box and the <b>private key</b> (all of it, the BEGIN and END lines too) into the second: Coinbase shows it only once. IP allowlist: optional (your home\'s public IP; leave it open if your internet\'s address changes).']];
 function ago(t){if(!t)return '';const m=Math.round((Date.now()/1000-t)/60);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'}
 function drawAcc(){const R=$('accs');R.innerHTML='';const A=C.acc||{};
- R.append(el('<span class="dim grow">Read-only keys you make at each broker: the box reads your balances and trades every 15 min, so the numbers and charts follow your real accounts. A buy you typed that matches a synced trade isn\'t counted twice; anything else you type still counts. Keys stay hidden like the others, and a read-only key can\'t trade or move money. Written from each broker\'s documentation and not yet tried with every one: if a sync fails, the reason shows here.</span><button onclick="syncNow()">Sync now</button>'));
+ R.append(el('<span class="dim grow">A read-only Coinbase key: the box reads your balances and trades every 15 min, so the numbers and charts follow your real accounts. A buy you typed that matches a synced trade isn\'t counted twice; anything else you type still counts. Keys stay hidden like the others, and a read-only key can\'t trade or move money. If a sync fails, the reason shows here. (Other brokers: Import a file.)</span><button onclick="syncNow()">Sync now</button>'));
  ACC.forEach(([k,name,l1,l2,help])=>{const a=A[k]||{};
-  const st=!a.len?'<span class=dim>not connected</span>':a.bad?'<span class=bad>'+esc(a.msg||'not working')+'</span>':(k=='sw'&&!a.on)?'<span class=bad>sign in below</span>':a.ok?'<span class=hit>synced '+ago(a.ok)+'</span> <span class=dim>'+esc(a.msg||'')+'</span>':'<span class=dim>connected: first sync soon</span>';
+  const st=!a.len?'<span class=dim>not connected</span>':a.bad?'<span class=bad>'+esc(a.msg||'not working')+'</span>':a.ok?'<span class=hit>synced '+ago(a.ok)+'</span> <span class=dim>'+esc(a.msg||'')+'</span>':'<span class=dim>connected: first sync soon</span>';
   const ph=a.len?'•'.repeat(Math.max(0,a.len-a.end.length))+a.end:l1;
   R.append(el('<b class=grow>'+name+'</b><span>'+st+'</span>'));
   const sec=k=='cb'?'<textarea id=as_'+k+' rows=2 style="flex:1;min-width:220px;font:12px monospace;background:#0f1013;color:#eee;border:1px solid #34363c;border-radius:7px;padding:6px" placeholder="'+esc(a.sl?'saved (paste a new one to change it)':l2)+'"></textarea>'
@@ -387,19 +381,75 @@ function drawAcc(){const R=$('accs');R.innerHTML='';const A=C.acc||{};
   if(a.len)f.lastChild.onclick=()=>{if(confirm('Disconnect '+name+'? Its synced buys and sells go away after Save.')){$('ai_'+k).value='-';changed()}};
   f.querySelectorAll('input,textarea').forEach(e=>e.addEventListener('input',changed));
   if(k=='cb')R.append(el('<label class=grow><input type=checkbox id=cbstk onchange="changed()"'+(a.stk?' checked':'')+'> Also bring in stock trades from Coinbase</label><span class=dim style="font-size:12px">Off: crypto only, as before. On: your Coinbase stock buys and sells (with their fees) sync too, as stocks. If the key can\'t see them, the line above says so; then import the stocks CSV from Coinbase\'s website instead.</span>'));
-  if(k=='sw'&&a.len){const s=A.sw||{};R.append(el('<button onclick="swGo()">Sign in to Schwab</button><input id=swurl style="flex:1;min-width:220px" autocomplete=off placeholder="then paste the https://127.0.0.1/?code=... address here"><button onclick="swDone()">Finish</button><span class=dim>'+(s.rta?'signed in '+ago(s.rta)+' (good for 7 days)':'')+'</span>'))}
   R.append(el('<span class=dim style="font-size:12px">'+help+'</span>'))})}
 function accFields(){const o={};let any=false;for(const [k] of ACC){const i=$('ai_'+k),s=$('as_'+k);const id=i?i.value.trim():'',sec=s?s.value.trim():'';if(id||sec){o[k]={id,sec};any=true}}const ck=$('cbstk');if(ck&&ck.checked!=!!((C.acc||{}).cb||{}).stk){o.cb=Object.assign(o.cb||{id:'',sec:''},{stk:ck.checked});any=true}return any?o:false}
 function accClear(){for(const [k] of ACC){const i=$('ai_'+k),s=$('as_'+k);if(i)i.value='';if(s)s.value=''}}
 async function syncNow(){try{alert(await send('/acct/sync',{}))}catch(e){alert(e.message)}}
-async function swGo(){try{const r=await fetch('/acct/schwab',{cache:'no-store'});const t=await r.text();if(!r.ok)return alert(t);window.open(t,'_blank')}catch(e){alert(e.message)}}
-async function swDone(){const u=$('swurl').value.trim();if(!u)return alert('Paste the address Schwab sent you to');try{alert(await send('/acct/schwab',{url:u}));$('swurl').value=''}catch(e){alert(e.message)}}
-const accName=k=>(ACC.find(a=>a[0]==['','cb','kr','ge','bn','rh','ap','sw'][k])||[0,'an account'])[1];
+const accName=k=>(ACC.find(a=>a[0]==['','cb'][k])||[0,'an account'])[1];
 // ---- import a CSV of transactions (Vanguard, Fidelity, Schwab, Coinbase crypto and stocks, most brokers): read here in the browser
 // v11.33: fees count like the Coinbase sync: a buy's $ includes its fee, a sell's is after it. A total that already
 // includes them (Net Amount, Coinbase's "Total (inclusive of fees...)") is used as it is; a total that is just
 // price x shares, or no total, gets the fee column(s) added to a buy / taken off a sell. Stock or coin per row (an
 // asset-class column, else the file's layout, else the "These are stocks" box); a reversal row cancels its trade.
+// v11.53: Interactive Brokers: an Activity Statement CSV ("Trades,Header,..." sections) or a Flex Query CSV (its own
+// column names: AssetClass, Buy/Sell, IBCommission...). US-dollar stocks and crypto only; the side from Buy/Sell, else
+// the quantity's sign; one level of detail (orders, else executions: closed lots and summaries repeat them); a
+// cancelled trade ("BUY (Ca.)" or code Ca) takes its trade out; IBKR's times are New York time; "BRK B" -> BRK.B.
+// null = not an IBKR file (then the general reader below).
+function ibTime(v,s){v=String(v||'').trim();if(!v)return 0;let y,mo,d,m,rest='';
+ const M={JAN:1,FEB:2,MAR:3,APR:4,MAY:5,JUN:6,JUL:7,AUG:8,SEP:9,OCT:10,NOV:11,DEC:12};
+ if((m=/^(\d{4})-?(\d{2})-?(\d{2})(.*)$/.exec(v))){y=+m[1];mo=+m[2];d=+m[3];rest=m[4]}
+ else if((m=/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})(.*)$/.exec(v))){let a=+m[1],b=+m[2];if(a>12)[a,b]=[b,a];mo=a;d=b;y=+m[3];rest=m[4]}
+ else if((m=/^(\d{1,2})-([A-Za-z]{3})-(\d{2,4})(.*)$/.exec(v))){d=+m[1];mo=M[m[2].toUpperCase()];y=+m[3];rest=m[4]}
+ else return 0;
+ if(y<100)y+=2000;if(!(mo>=1&&mo<=12&&d>=1&&d<=31))return 0;
+ const ds=y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0'),tm=/(\d{2}):?(\d{2}):?(\d{2})/.exec(rest);
+ if(!tm||+tm[1]>23||+tm[2]>59)return fromParts(ds,'',s);
+ return nyEpoch(ds,+tm[1],+tm[2])+Math.min(59,+tm[3])}
+function ibkrRows(R){const lc=r=>r.map(v=>String(v||'').trim().toLowerCase().replace(/\s+/g,' '));
+ const IBC=/^(ibcommission|levelofdetail|assetclass|clientaccountid|currencyprimary|ibexecid|conid)$/;
+ const act=R.some(r=>r[0]=='Trades'&&r[1]=='Header');let flex=false;
+ if(!act)for(let i=0;i<R.length&&i<60;i++){let x=lc(R[i]);if(x[0]=='header')x=x.slice(2);if(x.includes('symbol')&&x.some(v=>IBC.test(v))){flex=true;break}}
+ if(!act&&!flex)return null;
+ const T=[];let h=null;
+ for(const r0 of R){
+  if(act){if(r0[0]!='Trades')continue;if(r0[1]=='Header'){h=lc(r0.slice(2));continue}if(r0[1]=='Data'&&h)T.push({r:r0.slice(2),h});continue}
+  let r=r0;const tag=String(r[0]||'').trim().toUpperCase();
+  if(/^(BOF|EOF|BOA|EOA|BOS|EOS)$/.test(tag))continue;
+  if(tag=='HEADER'||tag=='DATA')r=r.slice(2);
+  const x=lc(r);
+  if(x.includes('symbol')&&x.includes('quantity')&&!x.some(v=>/^[-+]?[\d.,]+$/.test(v))){h=x;continue}
+  if(!h||r.length<3||!['buy/sell','tradeprice','datetime','tradedate'].some(n=>h.includes(n)))continue;   // (open positions, cash...)
+  T.push({r,h})}
+ const g=(e,...n)=>{for(const k of n){const j=e.h.indexOf(k);if(j>=0)return String(e.r[j]||'').trim()}return ''};
+ const lvl=e=>g(e,act?'datadiscriminator':'levelofdetail').toUpperCase(),L=new Set(T.map(lvl));
+ const keep=['ORDER','EXECUTION','TRADE'].find(v=>L.has(v))||'';
+ const rows=[];let other=0,usd=0,kinds=0,nfee=0;
+ for(const e of T){const lv=lvl(e);if(keep&&lv!=keep)continue;
+  const k=g(e,'assetclass','asset category').toUpperCase(),coin=/^CRYPTO/.test(k);
+  if(k&&!coin&&!/^(STK|STOCKS?)$/.test(k)){kinds++;continue}
+  const cur=g(e,'currencyprimary','currency').toUpperCase();if(cur&&cur!='USD'){usd++;continue}
+  let s=g(e,'symbol').toUpperCase().replace(/\s+/g,'.');if(!s){other++;continue}
+  if(coin&&!s.includes('/'))s+='/USD';
+  if(!okSym(s)){other++;continue}
+  const num=v=>{v=String(v||'').replace(/[$,\s]/g,'');const n=parseFloat(v);return isNaN(n)?NaN:n};
+  let q=num(g(e,'quantity'));if(!(Math.abs(q)>0)){other++;continue}
+  const bs=g(e,'buy/sell').toUpperCase(),code=g(e,'notes/codes','code');
+  const sell=bs?/SELL/.test(bs):q<0;q=Math.abs(q);
+  if(/\(CA/.test(bs)||/(^|;)\s*Ca\s*(;|$)/.test(code)){rows.push({s,q,x:bs?(sell?1:0):-1,rv:1});continue}   // (no Buy/Sell column: a cancel's sign is the reverse of its trade's, so either side)
+  const net=Math.abs(num(g(e,'netcash'))),pr=Math.abs(num(g(e,'proceeds'))),px=Math.abs(num(g(e,'tradeprice','t. price')));
+  const fee=Math.abs(num(g(e,'ibcommission','comm/fee','comm in usd')))||0;
+  const gross=pr>0?pr:px>0?px*q:0;let p=net>0?net:gross>0?(sell?gross-fee:gross+fee):0;
+  if(fee>0&&p>0)nfee++;if(!(p>0))p=0;
+  rows.push({s,q,x:sell?1:0,p,t:ibTime(g(e,'datetime','date/time')||g(e,'tradedate','date'),s)})}
+ const note=(usd?' ('+usd+' trades not in US dollars were skipped.)':'')+(kinds?' ('+kinds+' options, futures, forex or bonds were skipped: the box follows stocks and crypto.)':'');
+ return {rows,other,nfee,note}}
+function ibkrImport(ib){const add=[],rev=[];let dup=0;
+ ib.rows.forEach(l=>{if(l.rv){rev.push({s:l.s,q:l.q,x:l.x});return}if(csvDup(l.s,l.x,l.q,l.t)){dup++;return}add.push(l.x?{s:l.s,q:l.q,p:l.p,t:l.t,e:0,n:0,x:1}:{s:l.s,q:l.q,p:l.p,t:l.t,e:0,n:0})});
+ if(!ib.rows.length&&!ib.note)return alert('That looks like an Interactive Brokers file, but it has no trades in it. Make the Flex Query (or Activity Statement) with the Trades section, as CSV.');
+ csvFinish(add,rev,dup,ib.other,ib.nfee,ib.note)}
+// one place for "already in your list" (typed or synced: same symbol and side, quantity within 3 %, within 2 days)
+const csvDup=(s,x,q,t)=>{const same=l=>l.s==s&&(l.x?1:0)==x&&Math.abs(l.q-q)<=0.03*q&&(!l.t||!t||Math.abs(l.t-t)<=2*86400);return C.lots.some(same)||(C.sync||[]).some(same)};
 function csvRows(t){const R=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
  if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
  else if(c=='"')q=true;else if(c==','){row.push(f);f=''}
@@ -407,6 +457,7 @@ function csvRows(t){const R=[];let row=[],f='',q=false;for(let i=0;i<t.length;i+
  if(f||row.length){row.push(f);R.push(row)}return R}
 function csvPick(inp){const fl=inp.files&&inp.files[0];if(!fl)return;const stk=!!($('csvstk')&&$('csvstk').checked);const rd=new FileReader();rd.onload=()=>{csvImport(String(rd.result),stk);inp.value=''};rd.readAsText(fl)}
 function csvImport(text,stk){const R=csvRows(text.replace(/^\ufeff/,''));let hi=-1,h=[];
+ const ib=ibkrRows(R);if(ib)return ibkrImport(ib);
  for(let i=0;i<R.length&&i<80;i++){const x=R[i].map(v=>v.trim().toLowerCase());if(x.some(v=>/date|timestamp|^time$|^trade time/.test(v))&&x.some(v=>/^(symbol|ticker|asset|instrument|security|stock|product)$/.test(v))&&x.some(v=>/quantity|shares|^size$|^units$/.test(v))){hi=i;h=x;break}}
  if(hi<0)return alert("Couldn't find the columns in that file (it needs a date, a symbol and a quantity). Download the transactions / activity history as CSV.");
  const isFee=x=>/fee|commission|spread/.test(x)&&!/incl|excl|before|after|net|currency/.test(x);
@@ -448,15 +499,16 @@ function csvImport(text,stk){const R=csvRows(text.replace(/^\ufeff/,''));let hi=
    t=fromParts(m[3]+'-'+m[1].padStart(2,'0')+'-'+m[2].padStart(2,'0'),hh,s)}
   else if((m=/(\d{4})-(\d{2})-(\d{2})/.exec(d)))t=fromParts(m[0],'',s);
   if(rv){rev.push({s,q,x:sell?1:buy?0:-1});continue}
-  const x=sell?1:0,same=l=>l.s==s&&(l.x?1:0)==x&&Math.abs(l.q-q)<=0.03*q&&(!l.t||!t||Math.abs(l.t-t)<=2*86400);
-  if(C.lots.some(same)||(C.sync||[]).some(same)){dup++;continue}
+  const x=sell?1:0;
+  if(csvDup(s,x,q,t)){dup++;continue}
   add.push(x?{s,q,p,t,e:0,n:0,x:1}:{s,q,p,t,e:0,n:0})}
- let nrev=0;rev.forEach(v=>{const j=add.findIndex(l=>l.s==v.s&&(v.x<0||(l.x?1:0)==v.x)&&Math.abs(l.q-v.q)<=1e-6+0.001*v.q);if(j>=0){add.splice(j,1);nrev++}else nrevMiss++});
+ csvFinish(add,rev,dup,other,nfee,'')}
+function csvFinish(add,rev,dup,other,nfee,note){let nrev=0,nrevMiss=0;rev.forEach(v=>{const j=add.findIndex(l=>l.s==v.s&&(v.x<0||(l.x?1:0)==v.x)&&Math.abs(l.q-v.q)<=1e-6+0.001*v.q);if(j>=0){add.splice(j,1);nrev++}else nrevMiss++});
  const rmiss=nrevMiss?' ('+nrevMiss+(nrevMiss==1?' reversal whose trade is':' reversals whose trades are')+' not in this file, so maybe already in your list: if so, remove '+(nrevMiss==1?'that trade':'them')+' by hand.)':'';
- if(!add.length)return alert('Nothing new to add'+(dup?' ('+dup+' already there)':'')+(other?' ('+other+' rows were dividends, transfers or cash)':'')+'.'+rmiss);
+ if(!add.length)return alert('Nothing new to add'+(dup?' ('+dup+' already there)':'')+(other?' ('+other+' rows were dividends, transfers or cash)':'')+'.'+rmiss+note);
  const room=C.max.lots-C.lots.length;if(add.length>room)return alert('That file has '+add.length+' new buys and sells, and there is room for '+room+' more (buys and sells share '+C.max.lots+' places). Remove some, or export a shorter date range.');
  const nb=add.filter(l=>!l.x).length,ns=add.length-nb,tk=[...new Set(add.map(l=>l.s))];
- if(!confirm('Add '+nb+' buys and '+ns+' sells of '+tk.join(', ')+'?'+(dup?' ('+dup+' already there are skipped.)':'')+(other?' ('+other+' rows were dividends, transfers or cash: skipped.)':'')+(nfee?' (Fees added to '+nfee+' trades: a buy costs its fee too, a sell brings in less.)':'')+(nrev?' ('+nrev+' reversed trades left out.)':'')+rmiss+' Press Save afterwards.'))return;
+ if(!confirm('Add '+nb+' buys and '+ns+' sells of '+tk.join(', ')+'?'+(dup?' ('+dup+' already there are skipped.)':'')+(other?' ('+other+' rows were dividends, transfers or cash: skipped.)':'')+(nfee?' (Fees added to '+nfee+' trades: a buy costs its fee too, a sell brings in less.)':'')+(nrev?' ('+nrev+' reversed trades left out.)':'')+rmiss+note+' Press Save afterwards.'))return;
  add.forEach(l=>C.lots.push(l));changed();draw()}
 function draw(){
  const L=$('lots');L.innerHTML='';
