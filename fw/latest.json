@@ -1,8 +1,8 @@
 {
- "build": 1150,
- "name": "11.50",
- "notes": "Frees the settings storage when the flash disk isn't available",
- "size": 1940592,
- "sha256": "522e9c959b1c72d85a81c668bf904c22d802a4549c7bfe1e5d3c4206f080e0f9",
- "sig": "MEUCIFwXoeH0WemhChEPDMNYJGMHWyLNdXqVGzelFKZWMQwcAiEAq/9HAU/HdYrJSp6CxG3KzxYenuV9n/Gmg5RI4CXTwpY="
+ "build": 1151,
+ "name": "11.51",
+ "notes": "Repairs a flash disk that says it is full with almost nothing on it",
+ "size": 1943072,
+ "sha256": "3f83117221e853592ef6a2a76b906fefc6760ccc1470f28241756cfaf24c9938",
+ "sig": "MEQCIG3EYjOPLPfOMBLd5tM4o+ZBfGPUK+RvB9BZlHY9dsL2AiAszlyFx132Ov5RFK4Samz1CXYy77YPKauD08LstSpcuw=="
 }
