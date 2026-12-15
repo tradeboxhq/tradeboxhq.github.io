@@ -1,8 +1,8 @@
 {
- "build": 1149,
- "name": "11.49",
- "notes": "Saved charts moved off the full settings storage onto the flash disk",
- "size": 1938272,
- "sha256": "13ce531da7bae734b9dfdd5f0f6d89bf6f5ad9563eadf63fa277f8994f67a161",
- "sig": "MEYCIQCFX/6xkL20BGH3cLF8E5bCSkJRs1lAkfQWYDTQztZXcQIhAMjob8L+yv98PM7HI/5/E8OWrlZha0Jqk4Uicv5gDHRk"
+ "build": 1150,
+ "name": "11.50",
+ "notes": "Frees the settings storage when the flash disk isn't available",
+ "size": 1940592,
+ "sha256": "522e9c959b1c72d85a81c668bf904c22d802a4549c7bfe1e5d3c4206f080e0f9",
+ "sig": "MEUCIFwXoeH0WemhChEPDMNYJGMHWyLNdXqVGzelFKZWMQwcAiEAq/9HAU/HdYrJSp6CxG3KzxYenuV9n/Gmg5RI4CXTwpY="
 }
