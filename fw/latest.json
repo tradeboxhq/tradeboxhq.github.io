@@ -1,8 +1,8 @@
 {
- "build": 1147,
- "name": "11.47",
+ "build": 1148,
+ "name": "11.48",
  "notes": "Stocks / crypto split: whole percents, or tenths when a part is under 1%",
  "size": 1934832,
- "sha256": "4a2bb522fe92f7a3bec3f47ad83217c2e7e90cd903467a0613cf4eeae5009d15",
- "sig": "MEUCIB2pn7bQ3LCr/qj8CVjQfNj/JQdYf9qFfg51WwAiNLYQAiEA1JmrSrN2I3XUNvtcAtD0RUbtp1TrgtpPSHsslIAEP6U="
+ "sha256": "a53883c4755e57ba4a3bc3f8933172da141d163bbb3e8aa6b6d819cd6ccd9e37",
+ "sig": "MEUCIQCgGWEtDS2NZAIRN4phS7JJ44Gp9qb5c2jSw6j/cpHGRAIgCL3NoaUMS4jBXFnCCp+rMYnSI/NO4kFSAdbQD/mnlGg="
 }
