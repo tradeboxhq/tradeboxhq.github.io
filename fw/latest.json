@@ -1,8 +1,8 @@
 {
- "build": 1159,
- "name": "11.59",
- "notes": "The 1m and 15m timeframes removed (1D, 1W, 1M, 1Y, 1H)",
- "size": 1782432,
- "sha256": "fc7fbe3c5348b8dd978d1f772b887a08404bb938bc589989d7d938c948582e80",
- "sig": "MEUCIQC3HhYW3sgQb9rBeP17aDVcjv3mZMb527rJJmbVJu0BywIgd/Ol0cUw0JKN8x1W932u0mn87BbS34tCwb590+KHPCk="
+ "build": 1160,
+ "name": "11.60",
+ "notes": "PORTFOLIO details shows Realized under Unrealized",
+ "size": 1782592,
+ "sha256": "7aaeff04b471fd547578bdee5ed3179181f86b88b4bbc795b7157fcfbfe0972f",
+ "sig": "MEYCIQC615K2viGehly8cz0wo1eFLgVf/90X6eZSG4p/y4+yPgIhAPAORMI49PoyOibjyPEAOPyDKx2zK1h50CmoQ52YauQU"
 }
