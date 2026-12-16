@@ -1,8 +1,8 @@
 {
- "build": 1160,
- "name": "11.60",
- "notes": "PORTFOLIO details shows Realized under Unrealized",
- "size": 1782592,
- "sha256": "7aaeff04b471fd547578bdee5ed3179181f86b88b4bbc795b7157fcfbfe0972f",
- "sig": "MEYCIQC615K2viGehly8cz0wo1eFLgVf/90X6eZSG4p/y4+yPgIhAPAORMI49PoyOibjyPEAOPyDKx2zK1h50CmoQ52YauQU"
+ "build": 1161,
+ "name": "11.61",
+ "notes": "Profit / loss only on each holding's own details page",
+ "size": 1782160,
+ "sha256": "7fa15c20b9267ddc465da17c6af058ba45315dcfcbfa63a160957ab2c870dc82",
+ "sig": "MEUCIA7O1dRZJeeQ14jXi9Pp5JoEUHRDQUcasKUOuDYNYg+hAiEA4oB4p33dfNsXdheYsRoGYpmfnacClgmX9YD3F3FqtEY="
 }
