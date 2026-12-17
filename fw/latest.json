@@ -1,8 +1,8 @@
 {
- "build": 1169,
- "name": "11.69",
- "notes": "v11.69: top movers follow the timeframe, more when they fit; S&P 500 lines back (Alpaca)",
- "size": 1824128,
- "sha256": "d5384de3899e9e1d889acc527775e0bc58bd71794e06323f4a5c288d91263ca8",
- "sig": "MEUCIQDQizuvYt5FHD6Djs7AWIHmWjVUvEErnnkrXq+wg3uEUgIgejjEy8wZqfXCgtTfD81yLV32k/tMsAT4iVnexmw0HBo="
+ "build": 1170,
+ "name": "11.70",
+ "notes": "v11.70: market pages show the edge group last, set apart",
+ "size": 1824160,
+ "sha256": "ae773bfb6ffd7bda8a907a449d8831a4916480a895bc4ecfd82dfdf517770f53",
+ "sig": "MEUCIEQiIQV8G6UFZqP6raYVYFKhAZYwTdf+kyxGfduRa4qCAiEA1a/h40akMZUDbmyv2tIbdXc2iJnMKUpa5PzDwxq8P2M="
 }
