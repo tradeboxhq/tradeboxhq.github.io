@@ -1,8 +1,8 @@
 {
- "build": 1164,
- "name": "11.64",
- "notes": "v11.64: You made and the Bitcoin / S&P 500 comparison count your sells; new Edge vs line",
- "size": 1787616,
- "sha256": "01882252253727dbb4d34d4317f0e463a66742d42960563dc8e634fba0a20bfe",
- "sig": "MEUCIQCNj/RqobNEvCAsV3EORy/GUZJYWoz/9Cl+4xuMpp1VXgIgGK4f6IUXDEcJk/YLMgNtDwpl3hMIDciUmuKkDyaL3QM="
+ "build": 1165,
+ "name": "11.65",
+ "notes": "v11.65: market numbers survive restarts; fixes restarts when a download answers slowly",
+ "size": 1789488,
+ "sha256": "67cf2c3f77ad24fa0548a2bcc535899eeb7497e4b547a665259a06c0267ad39f",
+ "sig": "MEUCIQDhhodQbPeacqXSt4RPEXfFig//iDFGZBG4lKYOpTOCOQIgQCxhj7p9CM/BYXhsZaAUvZBu0UCmeVi6DdzA8OT6uvQ="
 }
