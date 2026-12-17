@@ -1,8 +1,8 @@
 {
- "build": 1161,
- "name": "11.61",
- "notes": "Profit / loss only on each holding's own details page",
- "size": 1782160,
- "sha256": "7fa15c20b9267ddc465da17c6af058ba45315dcfcbfa63a160957ab2c870dc82",
- "sig": "MEUCIA7O1dRZJeeQ14jXi9Pp5JoEUHRDQUcasKUOuDYNYg+hAiEA4oB4p33dfNsXdheYsRoGYpmfnacClgmX9YD3F3FqtEY="
+ "build": 1162,
+ "name": "11.62",
+ "notes": "v11.62: no more freezes from the Coinbase sync or extra data; open/closed signs change with the bell; past release dates hidden",
+ "size": 1785024,
+ "sha256": "570440375ef83db627e54e4c6c80c56d47b3b943c422730b015bc75ecc6d7da8",
+ "sig": "MEQCID5Mfud9SuNDE2Rr/NNB0k3LT0zk40wmhzjyoHe2deinAiAcmXcX4zoq3kIEpoUhHaNOKt8Y0fR4KN/XHnPF+jthwQ=="
 }
