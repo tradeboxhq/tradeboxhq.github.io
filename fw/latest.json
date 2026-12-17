@@ -1,8 +1,8 @@
 {
- "build": 1167,
- "name": "11.67",
- "notes": "v11.67: touch polish (timeframe menu, hold to confirm, search, and more)",
- "size": 1830928,
- "sha256": "e0099ce27b51da393eed1ebcaca0a37d8a7447ef07cfe91e553dbcfd2e9ba5b9",
- "sig": "MEUCIFnZrsXhvUW+QETJjsNXWphLzFaTRb3R2ZHnia7C9i6pAiEA+opinLzSUCwJ+rtKIKf/bPWWVo/drb3WPJVQr7S7ktc="
+ "build": 1168,
+ "name": "11.68",
+ "notes": "v11.68: no board button; long press = screen off; PIN reset = plug in 5 times",
+ "size": 1823216,
+ "sha256": "a576ae28abd01d098eefff57981e7ede40c0fde30f00cc9161fb3f06a68277b0",
+ "sig": "MEUCIQDZS1Jp+DnVxzxfJiMwxtCNxpyltJjcoxZ+4udMtNfJOgIgLNKkmSixns4ssHLMsKK56zbVgw4PJNtMYk7pd8/9kLk="
 }
