@@ -1,8 +1,8 @@
 {
- "build": 1163,
- "name": "11.63",
- "notes": "v11.63: free extra data checked far more often; headlines only about the stock itself; optional new-headline alert",
- "size": 1786768,
- "sha256": "9f699df9bbc45b826d3e1ac76791e57479b6d2b580b15396b61f7c9df27b8ed6",
- "sig": "MEUCIAHt56Kfw04I7Hqi+Ap7amPhqiqxVvdduz6afHMizgH/AiEAzz0JbC7qFyXDMb0E0iS44HNNt6H4fuAsXm/OVuPLdmA="
+ "build": 1164,
+ "name": "11.64",
+ "notes": "v11.64: You made and the Bitcoin / S&P 500 comparison count your sells; new Edge vs line",
+ "size": 1787616,
+ "sha256": "01882252253727dbb4d34d4317f0e463a66742d42960563dc8e634fba0a20bfe",
+ "sig": "MEUCIQCNj/RqobNEvCAsV3EORy/GUZJYWoz/9Cl+4xuMpp1VXgIgGK4f6IUXDEcJk/YLMgNtDwpl3hMIDciUmuKkDyaL3QM="
 }
