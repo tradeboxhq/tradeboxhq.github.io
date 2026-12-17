@@ -145,7 +145,7 @@ const $=i=>document.getElementById(i);
 const AWAY=location.protocol!='http:'||location.hostname=='localhost';   // (localhost: testing on a computer)
 // A saved icon can keep an old copy of the away page for a while: ask the web for the page each time, and if it's
 // a newer one (make_viewer.py writes the build into PAGE_V), reload once so the new copy shows.
-const PAGE_V=1166531;
+const PAGE_V=1167442;
 if(AWAY&&location.protocol=='https:')fetch(location.pathname,{cache:'no-cache'}).then(r=>r.text()).then(t=>{const v=(t.match(/PAGE_V=(\d+)/)||[])[1];
  if(v&&+v!=PAGE_V&&sessionStorage.tbpv!=v){sessionStorage.tbpv=v;location.reload()}}).catch(()=>{});
 if(AWAY)(function(){
@@ -495,7 +495,7 @@ async function eraseAll(){if(prompt('This erases everything on the box. Type ERA
 // ---- Display & buttons: [setting, label, kind (b on/off, s menu, n number, t ticker, act button, show screens), options, help]
 let U=null,ut=0;
 const ACTS=['Nothing','Next row (then next screen)','Next screen','Previous screen','Details','Timeframe 1D / 1W / 1M / 1Y / 1H','Screen on / off','Rotating mode on / off'];
-const ANIM=['aSlide','aDraw','aBlip','aTimer','aRoll','aFlash','aBells','aPopup','aMarket','aConfetti','aSpin','mascot'];
+const ANIM=['aSlide','aDraw','aBlip','aTimer','aRoll','aFlash','aBells','aPopup','aMarket','aConfetti','aSpin','mascot','aPress'];
 const hrs=[...Array(24).keys()].map(h=>[h,(h<10?'0':'')+h+':00']);
 const mins=(a,z)=>a.map(m=>[m,m?m+' min':z]);
 const rateNow=()=>U.rate>0?U.rate:C.rates[U.cur];
@@ -518,6 +518,7 @@ const UIG=[
  ['Animations',[['aSlide','Screen map glides to the new page','b'],['aDraw','Charts draw themselves in','b'],['aBlip','Blip on a chart when it gets new data','b'],
   ['aTimer','Page square fills up until it switches','b'],['aRoll','Totals roll to new numbers','b'],['aFlash','Price change: the row\'s arrow bumps up or down','b'],
   ['aBells','Bells ring on alerts that went off','b'],['aPopup','Alert pop-up drops in and flashes','b'],
+  ['aPress','Touch screen: the row you tap lights up before it opens','b'],
   ['aMarket','Market open / close moment','b'],['aConfetti','Confetti on a big day','b'],['bigDayPct','Big day = stocks up (%)','n',[0.1,50,0.1]],
   ['mascot','The robot (lives in the top bar, takes notes around the screen)','b'],['botCol','The robot','s',['Dark','Classic (grey, mint face)']],['aSpin','Loading ring in the top bar','b']],
   '<button onclick="allAnim(1)">All on</button><button onclick="allAnim(0)">All off</button>'],
@@ -723,16 +724,17 @@ function b(v){P('/btn?v='+v)}
 let d=null,lt=0;
 const at=e=>{const r=c.getBoundingClientRect(),w=c.clientWidth||1,h=c.clientHeight||1,W=c.width,H=c.height;return[Math.max(0,Math.min(W-1,Math.round((e.clientX-r.left-c.clientLeft)*W/w))),Math.max(0,Math.min(H-1,Math.round((e.clientY-r.top-c.clientTop)*H/h))) ]};
 const AG={tap:'t',swl:'L',swr:'R',swu:'U',swd:'D'};
-const T=(g,p)=>{if(!AWAY){P('/touch7?g='+g+'&x='+p[0]+'&y='+p[1]+'&w='+c.width+'&h='+c.height);return}if(AG[g]&&window.awayTap)awayTap(AG[g],p[0],p[1])};
+const T=(g,p,v)=>{if(!AWAY){P('/touch7?g='+g+'&x='+p[0]+'&y='+p[1]+'&w='+c.width+'&h='+c.height+(v?'&v='+v.toFixed(2):''));return}if(AG[g]&&window.awayTap)awayTap(AG[g],p[0],p[1])};
 const rip=e=>{const r=document.createElement('div');r.className='rip';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),400)};
-c.addEventListener('pointerdown',e=>{if(e.pointerType=='mouse'&&e.button!==0)return;try{c.setPointerCapture(e.pointerId)}catch(x){}d={p:at(e),t:Date.now()};rip(e)});
-c.addEventListener('pointerup',e=>{if(!d)return;const q=at(e),dx=q[0]-d.p[0],dy=q[1]-d.p[1],D=d;d=null;
+c.addEventListener('pointerdown',e=>{if(e.pointerType=='mouse'&&e.button!==0)return;try{c.setPointerCapture(e.pointerId)}catch(x){}const D0=d={p:at(e),t:Date.now()};if(!AWAY)D0.k=setTimeout(()=>{if(d===D0&&!D0.m){D0.h=1;T('hdn',D0.p)}},200);rip(e)});
+c.addEventListener('pointermove',e=>{if(!d||d.m)return;const q=at(e);if(Math.abs(q[0]-d.p[0])+Math.abs(q[1]-d.p[1])>38){d.m=1;if(d.h)T('hup',d.p)}});
+c.addEventListener('pointerup',e=>{if(!d)return;const q=at(e),dx=q[0]-d.p[0],dy=q[1]-d.p[1],D=d;d=null;clearTimeout(D.k);const U=()=>{if(D.h&&!D.m)T('hup',D.p)};
 if(Math.abs(dx)>128&&Math.abs(dx)>Math.abs(dy)){T(dx<0?'swl':'swr',D.p);return}
-if(Math.abs(dy)>75&&Math.abs(dy)>Math.abs(dx)){T(dy<0?'swu':'swd',D.p);return}
-if(Math.abs(dx)+Math.abs(dy)>38)return;
+if(Math.abs(dy)>75&&Math.abs(dy)>Math.abs(dx)){T(dy<0?'swu':'swd',D.p,Math.abs(dy)/Math.max(16,Date.now()-D.t));return}
+if(Math.abs(dx)+Math.abs(dy)>38){U();return}
 if(Date.now()-D.t>600){if(!AWAY)T('long',D.p);return}
-const now=Date.now();if(now-lt<300)return;lt=now;T('tap',D.p)});
-c.addEventListener('pointercancel',()=>{d=null});c.addEventListener('contextmenu',e=>e.preventDefault())})();
+const now=Date.now();if(now-lt<300){U();return}lt=now;T('tap',D.p)});
+c.addEventListener('pointercancel',()=>{if(d){clearTimeout(d.k);if(d.h&&!d.m)T('hup',d.p)}d=null});c.addEventListener('contextmenu',e=>e.preventDefault())})();
 // Sound: when the box plays a sound, this page plays the same notes (the box sends them at /tunes).
 async function snd(){const B=$('sb');
  if(AC){await AC.close();AC=null;B.className='';B.innerHTML='&#128264; Sound here: off';return}

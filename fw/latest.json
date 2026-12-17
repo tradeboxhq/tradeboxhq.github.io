@@ -1,8 +1,8 @@
 {
- "build": 1166,
- "name": "11.66",
- "notes": "v11.66: charts follow TradingView's intervals (1H and 1D one a minute, 1W 5 min, 1M 30 min)",
- "size": 1808064,
- "sha256": "1e3c808a174c30ebe906f59bc56238f1544d81dc22770cdd24c12d0ccf27f9cf",
- "sig": "MEQCIGs4CA+gVo00MpFjdKc2qVGvlNLjC+6tpQ0wClZxemzKAiBIq8VxE2F+QqJAD44lYlIUhFCO9+HmOdJ2H5gyDhzkhA=="
+ "build": 1167,
+ "name": "11.67",
+ "notes": "v11.67: touch polish (timeframe menu, hold to confirm, search, and more)",
+ "size": 1830928,
+ "sha256": "e0099ce27b51da393eed1ebcaca0a37d8a7447ef07cfe91e553dbcfd2e9ba5b9",
+ "sig": "MEUCIFnZrsXhvUW+QETJjsNXWphLzFaTRb3R2ZHnia7C9i6pAiEA+opinLzSUCwJ+rtKIKf/bPWWVo/drb3WPJVQr7S7ktc="
 }
