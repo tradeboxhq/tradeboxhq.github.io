@@ -1,8 +1,8 @@
 {
- "build": 1162,
- "name": "11.62",
- "notes": "v11.62: no more freezes from the Coinbase sync or extra data; open/closed signs change with the bell; past release dates hidden",
- "size": 1785024,
- "sha256": "570440375ef83db627e54e4c6c80c56d47b3b943c422730b015bc75ecc6d7da8",
- "sig": "MEQCID5Mfud9SuNDE2Rr/NNB0k3LT0zk40wmhzjyoHe2deinAiAcmXcX4zoq3kIEpoUhHaNOKt8Y0fR4KN/XHnPF+jthwQ=="
+ "build": 1163,
+ "name": "11.63",
+ "notes": "v11.63: free extra data checked far more often; headlines only about the stock itself; optional new-headline alert",
+ "size": 1786768,
+ "sha256": "9f699df9bbc45b826d3e1ac76791e57479b6d2b580b15396b61f7c9df27b8ed6",
+ "sig": "MEUCIAHt56Kfw04I7Hqi+Ap7amPhqiqxVvdduz6afHMizgH/AiEAzz0JbC7qFyXDMb0E0iS44HNNt6H4fuAsXm/OVuPLdmA="
 }
