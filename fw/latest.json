@@ -1,8 +1,8 @@
 {
- "build": 1165,
- "name": "11.65",
- "notes": "v11.65: market numbers survive restarts; fixes restarts when a download answers slowly",
- "size": 1789488,
- "sha256": "67cf2c3f77ad24fa0548a2bcc535899eeb7497e4b547a665259a06c0267ad39f",
- "sig": "MEUCIQDhhodQbPeacqXSt4RPEXfFig//iDFGZBG4lKYOpTOCOQIgQCxhj7p9CM/BYXhsZaAUvZBu0UCmeVi6DdzA8OT6uvQ="
+ "build": 1166,
+ "name": "11.66",
+ "notes": "v11.66: charts follow TradingView's intervals (1H and 1D one a minute, 1W 5 min, 1M 30 min)",
+ "size": 1808064,
+ "sha256": "1e3c808a174c30ebe906f59bc56238f1544d81dc22770cdd24c12d0ccf27f9cf",
+ "sig": "MEQCIGs4CA+gVo00MpFjdKc2qVGvlNLjC+6tpQ0wClZxemzKAiBIq8VxE2F+QqJAD44lYlIUhFCO9+HmOdJ2H5gyDhzkhA=="
 }
