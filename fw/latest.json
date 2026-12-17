@@ -1,8 +1,8 @@
 {
- "build": 1168,
- "name": "11.68",
- "notes": "v11.68: no board button; long press = screen off; PIN reset = plug in 5 times",
- "size": 1823216,
- "sha256": "a576ae28abd01d098eefff57981e7ede40c0fde30f00cc9161fb3f06a68277b0",
- "sig": "MEUCIQDZS1Jp+DnVxzxfJiMwxtCNxpyltJjcoxZ+4udMtNfJOgIgLNKkmSixns4ssHLMsKK56zbVgw4PJNtMYk7pd8/9kLk="
+ "build": 1169,
+ "name": "11.69",
+ "notes": "v11.69: top movers follow the timeframe, more when they fit; S&P 500 lines back (Alpaca)",
+ "size": 1824128,
+ "sha256": "d5384de3899e9e1d889acc527775e0bc58bd71794e06323f4a5c288d91263ca8",
+ "sig": "MEUCIQDQizuvYt5FHD6Djs7AWIHmWjVUvEErnnkrXq+wg3uEUgIgejjEy8wZqfXCgtTfD81yLV32k/tMsAT4iVnexmw0HBo="
 }
