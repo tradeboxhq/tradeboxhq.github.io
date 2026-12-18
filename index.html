@@ -92,11 +92,10 @@ label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#
 <div class=row><b class=grow>Live prices</b></div>
 <div class="row dim">Free live prices: every trade within a second or two. Stocks need at least one of these keys (Finnhub is the quickest to get; Alpaca adds the stock history); coins need none.</div>
 <div class=row><label class=grow>Finnhub API key <span class=dim>(optional: live stock prices, every trade while the market is open + extras)</span><br><input id=k_fh maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label></div>
-<div class=row><label class=grow>CoinGecko demo key <span class=dim>(coins Coinbase doesn't list, rank, all-time high)</span><br><input id=k_cg maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label></div>
 <div id=g_gecko></div>
 <div class=row><label class=grow>Alpaca key ID <span class=dim>(backup stock prices)</span><br><input id=k_apid maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label><label class=grow>Alpaca secret<br><input id=k_apsec maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label></div>
 <div id=g_alpaca></div>
-<div class="row dim">All free: finnhub.io, coingecko.com (Demo API), alpaca.markets (paper account).</div>
+<div class="row dim">All free: finnhub.io, alpaca.markets (paper account).</div>
 </div>
 <div class=card>
 <div class=row><b class=grow>Extra data (free)</b></div>
@@ -127,7 +126,7 @@ const $=i=>document.getElementById(i);
 const AWAY=location.protocol!='http:'||location.hostname=='localhost';   // (localhost: testing on a computer)
 // A saved icon can keep an old copy of the away page for a while: ask the web for the page each time, and if it's
 // a newer one (make_viewer.py writes the build into PAGE_V), reload once so the new copy shows.
-const PAGE_V=1173123;
+const PAGE_V=1174168;
 if(AWAY&&location.protocol=='https:')fetch(location.pathname,{cache:'no-cache'}).then(r=>r.text()).then(t=>{const v=(t.match(/PAGE_V=(\d+)/)||[])[1];
  if(v&&+v!=PAGE_V&&sessionStorage.tbpv!=v){sessionStorage.tbpv=v;location.reload()}}).catch(()=>{});
 if(AWAY)(function(){
@@ -455,7 +454,7 @@ function drawConn(){const c=C.conn;$('cs').value=c.ssid;$('ct').value='';$('cpin
  KS.forEach(k=>{const x=(c.keys||{})[k]||{};$('k_'+k).value='';$('k_'+k).placeholder=x.len?'\u2022'.repeat(Math.max(0,x.len-x.end.length))+x.end:'not set'});
  if(c.ap){$('msg').className='bad';$('msg').textContent=c.ssid?"Setup mode: the box couldn't join Wi-Fi. Fix it under Connections.":'First-time setup: enter your Wi-Fi and topic under Connections, and a stock data key under Live prices.'}
  else if(c.needKey){$('msg').className='bad';$('msg').textContent='Add a stock data key under Live prices (Finnhub or Alpaca).'}}
-const KS=['fh','cg','apid','apsec'];
+const KS=['fh','apid','apsec'];
 // Typed connections / keys go along with Save (null = a problem, already shown; false = nothing typed)
 function connFields(){const ssid=$('cs').value.trim(),pass=$('cp').value,topic=$('ct').value.trim(),npin=$('cpin').value.trim();
  const opt={};let any=ssid!=C.conn.ssid||pass||topic||npin;
@@ -512,7 +511,7 @@ const UIG=[
 // Rows drawn into their own spots further down (Split watches, Data & connections: next to their keys),
 // the same kind of rows as above and saved the same way.
 const PLACE={g_split:[['splits','','splits']],
- g_gecko:[['xGecko','Use CoinGecko: coins Coinbase doesn\'t list, rank, all-time high','b']],
+ g_gecko:[['xGecko','Use CoinGecko (no key): coins Coinbase doesn\'t list, rank, all-time high','b']],
  g_alpaca:[['xAlpaca','Use Alpaca as backup stock prices when Finnhub fails','b'],['xApHist','Stock history from Alpaca (charts, the price when you bought, ticker checks): the whole market','b']],
  g_xfree:[['xCoin','Coin details: 24 h high, low and volume (Coinbase)','b'],['xFng','Crypto Fear &amp; Greed index (alternative.me)','b'],
   ['xFx','Daily exchange rate for your currency (ECB, frankfurter.dev)','b'],['xName','Company and coin names (Finnhub, Coinbase)','b'],

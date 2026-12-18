@@ -1,8 +1,8 @@
 {
- "build": 1173,
- "name": "11.73",
- "notes": "v11.73: fewer keys (no Twelve Data, FMP, FRED or paid keys); VIX from Cboe",
- "size": 1799552,
- "sha256": "ff9c66fac9e79effdbbe5b11b4920498813deed6b0feb7ec57b67f945a1e6be7",
- "sig": "MEQCICFL/sxWCZhumSbjOlRG2bHJnfakW6ugY3B9gsJXo8OgAiAJImtAMEjaBv+HQGpqp07y2n+mR9X3p+k+/wPnNqmr2Q=="
+ "build": 1174,
+ "name": "11.74",
+ "notes": "v11.74: CoinGecko without a key; only Finnhub and Alpaca keys",
+ "size": 1798704,
+ "sha256": "57bb9578d75ad3310e929e1e326d86aa12efe175016d53d74082b4e552064443",
+ "sig": "MEUCIFrDGO2sZuNXV4gQePrcOXBeX+v9cLfwanmgkrF+ViITAiEAoFOngECV7j9QrGPtXt+C/M/UXq5DOYs+Tv3RFr8KgzI="
 }
