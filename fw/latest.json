@@ -1,8 +1,8 @@
 {
- "build": 1172,
- "name": "11.72",
- "notes": "No \"line: gains only\" note next to the charts.",
- "size": 1831280,
- "sha256": "627c533a07bc6ddee9122a15eae7bcb4e2b7358470a01610e2d87a2455f34181",
- "sig": "MEQCIFIgTxXOM4UYIHje8jwdRz7gwyssTffg9gsgvgY8YMi8AiAFY9pngb/9nsNl6mA64Hu9aFccvl0pfMKZIHDLoXlaCg=="
+ "build": 1173,
+ "name": "11.73",
+ "notes": "v11.73: fewer keys (no Twelve Data, FMP, FRED or paid keys); VIX from Cboe",
+ "size": 1799552,
+ "sha256": "ff9c66fac9e79effdbbe5b11b4920498813deed6b0feb7ec57b67f945a1e6be7",
+ "sig": "MEQCICFL/sxWCZhumSbjOlRG2bHJnfakW6ugY3B9gsJXo8OgAiAJImtAMEjaBv+HQGpqp07y2n+mR9X3p+k+/wPnNqmr2Q=="
 }

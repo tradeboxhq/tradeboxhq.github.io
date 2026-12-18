@@ -54,7 +54,7 @@ label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#
 <div class=padl>Go to</div><div class=pad id=bg></div>
 <div class=pad style="grid-template-columns:auto;justify-content:center;margin-top:14px"><button id=sb onclick='snd()'>&#128264; Sound here: off</button></div>
 <p id=s class=dim>connecting...</p></section>
-<div id=savehint class=dim style="margin-top:10px">Changes apply when you press Save at the bottom: the box restarts (about 20 s). Each save uses roughly 10-20 API credits, so make several changes at once.</div>
+<div id=savehint class=dim style="margin-top:10px">Changes apply when you press Save at the bottom: the box restarts (about 20 s).</div>
 <section id=t_own>
 <h2>What you own</h2><div id=lots class=card></div>
 <div class=card><div class=row><b>Add a buy or a sell</b></div>
@@ -68,7 +68,7 @@ label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#
 <div class=card><div class=row><input id=as class=s placeholder=ticker autocapitalize=characters><select id=ak onchange="fields()"></select></div>
 <div class=row id=af></div><div class="row dim" id=ah></div><div class=row><button onclick="addAlert()">Add alert</button></div></div>
 </section><section id=t_settings><h2>Display &amp; buttons</h2>
-<div class=dim>These change the box right away, no restart and no API credits. <span id=um></span></div>
+<div class=dim>These change the box right away, no restart. <span id=um></span></div>
 <div id=ui></div>
 <h2>Split watches (rebalance)</h2>
 <div class=card id=g_split></div>
@@ -90,39 +90,22 @@ label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#
 </div>
 <div class=card>
 <div class=row><b class=grow>Live prices</b></div>
-<div class="row dim">Free live prices: every trade within a second or two. Stocks need at least one of these keys (Finnhub is the quickest to get; Alpaca adds the stock history); coins need none. Twelve Data (optional, at the bottom) prices and backs up whatever these don't cover.</div>
-<div id=g_cb></div>
+<div class="row dim">Free live prices: every trade within a second or two. Stocks need at least one of these keys (Finnhub is the quickest to get; Alpaca adds the stock history); coins need none.</div>
 <div class=row><label class=grow>Finnhub API key <span class=dim>(optional: live stock prices, every trade while the market is open + extras)</span><br><input id=k_fh maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label></div>
 <div class=row><label class=grow>CoinGecko demo key <span class=dim>(coins Coinbase doesn't list, rank, all-time high)</span><br><input id=k_cg maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label></div>
 <div id=g_gecko></div>
 <div class=row><label class=grow>Alpaca key ID <span class=dim>(backup stock prices)</span><br><input id=k_apid maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label><label class=grow>Alpaca secret<br><input id=k_apsec maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label></div>
 <div id=g_alpaca></div>
 <div class="row dim">All free: finnhub.io, coingecko.com (Demo API), alpaca.markets (paper account).</div>
-<div class=row><label class=grow>Twelve Data API key <span class=dim>(optional: backup history and prices, any ticker; free at twelvedata.com)</span><br><input id=ck maxlength=64 autocapitalize=none autocomplete=off style="width:100%"></label></div>
-<div id=g_td></div>
 </div>
 <div class=card>
 <div class=row><b class=grow>Extra data (free)</b></div>
-<div class="row dim">Not prices: what goes around them, fetched about once a day, never in the way of the live prices, no Twelve Data credits. Shows on the details pages (double press a row; on the STOCKS / CRYPTO total: the market page) and as notifications. The Finnhub ones need the Finnhub key (Live prices); without a key they just don't show.</div>
+<div class="row dim">Not prices: what goes around them, fetched about once a day, never in the way of the live prices. Shows on the details pages (double press a row; on the STOCKS / CRYPTO total: the market page) and as notifications. The Finnhub ones need the Finnhub key (Live prices); without a key they just don't show.</div>
 <div id=g_xfree></div>
 <div class=row><b class=grow>Stocks</b></div><div id=g_xstock></div>
+<div id=g_xdiv></div>
 <div class=row><b class=grow>Market</b></div><div id=g_xmkt></div>
 <div class=row><b class=grow>Crypto</b></div><div id=g_xcoin></div>
-<div class=row><label class=grow>Financial Modeling Prep key <span class=dim>(optional: dividends Alpaca / Nasdaq.com don't have)</span><br><input id=k_fmp maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label></div>
-<div id=g_xdiv></div>
-<div class=row><label class=grow>FRED key <span class=dim>(10-year yield, next CPI / jobs report / Fed meeting)</span><br><input id=k_fred maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label></div>
-<div id=g_xmacro></div>
-<div class="row dim">Both free: financialmodelingprep.com, fred.stlouisfed.org. Dividends work without FMP: Nasdaq.com (no key) and Alpaca (its keys, under Live prices).</div>
-</div>
-<div class=card>
-<div class=row><b class=grow>Paid data (optional)</b></div>
-<div class="row dim">Only if you want to pay for them: nothing else needs these. Each shows on a stock's details page. Written from each service's documentation and not tested without a key: if one doesn't work, it just shows nothing.</div>
-<div class=row><label class=grow>Massive key <span class=dim>(massive.com, formerly Polygon; Options Starter plan or higher: put/call ratio)</span><br><input id=k_ms maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label></div>
-<div id=g_ms></div>
-<div class=row><label class=grow>Unusual Whales key <span class=dim>(unusualwhales.com API: big options trades)</span><br><input id=k_uw maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label></div>
-<div id=g_uw></div>
-<div class=row><label class=grow>Quiver key <span class=dim>(quiverquant.com API: Congress trades)</span><br><input id=k_qv maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label></div>
-<div id=g_qv></div>
 </div>
 <h2>View from anywhere</h2>
 <div class=card><div class="row dim">See this page from anywhere (the screen, which you can tap and swipe there too, what you own, watch &amp; alerts). The box sends it through your own free relay account, locked with a key that only this box and the devices you set up here have: the relay company only ever sees scrambled data. Changing anything still needs this page on your home Wi-Fi.</div>
@@ -144,7 +127,7 @@ const $=i=>document.getElementById(i);
 const AWAY=location.protocol!='http:'||location.hostname=='localhost';   // (localhost: testing on a computer)
 // A saved icon can keep an old copy of the away page for a while: ask the web for the page each time, and if it's
 // a newer one (make_viewer.py writes the build into PAGE_V), reload once so the new copy shows.
-const PAGE_V=1172170;
+const PAGE_V=1173567;
 if(AWAY&&location.protocol=='https:')fetch(location.pathname,{cache:'no-cache'}).then(r=>r.text()).then(t=>{const v=(t.match(/PAGE_V=(\d+)/)||[])[1];
  if(v&&+v!=PAGE_V&&sessionStorage.tbpv!=v){sessionStorage.tbpv=v;location.reload()}}).catch(()=>{});
 if(AWAY)(function(){
@@ -293,8 +276,8 @@ const T=[
 ['Chaikin money flow turns',36,[['short days',3,'a'],['long days',10,'b']],{},'','The Chaikin oscillator crosses zero: money flowing in or out.'],
 ['Crosses its Hull average',37,[['days',20,'a'],['buffer %',0.5,'b']],{},'','A faster-reacting moving average than the plain one.'],
 ['Crosses its Kaufman average (KAMA)',38,[['days',10,'a'],['buffer %',0.5,'b']],{},'','An average that slows down when the market is choppy.'],
-['VIX goes over',29,[['VIX',30,'a']],{b:0},'@VIX','The VIX (expected stock market swings) closes over this. Needs the FRED key (Extra data).'],
-['VIX goes under',29,[['VIX',20,'a']],{b:1},'@VIX','The VIX closes back under this: the scare is over (or, under about 12, the market is unusually calm). Needs the FRED key (Extra data).'],
+['VIX goes over',29,[['VIX',30,'a']],{b:0},'@VIX','The VIX (expected stock market swings) closes over this (Cboe, free).'],
+['VIX goes under',29,[['VIX',20,'a']],{b:1},'@VIX','The VIX closes back under this: the scare is over (or, under about 12, the market is unusually calm). Cboe, free.'],
 ['Yield curve inverts / turns normal',30,[['buffer',0.05,'a']],{b:0},'@CURVE','10-year minus 2-year Treasury yield goes under -buffer, or back over +buffer (treasury.gov, free).'],
 ['My stocks total moves',15,[['%',3,'a']],{b:0},'@STOCKS','Your STOCKS total moves this % in a day.'],
 ['My crypto total moves',15,[['%',10,'a']],{b:0},'@CRYPTO','Your crypto wallet moves this % in 24 h.']];
@@ -353,11 +336,10 @@ function fullName(s){const n=(C.names||{})[s],w=(C.srcs||{})[s];return (n?' <spa
 let lt=0;function lookup(inp,out){clearTimeout(lt);const s=$(inp).value.trim().toUpperCase();$(out).textContent='';if(!okSym(s))return;
  lt=setTimeout(async()=>{try{const r=await(await fetch('/lookup?s='+encodeURIComponent(s))).json();if($(inp).value.trim().toUpperCase()!=s)return;
   $(out).textContent=[r.name,r.note].filter(x=>x).join(' - ');$(out).className=r.ok===false||/check|coin\)|did you mean/.test(r.note||'')?'bad':'dim'}catch(e){}},700)}
-// Add: the ticker has to be real (asked once more with Twelve Data if the free sources didn't know it)
+// Add: the ticker has to be real (a definite "not found" stops it)
 async function realSym(s,out){if(out){$(out).className='dim';$(out).textContent='Checking '+s+'...'}
  try{const r=await(await fetch('/lookup?full=1&s='+encodeURIComponent(s))).json();if(out){$(out).textContent=[r.name,r.note].filter(x=>x).join(' - ');$(out).className=r.ok===false?'bad':'dim'}
-  if(r.ok===false){alert(s+' is not a real ticker'+(r.note?': '+r.note:'')+'.');return false}
-  if(r.busy){alert("Couldn't check "+s+' yet (Twelve Data allows 8 lookups a minute). Try again in a minute.');return false}}catch(e){}return true}
+  if(r.ok===false){alert(s+' is not a real ticker'+(r.note?': '+r.note:'')+'.');return false}}catch(e){}return true}
 function changed(){dirty=true;$('msg').className='bad';$('msg').textContent='Not saved yet'}
 function priceText(s,mult){const p=C.px[s];if(p!=null)return money(p*mult);
  if(C.bad.includes(s))return '<span class=bad>no price: check the ticker</span>';
@@ -424,8 +406,7 @@ function draw(){
   r.lastChild.onclick=()=>{C.alerts.splice(i,1);changed();draw()};A.append(r)});
  foot();
 }
-function foot(){$('foot').textContent='API use: about '+C.credits+' of '+C.limit+' credits per weekday, as it runs now. Room for '+C.max.lots+' buys and sells, '+C.max.watch+' watchlist tickers and '+C.max.alerts+' alerts.';
- const h=$('h_refreshMin');if(h)h.textContent=(C.live||'')+' This setting is only for what Twelve Data still prices: '+(C.tdN?C.tdN+' ticker'+(C.tdN>1?'s':'')+' now.':'nothing right now, so it uses no credits.')+' About '+C.credits+' of '+C.limit+' Twelve Data credits per weekday in all (charts history and close alerts included).'}
+function foot(){$('foot').textContent='Room for '+C.max.lots+' buys and sells, '+C.max.watch+' watchlist tickers and '+C.max.alerts+' alerts.'}
 function lxSet(){const x=$('lx').value=='1';$('lw').textContent=x?'sold':'bought';$('lp').placeholder=x?'$ you got':'or $ (USD)'}
 async function addLot(){const s=$('ls').value.trim().toUpperCase(),q=parseFloat($('lq').value),p=parseFloat($('lp').value),t=fromParts($('ld').value,hms($('lh').value),s),x=$('lx').value=='1';
  if(!okTime($('lh')))return alert('Time: 24-hour clock, like 16:14 (4:14 pm also works)');
@@ -461,7 +442,7 @@ async function save(){const conn=connFields();if(conn===null)return;const acc=ac
  const body={lots:C.lots.map(({s,q,p,t,e,n,x})=>x?{s,q,p,t,e,n:n||0,x:1}:{s,q,p,t,e,n:n||0}),watch:C.watch,alerts:C.alerts.map(({s,k,a,b})=>({s,k,a,b}))};if(conn)body.conn=conn;if(acc)body.acc=acc;
  try{await send('/config',body);
   if(conn&&conn.npin){if(conn.npin=='-')delete localStorage.tbpin;else localStorage.tbpin=conn.npin}
-  $('cp').value=$('ck').value=$('ct').value=$('cpin').value='';KS.forEach(k=>$('k_'+k).value='');accClear();
+  $('cp').value=$('ct').value=$('cpin').value='';KS.forEach(k=>$('k_'+k).value='');accClear();
   dirty=false;$('msg').textContent='Saved. The box is restarting...';wait()}
  catch(e){$('msg').className='bad';$('msg').textContent='Not saved: '+e.message;$('sv').disabled=false}}
 async function resetAll(){if(!confirm('Replace all your settings with the lists written in the code?'))return;
@@ -470,24 +451,23 @@ function drawConn(){const c=C.conn;$('cs').value=c.ssid;$('ct').value='';$('cpin
  $('cpin').placeholder=C.pin?'set (type a new one to change it, - to remove it)':'not set';
  $('pinw').textContent=C.pin?'':'No PIN yet: anyone on your Wi-Fi can open this page, see what you own and change settings.';
  $('cp').placeholder='\u2022'.repeat(c.pw||0);
- $('ck').placeholder=c.key?'\u2022'.repeat(Math.max(0,(c.kl||4)-4))+c.key:'paste your key';$('ct').placeholder=c.tl?'\u2022'.repeat(Math.max(0,c.tl-4))+c.topic:'e.g. tb-7f3k9q2x8w';
+ $('ct').placeholder=c.tl?'\u2022'.repeat(Math.max(0,c.tl-4))+c.topic:'e.g. tb-7f3k9q2x8w';
  KS.forEach(k=>{const x=(c.keys||{})[k]||{};$('k_'+k).value='';$('k_'+k).placeholder=x.len?'\u2022'.repeat(Math.max(0,x.len-x.end.length))+x.end:'not set'});
  if(c.ap){$('msg').className='bad';$('msg').textContent=c.ssid?"Setup mode: the box couldn't join Wi-Fi. Fix it under Connections.":'First-time setup: enter your Wi-Fi and topic under Connections, and a stock data key under Live prices.'}
- else if(c.needKey){$('msg').className='bad';$('msg').textContent='Add a stock data key under Live prices (Finnhub, Alpaca or Twelve Data).'}}
-const KS=['fh','cg','fmp','fred','apid','apsec','ms','uw','qv'];
+ else if(c.needKey){$('msg').className='bad';$('msg').textContent='Add a stock data key under Live prices (Finnhub or Alpaca).'}}
+const KS=['fh','cg','apid','apsec'];
 // Typed connections / keys go along with Save (null = a problem, already shown; false = nothing typed)
-function connFields(){const ssid=$('cs').value.trim(),pass=$('cp').value,key=$('ck').value.trim(),topic=$('ct').value.trim(),npin=$('cpin').value.trim();
- const opt={};let any=ssid!=C.conn.ssid||pass||key||topic||npin;
+function connFields(){const ssid=$('cs').value.trim(),pass=$('cp').value,topic=$('ct').value.trim(),npin=$('cpin').value.trim();
+ const opt={};let any=ssid!=C.conn.ssid||pass||topic||npin;
  for(const k of KS){const v=$('k_'+k).value.trim();if(v&&v!='-'&&!/^[A-Za-z0-9_-]{8,80}$/.test(v)){alert("That key doesn't look right (letters, numbers, - and _)");return null}opt[k]=v;if(v)any=true}
  if(!any)return false;
  if(!ssid){alert('Enter the Wi-Fi name');return null}
  if(pass&&pass.length<8){alert('Wi-Fi passwords are at least 8 characters');return null}
  if(ssid!=C.conn.ssid&&!pass){alert('Enter the password for '+ssid);return null}
- if(key&&!/^[A-Za-z0-9]{16,64}$/.test(key)){alert("That doesn't look like a Twelve Data key (letters and numbers)");return null}
  if(topic&&topic!='-'&&!/^[A-Za-z0-9_-]{1,64}$/.test(topic)){alert('Topic: letters, numbers, - and _ only');return null}
  if(npin&&npin!='-'&&!/^[0-9]{4,12}$/.test(npin)){alert('The PIN is 4-12 digits');return null}
  if(ssid!=C.conn.ssid&&!confirm('Change the Wi-Fi to '+ssid+'? The box will join that network after the restart.'))return null;
- return Object.assign({ssid,pass,key,topic,npin},opt)}
+ return Object.assign({ssid,pass,topic,npin},opt)}
 async function testNotify(){$('cm').textContent='Sending...';try{$('cm').textContent=await send('/testnotify',{})}catch(e){$('cm').textContent=e.message}}
 async function eraseAll(){if(prompt('This erases everything on the box. Type ERASE to go ahead.')!=='ERASE')return;
  try{$('msg').className='dim';$('msg').textContent=await send('/erase',{confirm:'ERASE'});dirty=false}catch(e){$('msg').textContent=e.message}}
@@ -497,7 +477,7 @@ const ANIM=['aSlide','aDraw','aBlip','aTimer','aRoll','aFlash','aBells','aPopup'
 const hrs=[...Array(24).keys()].map(h=>[h,(h<10?'0':'')+h+':00']);
 const mins=(a,z)=>a.map(m=>[m,m?m+' min':z]);
 const rateNow=()=>U.rate>0?U.rate:C.rates[U.cur];
-const fxText=()=>U.cur?'The box works it out from US dollars at 1 USD = '+rateNow()+' '+C.curs[U.cur]+' (no API credits). '+(U.rate>0?'That is the rate you typed: clear it (0) to use the daily one.':C.fxDate?'Today\'s ECB rate ('+C.fxDate+', updated daily; Extra data). Type your own to fix it.':'Rates move, so change it here now and then; the built-in one is from 4 Dec 2026.'):'Prices are in US dollars.';
+const fxText=()=>U.cur?'The box works it out from US dollars at 1 USD = '+rateNow()+' '+C.curs[U.cur]+' '+(U.rate>0?'That is the rate you typed: clear it (0) to use the daily one.':C.fxDate?'Today\'s ECB rate ('+C.fxDate+', updated daily; Extra data). Type your own to fix it.':'Rates move, so change it here now and then; the built-in one is from 4 Dec 2026.'):'Prices are in US dollars.';
 const UIG=[
  ['Clock & currency',[['clock24','Clock (New York time)','s',['12-hour','24-hour']],['colon','Clock colon ticks','b'],
   ['cur','Currency','s',()=>C.curs],['rate','Exchange rate: 1 USD in your currency','rate',0,fxText]]],
@@ -532,22 +512,19 @@ const UIG=[
 // Rows drawn into their own spots further down (Split watches, Data & connections: next to their keys),
 // the same kind of rows as above and saved the same way.
 const PLACE={g_split:[['splits','','splits']],
- g_cb:[['liveCb','Live crypto prices from Coinbase (free, no key)','b','','Off = your coins go back to Twelve Data (credits, refreshed like the stocks), as before v8.2.']],
  g_gecko:[['xGecko','Use CoinGecko: coins Coinbase doesn\'t list, rank, all-time high','b']],
- g_alpaca:[['xAlpaca','Use Alpaca as backup stock prices when Finnhub fails','b'],['xApHist','Stock history from Alpaca (charts, the price when you bought, ticker checks): the whole market, no Twelve Data credits','b']],
- g_td:[['refreshMin','Twelve Data refresh (only tickers with no live price)','s',[[0,'As often as the free plan allows']].concat(mins([1,2,3,5,10,15,30]).map(([v,t])=>[v,'Every '+t])),()=>'']],
+ g_alpaca:[['xAlpaca','Use Alpaca as backup stock prices when Finnhub fails','b'],['xApHist','Stock history from Alpaca (charts, the price when you bought, ticker checks): the whole market','b']],
  g_xfree:[['xCoin','Coin details: 24 h high, low and volume (Coinbase)','b'],['xFng','Crypto Fear &amp; Greed index (alternative.me)','b'],
   ['xFx','Daily exchange rate for your currency (ECB, frankfurter.dev)','b'],['xName','Company and coin names (Finnhub, Coinbase)','b'],
   ['xHoliday','Market holidays and early closes (Finnhub)','b'],['xStatus','PRE / AH on the WATCH screen (Finnhub market status)','b'],
   ['xEarn','Earnings dates on a stock\'s details (Finnhub)','b'],['xEarnNote','Notify me the evening before earnings','b'],
   ['x52','52-week range and P/E (Finnhub)','b'],['xNews','Top headline for stocks you own (Finnhub)','b'],['xNewsNote','Notify me when a stock I own has a new headline','b']],
  g_xdiv:[['xDiv','Dividends: ex / pay date, yield (free; with the Alpaca keys for every US ticker)','b'],['xDivNote','Notify me on dividend pay day (about how much you get)','b']],
- g_xmacro:[['xMacro','10-year yield, next CPI / jobs report / Fed meeting (FRED key above)','b'],['xMacroNote','Notify me the evening before CPI / jobs / Fed days','b']],
- g_xstock:[['xNasdaq','Free daily history from Nasdaq.com (1M / 1Y charts, close alerts: saves Twelve Data credits)','b'],['xShort','Short interest (Nasdaq-listed stocks, twice a month)','b'],
+ g_xstock:[['xNasdaq','Free daily history from Nasdaq.com (1M / 1Y charts, close alerts: when Alpaca has none)','b'],['xShort','Short interest (Nasdaq-listed stocks, twice a month)','b'],
   ['xEtfCost','ETF yearly fee, and about what it costs you','b'],['xSec','SEC filings: newest 8-K (big news) and insider Form 4s (sec.gov)','b'],['xSecNote','Notify me when a stock you own files an 8-K','b'],
   ['xRec','Analyst ratings and the last earnings surprise (Finnhub)','b'],['xInsider','Insider buys / sells, 90 days, stocks you own (Finnhub)','b'],
   ['xReddit','Reddit mentions, stocks and coins (ApeWisdom)','b'],['xRedNote','Notify me when one of yours is suddenly all over Reddit','b']],
- g_xmkt:[['xCurve','Treasury yield curve: 3-month, 10-year, 10y minus 2y (treasury.gov)','b'],['xVix','VIX and junk-bond spread (FRED key above)','b'],
+ g_xmkt:[['xCurve','Treasury yield curve: 3-month, 10-year, 10y minus 2y (treasury.gov)','b'],['xVix','VIX: expected stock market swings (Cboe)','b'],
   ['xBls','Inflation (CPI), unemployment and jobs added (bls.gov)','b'],['xBlsNote','Notify me when new CPI / jobs numbers are out','b']],
  g_xcoin:[['xCgGlobal','Crypto market: Bitcoin share, total size, trending coins (CoinGecko, no key needed)','b'],['xMempool','Bitcoin network fee and block height (mempool.space)','b'],
   ['xDvol','DVOL: the yearly swing BTC / ETH options expect (Deribit)','b'],['xFunding','Perpetual funding rates BTC / ETH (OKX)','b'],['xFundNote','Notify me when funding is extreme (a crowded trade)','b']],
@@ -555,9 +532,7 @@ const PLACE={g_split:[['splits','','splits']],
   ['xRisk','Risk of what you own now, over the last year: return, swings, worst drop, beta, Sharpe','b'],['xCorr','Warn when two holdings move almost alike (0.85+)','b'],
   ['goal','Goal: total value in $ (0 = none)','n',[0,100000000,100],'Shows how far along you are, and when you get there at the pace of your last 90 days of buys (gains not counted).'],
   ['planAmt','Buy plan: $ each time (0 = none)','n',[0,1000000,1]],['planDays','Buy plan: every N days','n',[0,90,1],'The market page counts down to the next buy; a notification on the day (then weekly while late).'],
-  ['xPlanNote','Notify me when a planned buy is due','b'],['xTax','Long-term date: when each buy passes 1 year (US tax)','b'],['xTaxNote','Notify me on the day a buy turns long-term','b']],
- g_ms:[['xMs','Use Massive: put/call ratio on a stock details page','b']],g_uw:[['xUw','Use Unusual Whales: big options trades on a stock details page','b']],
- g_qv:[['xQv','Use Quiver: newest Congress trade on a stock details page','b'],['xQvNote','Notify me on a new Congress trade in a stock you own','b']]};
+  ['xPlanNote','Notify me when a planned buy is due','b'],['xTax','Long-term date: when each buy passes 1 year (US tax)','b'],['xTaxNote','Notify me on the day a buy turns long-term','b']]};
 const MAXS=4,MAXL=8;
 const owned=()=>{const m={};C.lots.forEach((l,i)=>{if(!(C.matched||[])[i])m[l.s]=(m[l.s]||0)+(l.x?-1:1)*(+l.q||0)});(C.sync||[]).forEach(l=>m[l.s]=(m[l.s]||0)+(l.x?-1:1)*(+l.q||0));return m};
 function oneErr(s){const l=s.l;if(l.length<2)return 'pick at least 2 holdings.';
@@ -608,7 +583,7 @@ let uiSent=false,uiPending=false;
 function uiSave(){clearTimeout(ut);uiPending=false;const se=splitErr();
  if(se){$('um').className='bad';$('um').textContent='Not saved: '+se;return}
  $('um').className='dim';$('um').textContent='Saving...';uiPending=true;
- ut=setTimeout(async()=>{uiPending=false;try{uiSent=true;const r=JSON.parse(await send('/prefs',{ui:U}));C.credits=r.credits;C.live=r.live;C.tdN=r.tdN;foot();
+ ut=setTimeout(async()=>{uiPending=false;try{uiSent=true;await send('/prefs',{ui:U});
   const h=$('h_rate');if(h)h.textContent=fxText();$('um').textContent='Saved.'}
  catch(e){$('um').className='bad';$('um').textContent='Not saved: '+e.message}},400)}
 async function trySound(i){$('um').className='dim';try{$('um').textContent=await send('/testsound',{s:i})}catch(e){$('um').className='bad';$('um').textContent=e.message}}
@@ -652,7 +627,7 @@ async function load(){try{const r=await fetch('/config',{cache:'no-store'});
  const nowFill=()=>{const n=Math.floor(Date.now()/1000),s=$('ls').value.trim().toUpperCase();$('ld').value=dayOf(n,s);$('lh').value=timeOf(n,s).slice(0,5);$('lz').textContent=s.includes('/')?'UTC':'Eastern time'};
  let lzTyped=false;$('ld').oninput=$('lh').oninput=()=>lzTyped=true;nowFill();draw();$('msg').textContent='';drawConn();drawAcc();rlDraw();fwDraw();homeTip();U=C.ui;uiDraw();
  if(AWAY)document.querySelectorAll('input,select,textarea').forEach(e=>{e.readOnly=true;e.tabIndex=-1});
- ['cs','cp','ck','ct','cpin'].concat(KS.map(k=>'k_'+k)).forEach(i=>$(i).addEventListener('input',changed));
+ ['cs','cp','ct','cpin'].concat(KS.map(k=>'k_'+k)).forEach(i=>$(i).addEventListener('input',changed));
  $('lock').style.display=C.pin?'':'none';
  if(C.conn.ap){document.querySelector('[data-t=screen]').style.display='none';if(cur=='screen')tab('settings')}}
  catch(e){$('msg').textContent="Can't reach the box. Retrying...";setTimeout(load,4000)}}
