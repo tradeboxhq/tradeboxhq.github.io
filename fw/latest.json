@@ -1,8 +1,8 @@
 {
- "build": 1170,
- "name": "11.70",
- "notes": "v11.70: market pages show the edge group last, set apart",
- "size": 1824160,
- "sha256": "ae773bfb6ffd7bda8a907a449d8831a4916480a895bc4ecfd82dfdf517770f53",
- "sig": "MEUCIEQiIQV8G6UFZqP6raYVYFKhAZYwTdf+kyxGfduRa4qCAiEA1a/h40akMZUDbmyv2tIbdXc2iJnMKUpa5PzDwxq8P2M="
+ "build": 1171,
+ "name": "11.71",
+ "notes": "Hold a chart and slide to see your total then; gains-only line with buy and sell marks; crypto prices to the cent.",
+ "size": 1831376,
+ "sha256": "c79265866fc2bf33f39252342050375e80720887c8f2d6663c56843714bf6333",
+ "sig": "MEUCIQCdmU4MmlSLU6lQ+QgIKGSaZAHm/7HZo3YZzTTCQe4aLQIgNdBwAuEnSyEha17yYB8xhSuHeCg6hkbYrR+cL1U+1Ws="
 }
