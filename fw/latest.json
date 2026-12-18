@@ -1,8 +1,8 @@
 {
- "build": 1174,
- "name": "11.74",
- "notes": "v11.74: CoinGecko without a key; only Finnhub and Alpaca keys",
- "size": 1798704,
- "sha256": "57bb9578d75ad3310e929e1e326d86aa12efe175016d53d74082b4e552064443",
- "sig": "MEUCIFrDGO2sZuNXV4gQePrcOXBeX+v9cLfwanmgkrF+ViITAiEAoFOngECV7j9QrGPtXt+C/M/UXq5DOYs+Tv3RFr8KgzI="
+ "build": 1175,
+ "name": "11.75",
+ "notes": "v11.75: big number without realized gains; smaller buy/sell dots; no PORTFOLIO spikes",
+ "size": 1799936,
+ "sha256": "ad37ab10a5f69d49acb0ce4521b05573b54662e160d371b6b87ab25fd0235d46",
+ "sig": "MEUCIQCIk9F9Rpo0oRRIB/03hmERzpHKt0dCTkOg6w2haMkekwIgFhUveXXWftYlaRrehyTC6b1HCRcC0866p6gvFHnA3po="
 }
