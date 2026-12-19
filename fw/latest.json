@@ -1,8 +1,8 @@
 {
- "build": 1178,
- "name": "11.78",
- "notes": "v11.78: one viewer; tradebox.local for changes",
- "size": 1798256,
- "sha256": "c5a58dbd138c3b3ab81f95253043886f31cd2d0146c82e4b1c5b065b83208677",
- "sig": "MEUCIAI29wpcz2NtjDN3MkAYtJDtkEELPNb8MS7+xl2635QrAiEAyPMMcM5yTDO55q4K9gMm+kmNBCbp2ywp1/m2go9/3sg="
+ "build": 1179,
+ "name": "11.79",
+ "notes": "v11.79: auto At home / Away again; Cloudflare by name; no Go to buttons",
+ "size": 1798576,
+ "sha256": "e289ddb6480e168619f640aa5fb3ee41e3eb2676f6f91674db9199635f2f833f",
+ "sig": "MEQCIAxN81U4clRAhLXwYyMXqhqQWT4nYMqR268dvQSEYq5DAiBXGZmeJfDqi4mnb6UpnrNEqhKxTb0vWC1Ih44eZs5VvQ=="
 }
