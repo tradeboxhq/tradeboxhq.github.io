@@ -1,8 +1,8 @@
 {
- "build": 1177,
- "name": "11.77",
- "notes": "v11.77: no start menu; opens tradebox.local by itself at home",
- "size": 1799072,
- "sha256": "0bb315fa5445bf1634108d05593cbcf4172a8b734916c7d0c3ff489d3574e0d2",
- "sig": "MEUCIC5qxUflyOCEtSpAcoxxrAPP+5n4tZ6rqcgMf4cDB2DRAiEAl3DV4ATnHmXrrK3nnqfmyHfcenVBeQVtTDL6FhfZ+go="
+ "build": 1178,
+ "name": "11.78",
+ "notes": "v11.78: one viewer; tradebox.local for changes",
+ "size": 1798256,
+ "sha256": "c5a58dbd138c3b3ab81f95253043886f31cd2d0146c82e4b1c5b065b83208677",
+ "sig": "MEUCIAI29wpcz2NtjDN3MkAYtJDtkEELPNb8MS7+xl2635QrAiEAyPMMcM5yTDO55q4K9gMm+kmNBCbp2ywp1/m2go9/3sg="
 }

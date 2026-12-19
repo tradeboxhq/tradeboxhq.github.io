@@ -22,10 +22,10 @@ canvas.up{image-rendering:pixelated;image-rendering:crisp-edges}
 .rip{position:fixed;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid rgba(255,255,255,.55);pointer-events:none;animation:rip .35s ease-out forwards}
 @keyframes rip{from{transform:scale(.4);opacity:1}to{transform:scale(1.4);opacity:0}}
 .pad{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:8px;max-width:660px;margin:6px auto 0}
-.pad button{padding:11px 4px}.padl{font-size:12px;color:#8a8d93;text-transform:uppercase;letter-spacing:.06em;margin:16px 0 0}
+.pad button{padding:11px 4px}.padl{font-size:12px;color:#8a8d93;text-transform:uppercase;letter-spacing:.06em;margin:16px 0 0}#edit .padl{text-align:center;margin-top:22px}
 #tabs{scrollbar-width:none}#tabs::-webkit-scrollbar{display:none}@media(max-width:480px){#tabs button{padding:8px 9px;font-size:13.5px}}
 #sb.on{background:#2f6fde;color:#fff}
-body.away [data-t=settings],body.away #t_settings,body.away #bar,body.away #savehint,body.away #lock,body.away #goAway,body.away #t_screen button,body.away #t_screen .padl,body.away #t_screen .pad,body.away #tchint .hl,
+body.away #tabs,body:not(.away) [data-t=screen],body:not(.away) #edit,body.away [data-t=settings],body.away #t_settings,body.away #bar,body.away #savehint,body.away #lock,body.away #goAway,body.away #t_screen button,body.away #t_screen .padl,body.away #t_screen .pad,body.away #tchint .hl,
 body.away #t_own .card:not(#lots):not(#accs),body.away #t_alerts .card:not(#watch):not(#alerts),
 body.away #lots button,body.away #watch button,body.away #alerts button,body.away #accs button,body.away #accs input{display:none!important}
 body.away input,body.away select{background:transparent;border-color:transparent;color:inherit;-webkit-appearance:none;appearance:none;pointer-events:none}
@@ -40,12 +40,15 @@ label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#
 #pinbox .pt{font-size:18px;font-weight:600;color:#fff}#pinbox input{font-size:26px;letter-spacing:.35em;text-align:center;width:100%}
 #away{background:#1b2a3d;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:13px}#away a{color:#7fb0ff}
 </style></head><body>
-<div id=tabs><button data-t=screen>Screen</button><button data-t=own>What you own</button><button data-t=alerts>Watch &amp; alerts</button><button data-t=settings>Settings</button><button id=goAway title="Open the away view" style="margin-left:auto" onclick="location.href='https://tradeboxhq.github.io/?in=1'">Away</button><button id=lock title="Forget the PIN in this browser" style="display:none">&#128274; Lock</button></div>
+<div id=tabs><button data-t=screen>Screen</button><button data-t=own>What you own</button><button data-t=alerts>Watch &amp; alerts</button><button data-t=settings>Settings</button><button id=goAway title="Watch the box's screen (tradeboxhq.github.io)" style="margin-left:auto" onclick="location.href='https://tradeboxhq.github.io/'">Screen</button><button id=lock title="Forget the PIN in this browser" style="display:none">&#128274; Lock</button></div>
 <section id=t_screen><canvas id=c width=1024 height=600></canvas>
 <div class=dim id=tchint style="margin:6px auto 0;max-width:640px;font-size:12px">Touch the picture like the box's screen: tap a row for details, tap the top for the timeframe, swipe left / right for screens, up / down for pages<span class=hl>, hold for the hold action</span>.</div>
 <div class=padl>Go to</div><div class=pad id=bg></div>
 <div class=pad style="grid-template-columns:auto;justify-content:center;margin-top:14px"><button id=sb onclick='snd()'>&#128264; Sound here: off</button></div>
 <p id=s class=dim>connecting...</p></section>
+<div id=edit><div class=padl>Change at home</div><div class=pad><button onclick="edit('own')">What you own</button><button onclick="edit('alerts')">Watch &amp; alerts</button><button onclick="edit('settings')">Settings</button></div>
+<p class=dim style="text-align:center;font-size:12px">Opens tradebox.local: on your home Wi-Fi</p></div>
+<script>function edit(t){const L='http://tradebox.local/#'+t;if(!window.open(L,'_blank'))location.href=L}</script>
 <div id=savehint class=dim style="margin-top:10px">Changes apply when you press Save at the bottom: the box restarts (about 20 s).</div>
 <section id=t_own>
 <h2>What you own</h2><div id=lots class=card></div>
@@ -118,7 +121,7 @@ const $=i=>document.getElementById(i);
 const AWAY=location.protocol!='http:'||location.hostname=='localhost';   // (localhost: testing on a computer)
 // A saved icon can keep an old copy of the away page for a while: ask the web for the page each time, and if it's
 // a newer one (make_viewer.py writes the build into PAGE_V), reload once so the new copy shows.
-const PAGE_V=1177539;
+const PAGE_V=1178806;
 if(AWAY&&location.protocol=='https:')fetch(location.pathname,{cache:'no-cache'}).then(r=>r.text()).then(t=>{const v=(t.match(/PAGE_V=(\d+)/)||[])[1];
  if(v&&+v!=PAGE_V&&sessionStorage.tbpv!=v){sessionStorage.tbpv=v;location.reload()}}).catch(()=>{});
 if(AWAY)(function(){
@@ -128,7 +131,6 @@ if(AWAY)(function(){
  document.body.classList.add('away');
  const bn=document.createElement('div');bn.id='away';$('tabs').after(bn);
  const R=localStorage.tbrelay?JSON.parse(localStorage.tbrelay):null;
- const homeIp=/[?&]in=1/.test(location.search)||!R?null:fetch('https://1.1.1.1/cdn-cgi/trace',{cache:'no-store'}).then(r=>r.text()).then(t=>(t.match(/^ip=(.+)$/m)||[])[1]).catch(()=>null);
  const say=t=>bn.innerHTML=t;
  if(!R){say('Not set up on this device yet. At home, on your Wi-Fi: <a href="http://tradebox.local/#settings">open tradebox.local</a> &gt; Settings &gt; View from anywhere &gt; <b>Set up this device</b>.');window.fetch=()=>new Promise(()=>{});return}
  const E=new TextEncoder();let snap=null,snapAt=0,fr=null,frSeq=-1,ws=null,key=null,buf=new Uint8Array(0),wT=null,pT=null,first=true;
@@ -139,12 +141,7 @@ if(AWAY)(function(){
  const T=c=>'tb/'+R.i+'/'+c;
  const ping=k=>{send(0x30,[...str(T('w')),k?56:49]);send(0x30,[...str(T('w')),55])};
  function status(){const a=snap?Math.round((Date.now()/1000-snap.away)/60):null;
-  say('Away view'+(snap?' &middot; updated '+(a<1?'just now':a+' min ago'):'')+(ws&&ws.readyState==1?'':' &middot; connecting...')+' &middot; <a href=http://tradebox.local/>At home</a>')}
- let homeDone=false;
- async function homeCheck(){if(homeDone||!homeIp||!snap||!snap.home)return;homeDone=true;try{const ip=await homeIp;if(!ip)return;
-  const kb=Uint8Array.from(atob(R.k),c=>c.charCodeAt(0)),ib=E.encode(ip),b=new Uint8Array(kb.length+ib.length);b.set(kb);b.set(ib,kb.length);
-  const h=new Uint8Array(await crypto.subtle.digest('SHA-256',b)),fp=[...h.slice(0,8)].map(v=>v.toString(16).padStart(2,'0')).join('');
-  if(fp==snap.home){say('On your home network: opening tradebox.local...');location.replace('http://tradebox.local/')}}catch(e){}}
+  say('Away view'+(snap?' &middot; updated '+(a<1?'just now':a+' min ago'):'')+(ws&&ws.readyState==1?'':' &middot; connecting...'))}
  async function open(){if(!key){try{key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(R.k),c=>c.charCodeAt(0)),'AES-GCM',false,['encrypt','decrypt'])}catch(e){say('This browser can\'t unlock the data (it needs a secure https page).');return}}
   ws=new WebSocket('wss://'+R.h+':'+(R.w||8084)+'/mqtt','mqtt');ws.binaryType='arraybuffer';buf=new Uint8Array(0);status();
   ws.onopen=()=>send(0x10,[...str('MQTT'),4,0xC2,0,60,...str('tbv-'+Math.random().toString(36).slice(2,10)),...str(R.u),...str(R.p)]);
@@ -159,7 +156,7 @@ if(AWAY)(function(){
   else if((t&0xF0)==0x30){const tl=(p[0]<<8)|p[1],tp=new TextDecoder().decode(p.slice(2,2+tl)),d=p.slice(2+tl+((t&6)?2:0));
    if(d.length<28)return;
    crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12),additionalData:E.encode(tp)},key,d.slice(12)).then(x=>{x=new Uint8Array(x);
-    if(tp==T('s')){snap=JSON.parse(new TextDecoder().decode(x));status();homeCheck();waits.s.splice(0).forEach(f=>f());if(!first&&typeof load=='function')load();first=false}
+    if(tp==T('s')){snap=JSON.parse(new TextDecoder().decode(x));status();waits.s.splice(0).forEach(f=>f());if(!first&&typeof load=='function')load();first=false}
     else if(tp==T('p')){const j=JSON.parse(new TextDecoder().decode(x));if(snap&&j.px){Object.assign(snap.px,j.px);snap.away=j.t;if(C&&C.px&&!first){Object.assign(C.px,j.px);try{draw()}catch(e){}}status()}}
     else if(tp==T('f7')){const y=frameIn(x);if(y){fr=y;frSeq++;waits.f.splice(0).forEach(f=>f())}}}).catch(()=>{if(tp==T('s'))say('Can\'t unlock the data: the box has a new key. Set this device up again from tradebox.local.')})}}
  // color screen: whole pictures ('c') and changed rows ('d') are put together here; the page gets whole ones ('i')
@@ -640,7 +637,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='
 addEventListener('pagehide',leaving);
 // ---- Tabs (no reload; the address remembers the tab, so a reload or a restart comes back to it)
 const TABS=['screen','own','alerts','settings'];let cur='';
-function tab(t){if(!TABS.includes(t)||(AWAY&&t=='settings'))t='screen';cur=t;
+function tab(t){if(AWAY)t='screen';else if(!TABS.includes(t)||t=='screen')t='own';cur=t;
  TABS.forEach(x=>{$('t_'+x).style.display=x==t?'':'none';document.querySelector('[data-t='+x+']').className=x==t?'on':''});
  $('savehint').style.display=$('bar').style.display=t=='screen'?'none':'';document.body.classList.toggle('scr',t=='screen');if(t=='screen')setTimeout(crisp,0);
  if(!AWAY&&location.hash!='#'+t)history.replaceState(null,'','#'+t);if(t=='screen')live();window.scrollTo(0,0)}
@@ -720,6 +717,6 @@ function play(id,vol){if(!AC||!TU||!TU.t[id])return;const t0=AC.currentTime+0.05
 if(!AWAY){document.addEventListener('visibilitychange',()=>{if(!document.hidden&&C&&!dirty)load()});
  setInterval(async()=>{if(document.hidden||!C||dirty)return;try{const r=await fetch('/config?boot',{cache:'no-store'});
   if(r.ok){const j=await r.json();if(j.boot!==undefined&&j.boot!==C.boot)location.reload()}}catch(e){}},60000)}
-function go(){tab(location.hash.slice(1)||(location.pathname=='/manage'?'settings':'screen'));load()}
+function go(){tab(location.hash.slice(1)||(location.pathname=='/manage'?'settings':'own'));load()}
 if(AWAY&&window.awayOpen)awayOpen();go();
 </script></body></html>
