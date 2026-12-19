@@ -1,8 +1,8 @@
 {
- "build": 1176,
- "name": "11.76",
- "notes": "v11.76: buy/sell marks off on the front charts",
- "size": 1799936,
- "sha256": "284fa45df20cf0f01d67851aa1eddcece046f723be260f2ded02466a750ba5bf",
- "sig": "MEYCIQCgkF/rZmf450t6b9+O1O8WTa+44ucycQS6H2pOHgN2TAIhAMqf57RlPcnU8t46+7hAO6aYnaT8L1nnDD+5F3YLRkWf"
+ "build": 1177,
+ "name": "11.77",
+ "notes": "v11.77: no start menu; opens tradebox.local by itself at home",
+ "size": 1799072,
+ "sha256": "0bb315fa5445bf1634108d05593cbcf4172a8b734916c7d0c3ff489d3574e0d2",
+ "sig": "MEUCIC5qxUflyOCEtSpAcoxxrAPP+5n4tZ6rqcgMf4cDB2DRAiEAl3DV4ATnHmXrrK3nnqfmyHfcenVBeQVtTDL6FhfZ+go="
 }
