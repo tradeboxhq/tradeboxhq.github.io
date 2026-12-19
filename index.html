@@ -40,11 +40,12 @@ label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#
 #start{position:fixed;inset:0;z-index:40;background:#111;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
 #start img{width:112px;height:112px;border-radius:24px}#start h1{margin:4px 0 18px;font-size:30px;letter-spacing:.5px}
 #start button{width:min(320px,86vw);padding:16px;border-radius:14px;font-size:19px;font-weight:600;text-align:left;display:block}
+#sWhere{margin:6px 0 0;min-height:18px;font-size:13.5px;color:#8a8d93}
 #start button small{display:block;font-weight:400;font-size:13.5px;color:#8a8d93;margin-top:4px}#start button{outline:none;-webkit-tap-highlight-color:transparent;transition:background .1s}#start button.press{background:#1b1d22}
 </style></head><body>
 <div id=start><img src=tb-logo.png?v=8 alt=""><h1>Trade Box</h1>
 <button id=sHome>At home<small>On your Wi-Fi: everything, settings too</small></button>
-<button id=sAway>Away<small>From anywhere: see it, touch the screen</small></button></div>
+<button id=sAway>Away<small>From anywhere: see it, touch the screen</small></button><p id=sWhere></p></div>
 <script>if(location.protocol!='http:'||location.hostname=='localhost')document.getElementById('start').style.display='flex'</script>
 <div id=tabs><button data-t=screen>Screen</button><button data-t=own>What you own</button><button data-t=settings>Settings</button><button id=lock title="Forget the PIN in this browser" style="margin-left:auto;display:none">&#128274; Lock</button></div>
 <section id=t_screen><canvas id=c width=1024 height=600></canvas>
@@ -113,7 +114,7 @@ const $=i=>document.getElementById(i);
 const AWAY=location.protocol!='http:'||location.hostname=='localhost';   // (localhost: testing on a computer)
 // A saved icon can keep an old copy of the away page for a while: ask the web for the page each time, and if it's
 // a newer one (make_viewer.py writes the build into PAGE_V), reload once so the new copy shows.
-const PAGE_V=1181851;
+const PAGE_V=1182243;
 if(AWAY&&location.protocol=='https:')fetch(location.pathname,{cache:'no-cache'}).then(r=>r.text()).then(t=>{const v=(t.match(/PAGE_V=(\d+)/)||[])[1];
  if(v&&+v!=PAGE_V&&sessionStorage.tbpv!=v){sessionStorage.tbpv=v;location.reload()}}).catch(()=>{});
 if(AWAY)(function(){
@@ -125,6 +126,7 @@ if(AWAY)(function(){
  const R=localStorage.tbrelay?JSON.parse(localStorage.tbrelay):null;
  const say=t=>bn.innerHTML=t;
  if(!R){say('Not set up on this device yet. At home, on your Wi-Fi: <a href="http://tradebox.local/#settings">open tradebox.local</a> &gt; Settings &gt; View from anywhere &gt; <b>Set up this device</b>.');window.fetch=()=>new Promise(()=>{});return}
+ const RF=window.fetch.bind(window);   // (v11.82: the real one, for awayWhere: fetch is view-only below)
  const E=new TextEncoder();let snap=null,snapAt=0,fr=null,frSeq=-1,ws=null,key=null,buf=new Uint8Array(0),wT=null,pT=null,first=true;
  const waits={s:[],f:[]};
  const str=t=>{const b=E.encode(t);return[b.length>>8,b.length&255,...b]};
@@ -176,6 +178,19 @@ if(AWAY)(function(){
   m[9]=g.charCodeAt(0);m[10]=x&255;m[11]=x>>8;m[12]=y&255;m[13]=y>>8;const tp=T('t'),iv=crypto.getRandomValues(new Uint8Array(12));
   try{const c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:E.encode(tp),tagLength:128},key,m));
    send(0x30,[...str(tp),...iv,...c])}catch(e){say('Could not lock that touch: not sent.');setTimeout(status,3000)}};
+ window.awayWhere=()=>new Promise(done=>{let w=null,fin=false;const end=v=>{if(fin)return;fin=true;try{w&&w.close()}catch(e){}done(v)};setTimeout(()=>end(null),4000);
+  const ipP=RF('https://1.1.1.1/cdn-cgi/trace',{cache:'no-store'}).then(r=>r.text()).then(t=>(t.match(/^ip=(.+)$/m)||[])[1]).catch(()=>null);
+  crypto.subtle.importKey('raw',Uint8Array.from(atob(R.k),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']).then(k=>{
+   w=new WebSocket('wss://'+R.h+':'+(R.w||8084)+'/mqtt','mqtt');w.binaryType='arraybuffer';let b=new Uint8Array(0);
+   const sd=(t,body)=>{if(w.readyState==1)w.send(new Uint8Array([t,...vl(body.length),...body]))};
+   w.onopen=()=>sd(0x10,[...str('MQTT'),4,0xC2,0,60,...str('tbw-'+Math.random().toString(36).slice(2,10)),...str(R.u),...str(R.p)]);
+   w.onerror=()=>end(null);
+   w.onmessage=e=>{const a=new Uint8Array(e.data),c=new Uint8Array(b.length+a.length);c.set(b);c.set(a,b.length);b=c;
+    for(;;){let n=0,m=1,i=1,x;do{if(i>=b.length)return;x=b[i++];n+=(x&127)*m;m*=128}while(x&128);if(b.length<i+n)return;const t=b[0],p=b.slice(i,i+n);b=b.slice(i+n);
+     if((t&0xF0)==0x20){if(p[1])return end(null);sd(0x82,[0,1,...str(T('h')),0])}
+     else if((t&0xF0)==0x30){const tl=(p[0]<<8)|p[1],tp=new TextDecoder().decode(p.slice(2,2+tl)),d=p.slice(2+tl+((t&6)?2:0));if(tp!=T('h')||d.length<28)continue;
+      crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12),additionalData:E.encode(tp)},k,d.slice(12)).then(async x=>{const j=JSON.parse(new TextDecoder().decode(x)),ip=await ipP;
+       end(ip&&j.ip?(ip==j.ip?'home':'away'):null)}).catch(()=>end(null))}}}}).catch(()=>end(null))});
  window.awayOpen=open})();   // (connects once Away is picked on the start menu: not while you sit on the menu)
 // ---- On tradebox.local: point to the away page, the one to save (tradebox.local only works on the home Wi-Fi)
 function homeTip(){if(AWAY)return;let b=$('away');const app=INAPP,r=C.relay||{};
@@ -623,5 +638,10 @@ function go(){tab(location.hash.slice(1)||(location.pathname=='/manage'?'setting
  const tap=(b,f,now)=>{b.onpointerdown=()=>b.classList.add('press');b.onpointercancel=b.onpointerleave=()=>b.classList.remove('press');
   b.onclick=()=>{b.classList.add('press');if(now)f();setTimeout(()=>{b.classList.remove('press');if(!now)f()},130)}};
  tap($('sHome'),()=>{const L='http://tradebox.local/';if(!window.open(L,'_blank'))location.href=L},true);   // (opened right in the tap)
- tap($('sAway'),()=>{const L=location.pathname+'?in=1'+location.hash;if(!window.open(L,'_blank')){m.remove();if(window.awayOpen)awayOpen();go()}},true)})();   // v11.18: its own page on top, like At home
+ tap($('sAway'),()=>{const L=location.pathname+'?in=1'+location.hash;if(!window.open(L,'_blank')){m.remove();if(window.awayOpen)awayOpen();go()}},true);   // v11.18: its own page on top, like At home
+ let picked=false;m.addEventListener('click',()=>picked=true,true);const W=$('sWhere');
+ if(window.awayWhere&&!sessionStorage.tbAuto){W.textContent='Checking where you are...';
+  awayWhere().then(v=>{if(picked)return;W.textContent=v=='home'?'You are home':v=='away'?'You are away':'';
+   if(v=='home'){sessionStorage.tbAuto=1;$('sHome').click()}else if(v=='away')$('sAway').click()})}
+ else sessionStorage.removeItem('tbAuto')})();
 </script></body></html>

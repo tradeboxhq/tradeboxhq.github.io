@@ -1,8 +1,8 @@
 {
- "build": 1181,
- "name": "11.81",
- "notes": "Portfolio viewer only: ticker alerts, watchlist and extra data moved off the box; 3 portfolio move alerts in Settings",
- "size": 1649264,
- "sha256": "862db4b334b6cadeb35193020eb431c69820760a5d9e9c5997b08f47206fdef5",
- "sig": "MEYCIQC/Z/h00ZUEdGhbNaFL/9kdvMTKjUz0K/UoxkvswATiRwIhAIfrh3R4lpdyzx67zEGNj2aVEAQTuY4zXIKa/3HPD1l1"
+ "build": 1182,
+ "name": "11.82",
+ "notes": "The start menu taps At home or Away for you",
+ "size": 1653040,
+ "sha256": "5845751c463b9a3b099559fdcef9d16db7a1960aae3b58e94491ee69245db968",
+ "sig": "MEUCICT3cI9/CUysOjmZT1Mo6FWIkJRTVwVY9c0Aa8LHRCkfAiEA7dR49/YxmiOB1L8TL/YczZnr+D1LYLSKx5Ownppv9A4="
 }
