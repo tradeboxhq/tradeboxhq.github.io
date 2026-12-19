@@ -1,8 +1,8 @@
 {
- "build": 1175,
- "name": "11.75",
- "notes": "v11.75: big number without realized gains; smaller buy/sell dots; no PORTFOLIO spikes",
+ "build": 1176,
+ "name": "11.76",
+ "notes": "v11.76: buy/sell marks off on the front charts",
  "size": 1799936,
- "sha256": "ad37ab10a5f69d49acb0ce4521b05573b54662e160d371b6b87ab25fd0235d46",
- "sig": "MEUCIQCIk9F9Rpo0oRRIB/03hmERzpHKt0dCTkOg6w2haMkekwIgFhUveXXWftYlaRrehyTC6b1HCRcC0866p6gvFHnA3po="
+ "sha256": "284fa45df20cf0f01d67851aa1eddcece046f723be260f2ded02466a750ba5bf",
+ "sig": "MEYCIQCgkF/rZmf450t6b9+O1O8WTa+44ucycQS6H2pOHgN2TAIhAMqf57RlPcnU8t46+7hAO6aYnaT8L1nnDD+5F3YLRkWf"
 }
