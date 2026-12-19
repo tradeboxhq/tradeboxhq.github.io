@@ -1,8 +1,8 @@
 {
- "build": 1180,
- "name": "11.80",
- "notes": "v11.80: start menu back; no Cloudflare or auto-switch",
- "size": 1799424,
- "sha256": "ac7311fb29df9d21276a7ba3cd5dcd01039d28d495922f51d21d7ca670826eab",
- "sig": "MEYCIQDps9rBsbUJ5Xz8xcq3ue700G1nm8WZyRsjdzL2DdGsnQIhAK7gToEa6qCuqyVQOfm+af7w3S57DnpMfYvWF8dZdDWy"
+ "build": 1181,
+ "name": "11.81",
+ "notes": "Portfolio viewer only: ticker alerts, watchlist and extra data moved off the box; 3 portfolio move alerts in Settings",
+ "size": 1649264,
+ "sha256": "862db4b334b6cadeb35193020eb431c69820760a5d9e9c5997b08f47206fdef5",
+ "sig": "MEYCIQC/Z/h00ZUEdGhbNaFL/9kdvMTKjUz0K/UoxkvswATiRwIhAIfrh3R4lpdyzx67zEGNj2aVEAQTuY4zXIKa/3HPD1l1"
 }

@@ -26,13 +26,11 @@ canvas.up{image-rendering:pixelated;image-rendering:crisp-edges}
 #tabs{scrollbar-width:none}#tabs::-webkit-scrollbar{display:none}@media(max-width:480px){#tabs button{padding:8px 9px;font-size:13.5px}}
 #sb.on{background:#2f6fde;color:#fff}
 body.away [data-t=settings],body.away #t_settings,body.away #bar,body.away #savehint,body.away #lock,body.away #t_screen button,body.away #t_screen .padl,body.away #t_screen .pad,body.away #tchint .hl,
-body.away #t_own .card:not(#lots):not(#accs),body.away #t_alerts .card:not(#watch):not(#alerts),
-body.away #lots button,body.away #watch button,body.away #alerts button,body.away #accs button,body.away #accs input{display:none!important}
+body.away #t_own .card:not(#lots):not(#accs),
+body.away #lots button,body.away #accs button,body.away #accs input{display:none!important}
 body.away input,body.away select{background:transparent;border-color:transparent;color:inherit;-webkit-appearance:none;appearance:none;pointer-events:none}
 body.away #accs textarea,body.away #accs .dim,body.away #accs input{display:none!important}
 #fwr:empty{display:none}
-.pill{font-size:12px;padding:3px 9px;border-radius:99px;background:#26282d;color:#a9acb2;white-space:nowrap}.pill.hitp{background:#f5a623;color:#1a1200;font-weight:700}
-.bt{font-size:12px;color:#8a8d93;margin-top:3px}.bt details{display:inline}.bt summary{display:inline;color:#8ab4ff;cursor:pointer;margin-left:6px}.bt details[open]{display:block;margin-top:3px}
 input.s::placeholder{text-transform:none}
 label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#8a8d93}
 #pinbox{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center}
@@ -48,7 +46,7 @@ label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#
 <button id=sHome>At home<small>On your Wi-Fi: everything, settings too</small></button>
 <button id=sAway>Away<small>From anywhere: see it, touch the screen</small></button></div>
 <script>if(location.protocol!='http:'||location.hostname=='localhost')document.getElementById('start').style.display='flex'</script>
-<div id=tabs><button data-t=screen>Screen</button><button data-t=own>What you own</button><button data-t=alerts>Watch &amp; alerts</button><button data-t=settings>Settings</button><button id=lock title="Forget the PIN in this browser" style="margin-left:auto;display:none">&#128274; Lock</button></div>
+<div id=tabs><button data-t=screen>Screen</button><button data-t=own>What you own</button><button data-t=settings>Settings</button><button id=lock title="Forget the PIN in this browser" style="margin-left:auto;display:none">&#128274; Lock</button></div>
 <section id=t_screen><canvas id=c width=1024 height=600></canvas>
 <div class=dim id=tchint style="margin:6px auto 0;max-width:640px;font-size:12px">Touch the picture like the box's screen: tap a row for details, tap the top for the timeframe, swipe left / right for screens, up / down for pages<span class=hl>, hold for the hold action</span>.</div>
 <div class=pad style="grid-template-columns:auto;justify-content:center;margin-top:14px"><button id=sb onclick='snd()'>&#128264; Sound here: off</button></div>
@@ -60,12 +58,6 @@ label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#
 <div class=row><select id=lx onchange="lxSet()"><option value=0>Buy<option value=1>Sell</select><input id=ls class=s placeholder="VOO or BTC/USD" autocapitalize=characters><span id=ln class=dim></span><input id=lq class=n placeholder=shares inputmode=decimal><input id=lp class=n placeholder="or $ (USD)" inputmode=decimal><label class=dim><span id=lw>bought</span> <input id=ld class=d type=date></label><label class=dim>at <input id=lh class=h maxlength=8 placeholder="16:14" title="24-hour time, like 16:14"></label><span id=lz class=dim>Eastern time</span><button onclick="addLot()">Add</button></div>
 <div class="row dim">When you bought it: the date, and the time on a 24-hour clock, the way statements show it (16:14 = 4:14 pm). <b>Stocks: Eastern (New York) time. Coins: UTC.</b> Those are each market's own clock; the box's clock setting doesn't change this.. The 1W / 1M / 1Y numbers only count from then; with no date they count from when the box first had the buy. $ paid = the total incl. fees. Leave it empty and the box looks up the market price at that minute instead (fees not included). <b>A sell:</b> the shares or coins you sold and the $ you got after fees; from that minute the charts count the $ you got instead of the shares (a flat line, not a drop), and what's left keeps its average cost (like Coinbase).</div></div>
 <h2>Connected accounts</h2><div id=accs class=card></div>
-</section><section id=t_alerts>
-<h2>Watchlist</h2><div id=watch class=card></div>
-<div class=card><div class=row><input id=ws class=s placeholder="QQQ or ETH/USD" autocapitalize=characters><span id=wn class=dim></span><button onclick="addWatch()">Add</button><span class=dim>Tickers you own or have an alert on are on WATCH already.</span></div></div>
-<h2>Alerts</h2><div id=alerts class=card></div>
-<div class=card><div class=row><input id=as class=s placeholder=ticker autocapitalize=characters><select id=ak onchange="fields()"></select></div>
-<div class=row id=af></div><div class="row dim" id=ah></div><div class=row><button onclick="addAlert()">Add alert</button></div></div>
 </section><section id=t_settings><h2>Display &amp; buttons</h2>
 <div class=dim>These change the box right away, no restart. <span id=um></span></div>
 <div id=ui></div>
@@ -98,15 +90,11 @@ label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#
 </div>
 <div class=card>
 <div class=row><b class=grow>Extra data (free)</b></div>
-<div class="row dim">Not prices: what goes around them, fetched about once a day, never in the way of the live prices. Shows on the details pages (double press a row; on the STOCKS / CRYPTO total: the market page) and as notifications. The Finnhub ones need the Finnhub key (Live prices); without a key they just don't show.</div>
+<div class="row dim">Not prices: what goes around them, fetched now and then, never in the way of the live prices. The Finnhub ones need the Finnhub key (Live prices); without a key they just don't show.</div>
 <div id=g_xfree></div>
-<div class=row><b class=grow>Stocks</b></div><div id=g_xstock></div>
-<div id=g_xdiv></div>
-<div class=row><b class=grow>Market</b></div><div id=g_xmkt></div>
-<div class=row><b class=grow>Crypto</b></div><div id=g_xcoin></div>
 </div>
 <h2>View from anywhere</h2>
-<div class=card><div class="row dim">See this page from anywhere (the screen, which you can tap and swipe there too, what you own, watch &amp; alerts). The box sends it through your own free relay account, locked with a key that only this box and the devices you set up here have: the relay company only ever sees scrambled data. Changing anything still needs this page on your home Wi-Fi.</div>
+<div class=card><div class="row dim">See this page from anywhere (the screen, which you can tap and swipe there too, and what you own). The box sends it through your own free relay account, locked with a key that only this box and the devices you set up here have: the relay company only ever sees scrambled data. Changing anything still needs this page on your home Wi-Fi.</div>
 <div class=row><label class=grow>Relay address <span class=dim>(EMQX Cloud: your deployment's address, like abc123.ala.us-east-1.emqxsl.com)</span><br><input id=rh maxlength=120 autocapitalize=none autocomplete=off style="width:100%"></label></div>
 <div class=row><label class=grow>Relay login<br><input id=ru maxlength=80 autocapitalize=none autocomplete=off style="width:100%"></label><label class=grow>Relay password<br><input id=rp type=password maxlength=120 autocomplete=new-password style="width:100%"></label></div>
 <div class=row><button onclick="rlSave()">Save relay</button><span id=rs class="dim grow"></span></div>
@@ -116,7 +104,7 @@ label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#
 <div class=card><div class=row><span id=fwv class=grow></span><button onclick="fwCheck()">Check now</button></div><div class="row dim" id=fwr></div>
 <div class="row dim">Updates are signed: the box only installs ones from Trade Box. Your settings, keys and holdings stay. If an update doesn't start properly, the box goes back to the version before by itself. Turn automatic updates on or off under Display &amp; buttons &gt; Software updates (at the top of Settings).</div></div>
 <h2>Handing it over</h2>
-<div class=card><div class=row><button onclick="eraseAll()">Erase everything</button><span class="dim grow">Wi-Fi, API keys, topic, buys, watchlist, alerts, display settings and saved extra data all go. The box restarts into TradeBox-Setup, ready for a new owner.</span></div></div>
+<div class=card><div class=row><button onclick="eraseAll()">Erase everything</button><span class="dim grow">Wi-Fi, API keys, topic, buys, display settings and saved extra data all go. The box restarts into TradeBox-Setup, ready for a new owner.</span></div></div>
 <p class=dim id=foot></p><p><button onclick="resetAll()">Reset to the lists in the code</button></p></section>
 <div id=bar><button class=go id=sv onclick="save()">Save &amp; restart</button><span id=msg class=dim>loading...</span></div>
 <script>
@@ -125,7 +113,7 @@ const $=i=>document.getElementById(i);
 const AWAY=location.protocol!='http:'||location.hostname=='localhost';   // (localhost: testing on a computer)
 // A saved icon can keep an old copy of the away page for a while: ask the web for the page each time, and if it's
 // a newer one (make_viewer.py writes the build into PAGE_V), reload once so the new copy shows.
-const PAGE_V=1180403;
+const PAGE_V=1181851;
 if(AWAY&&location.protocol=='https:')fetch(location.pathname,{cache:'no-cache'}).then(r=>r.text()).then(t=>{const v=(t.match(/PAGE_V=(\d+)/)||[])[1];
  if(v&&+v!=PAGE_V&&sessionStorage.tbpv!=v){sessionStorage.tbpv=v;location.reload()}}).catch(()=>{});
 if(AWAY)(function(){
@@ -236,50 +224,7 @@ window.fetch=async(u,o)=>{o=Object.assign({},o);let r;
   const p=await pinAsk(!!used);if(p===null){pinNo=true;return r}localStorage.tbpin=p}
  return r};
 let C=null,dirty=false;
-// alert types: [menu name, kind, [[field, default, setting]], fixed settings, ticker (for the totals), help]
-const T=[
-['Price goes above',3,[['$',100,'a']],{b:0},'','Checked at every price refresh.'],
-['Price goes below',4,[['$',100,'a']],{b:0},'','Checked at every price refresh.'],
-['Big move in a day',5,[['%',5,'a']],{b:0},'','Up or down vs the previous close (crypto: vs 24 h ago).'],
-['Crosses its N-day average',0,[['days',50,'a'],['buffer %',0.5,'b']],{},'','The daily close crosses the average by more than the buffer. Crypto is noisier: use 2%.'],
-['Average cross + big volume',1,[['days',50,'a'],['volume x',1.5,'b']],{},'','Same, but only on volume above normal.'],
-['Golden / death cross',2,[],{a:50,b:200},'','The 50-day average crosses the 200-day.'],
-['MACD cross',12,[],{a:12,b:26},'','Momentum turns (MACD crosses its signal line).'],
-['RSI too high / too low',6,[['low',30,'a'],['high',70,'b']],{},'','14-day RSI goes under low or over high.'],
-['New high or low',7,[['days',252,'a']],{b:0},'','Trades above its highest close (or below its lowest) of the last N days (252 = 52 weeks). Live: goes off the moment the price gets there.'],
-['Drop from its high',8,[['%',10,'a'],['days',252,'b']],{},'','Trades this % below its highest close of the last N days. Live: goes off the moment the price gets there.'],
-['Gap at the open',14,[['%',4,'a']],{b:0},'','Stocks: opens this % away from the previous close.'],
-['Move over N days',11,[['days',7,'a'],['%',20,'b']],{},'','Up or down this % over that many days. Live: goes off the moment the price gets there.'],
-['Up / down days in a row',10,[['days',5,'a']],{b:0},'','A streak of this many up (or down) days.'],
-['Outside Bollinger bands',13,[],{a:20,b:2},'','Closes outside its 20-day bands (2 std devs).'],
-['Volume spike',9,[['x normal',2.5,'a']],{b:0},'','Daily volume this many times its 20-day average.'],
-['Trailing stop (ATR)',16,[['ATR x',3,'a'],['ATR days',14,'b']],{},'','Trades more than N times its average daily range under its 22-day high close (chandelier stop): the up-move may be over. Live: goes off the moment the price gets there.'],
-['Squeeze ends',17,[['days',20,'a'],['Keltner x',1.5,'b']],{},'','A very quiet stretch (Bollinger bands inside the Keltner channel) ends: big moves often follow.'],
-['Strong trend (ADX)',18,[['ADX over',25,'a'],['days',14,'b']],{},'','ADX goes over the level: a real trend has started (up or down by +DI / -DI).'],
-['Supertrend flips',19,[['days',10,'a'],['x ATR',3,'b']],{},'','The Supertrend line flips under or over the price, as on chart sites.'],
-['Parabolic SAR flips',20,[['step',0.02,'a'],['max',0.2,'b']],{},'','The SAR dots flip to the other side of the price.'],
-['RSI divergence',21,[['days back',20,'a'],['RSI days',14,'b']],{},'','New low but a higher RSI (bullish), or new high but a lower RSI (bearish): the move is losing steam.'],
-['Stochastic too high / low',22,[['low',20,'a'],['high',80,'b']],{},'','Slow stochastic (14, 3, 3) goes under low or over high.'],
-['Williams %R too high / low',23,[['low',20,'a'],['high',80,'b']],{},'','14-day Williams %R. Low 20 = -80 and high 80 = -20 on chart sites.'],
-['Beats / trails the S&P',24,[['days',63,'a'],['%',10,'b']],{},'','Does this % better or worse than SPY over that many trading days (63 = 3 months).'],
-['Ichimoku cloud break',25,[],{a:9,b:26},'','Closes above or below the Ichimoku cloud.'],
-['OBV crosses its average',26,[['days',20,'a']],{b:0},'','On-balance volume crosses its own average: buying or selling pressure turns.'],
-['Narrow range day (NR7)',27,[['days',7,'a']],{b:0},'','The smallest high-low range of the last N days: a bigger move often follows.'],
-['Near its 52-week high / low',28,[['within %',2,'a']],{b:0},'','Trades within this % of its 52-week high or low. Live: goes off the moment the price gets there.'],
-['Money Flow Index',31,[['low',20,'a'],['high',80,'b']],{},'','RSI that also counts volume (14 days).'],
-['CCI too high / low',32,[['level',100,'a'],['days',20,'b']],{},'','Commodity Channel Index goes over +level or under -level.'],
-['Aroon trend',33,[['level',50,'a'],['days',25,'b']],{},'','Aroon oscillator over +level (new highs lately) or under -level (new lows lately).'],
-['Stochastic RSI',34,[['low',20,'a'],['high',80,'b']],{},'','Where RSI is in its own 14-day range (0-100).'],
-['Ultimate Oscillator',35,[['low',30,'a'],['high',70,'b']],{},'','Momentum over 7, 14 and 28 days together.'],
-['Chaikin money flow turns',36,[['short days',3,'a'],['long days',10,'b']],{},'','The Chaikin oscillator crosses zero: money flowing in or out.'],
-['Crosses its Hull average',37,[['days',20,'a'],['buffer %',0.5,'b']],{},'','A faster-reacting moving average than the plain one.'],
-['Crosses its Kaufman average (KAMA)',38,[['days',10,'a'],['buffer %',0.5,'b']],{},'','An average that slows down when the market is choppy.'],
-['VIX goes over',29,[['VIX',30,'a']],{b:0},'@VIX','The VIX (expected stock market swings) closes over this (Cboe, free).'],
-['VIX goes under',29,[['VIX',20,'a']],{b:1},'@VIX','The VIX closes back under this: the scare is over (or, under about 12, the market is unusually calm). Cboe, free.'],
-['Yield curve inverts / turns normal',30,[['buffer',0.05,'a']],{b:0},'@CURVE','10-year minus 2-year Treasury yield goes under -buffer, or back over +buffer (treasury.gov, free).'],
-['My stocks total moves',15,[['%',3,'a']],{b:0},'@STOCKS','Your STOCKS total moves this % in a day.'],
-['My crypto total moves',15,[['%',10,'a']],{b:0},'@CRYPTO','Your crypto wallet moves this % in 24 h.']];
-const nm=s=>s.replace('@','').split('/')[0];
+const nm=s=>s.split('/')[0];
 const money=v=>'$'+(+v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 // Buy times are in the market's own time: stocks New York (Eastern) time, coins UTC (the box's clock setting doesn't matter)
 const zoneOf=s=>s&&s.includes('/')?'UTC':'America/New_York';
@@ -306,23 +251,6 @@ const fromParts=(d,h,s)=>{if(!d)return 0;const coin=s&&s.includes('/');
  const w=new Date(d+'T12:00:00Z').getUTCDay(),add=w==6?2:w==0?1:0;
  const n=new Date(Date.parse(d+'T12:00:00Z')+add*86400000).toISOString().slice(0,10);return nyEpoch(n,9,30)};
 const okSym=s=>s.length<=11&&/^[A-Z0-9.\-]{1,10}(\/[A-Z0-9]{2,6})?$/.test(s);
-function desc(x){const n=nm(x.s),w=d=>d>=250?'52-week':d+'-day';switch(x.k){
-case 0:return n+' crosses its '+x.a+'-day average';case 1:return n+' '+x.a+'-day average + '+x.b+'x volume';
-case 2:return n+' golden / death cross';case 3:return n+' goes above $'+x.a;case 4:return n+' goes below $'+x.a;
-case 5:return n+' moves '+x.a+'% in '+(x.s.includes('/')?'24 h':'a day');case 6:return n+' RSI under '+x.a+' or over '+x.b;
-case 7:return n+' new '+w(x.a)+' high or low';case 8:return n+' '+x.a+'% below its '+w(x.b)+' high';
-case 9:return n+' volume '+x.a+'x normal';case 10:return n+' '+x.a+' days in a row';case 11:return n+' '+x.b+'% in '+x.a+' days';
-case 12:return n+' MACD cross';case 13:return n+' outside its Bollinger bands';case 14:return n+' gaps '+x.a+'% at the open';
-case 15:return (x.s=='@STOCKS'?'Your stocks':'Your crypto')+' move '+x.a+'%';
-case 16:return n+' trailing stop '+x.a+' ATR';case 17:return n+' squeeze ends';case 18:return n+' ADX over '+x.a;
-case 19:return n+' Supertrend flips';case 20:return n+' Parabolic SAR flips';case 21:return n+' RSI divergence';
-case 22:return n+' stochastic under '+x.a+' or over '+x.b;case 23:return n+' Williams %R under -'+(100-x.a)+' or over -'+(100-x.b);
-case 24:return n+' beats / trails the S&amp;P by '+x.b+'% ('+x.a+' days)';case 25:return n+' breaks out of the Ichimoku cloud';
-case 26:return n+' OBV crosses its '+x.a+'-day average';case 27:return n+' quietest day in '+x.a;case 28:return n+' within '+x.a+'% of its 52-week high or low';
-case 29:return 'VIX closes '+(x.b?'under ':'over ')+x.a;case 30:return 'Yield curve (10y-2y) inverts or turns normal';
-case 31:return n+' money flow under '+x.a+' or over '+x.b;case 32:return n+' CCI over +/-'+x.a;case 33:return n+' Aroon over +/-'+x.a;
-case 34:return n+' Stochastic RSI under '+x.a+' or over '+x.b;case 35:return n+' Ultimate Oscillator under '+x.a+' or over '+x.b;
-case 36:return n+' Chaikin oscillator crosses zero';case 37:return n+' crosses its '+x.a+'-day Hull average';case 38:return n+' crosses its '+x.a+'-day Kaufman average';}return n}
 function el(h){const d=document.createElement('div');d.className='row';d.innerHTML=h;return d}
 // number boxes grow to show the whole amount (0.00020036, ~12.34 est.) instead of hiding the end behind the edge
 const fit=e=>{const n=Math.max((e.value||'').length,(e.placeholder||'').length);e.style.width=n>8?'calc('+(n+1)+'ch + 18px)':''};
@@ -390,21 +318,9 @@ function draw(){
    L.append(box);
    if(syn.length>5){const m=el('<button>Show all '+syn.length+' from '+accName(syn[0].src)+'</button>');m.firstChild.onclick=()=>{box.querySelectorAll('.row').forEach(x=>x.style.display='');m.remove()};L.append(m)}}
  });
- const W=$('watch');W.innerHTML='';
- if(!C.watch.length)W.append(el('<span class=dim>Empty.</span>'));
- C.watch.forEach((s,i)=>{const r=el('<b class=grow>'+nm(s)+fullName(s)+'</b><span>'+priceText(s,1)+'</span><button class=x title=delete>&times;</button>');
-  r.lastChild.onclick=()=>{C.watch.splice(i,1);changed();draw()};W.append(r)});
- const A=$('alerts');A.innerHTML='';
- if(!C.alerts.length)A.append(el('<span class=dim>No alerts.</span>'));
- C.alerts.forEach((x,i)=>{const st=x.st||'after save';
-  const bt=x.bt?x.bt.split('; '):[],bh=bt.length?esc(bt[0].replace(/^Backtest \(last (\d+) days of closes\)/,'Past $1 days')):'',
-   more=bt.length>1?'<details><summary>more</summary>'+esc(bt.slice(1).join('; '))+'</details>':'',
-   pill=st=='HIT'?'<span class="pill hitp">Went off</span>':st=='no'?'<span class=pill>Waiting</span>':'<span class=pill>'+esc(st)+'</span>';
-  const r=el('<span class=grow>'+desc(x)+(bh?'<div class=bt>'+bh+more+'</div>':'')+'</span>'+pill+'<button class=x title=delete>&times;</button>');
-  r.lastChild.onclick=()=>{C.alerts.splice(i,1);changed();draw()};A.append(r)});
  foot();
 }
-function foot(){$('foot').textContent='Room for '+C.max.lots+' buys and sells, '+C.max.watch+' watchlist tickers and '+C.max.alerts+' alerts.'}
+function foot(){$('foot').textContent='Room for '+C.max.lots+' buys and sells.'}
 function lxSet(){const x=$('lx').value=='1';$('lw').textContent=x?'sold':'bought';$('lp').placeholder=x?'$ you got':'or $ (USD)'}
 async function addLot(){const s=$('ls').value.trim().toUpperCase(),q=parseFloat($('lq').value),p=parseFloat($('lp').value),t=fromParts($('ld').value,hms($('lh').value),s),x=$('lx').value=='1';
  if(!okTime($('lh')))return alert('Time: 24-hour clock, like 16:14 (4:14 pm also works)');
@@ -419,25 +335,13 @@ async function addLot(){const s=$('ls').value.trim().toUpperCase(),q=parseFloat(
  if(!(p>0)&&!t&&!confirm('With no $ and no date, profit/loss for '+nm(s)+" can't be shown. Add anyway?"))return;
  if(!await realSym(s,'ln'))return;
  C.lots.push({s,q:q>0?q:0,p:p>0?p:0,t,e:0,n:0});$('ls').value=$('lq').value=$('lp').value='';changed();draw()}
-async function addWatch(){const s=$('ws').value.trim().toUpperCase();
- if(!okSym(s))return alert('Ticker like QQQ, or ETH/USD for crypto');
- if(!C.watch.includes(s)&&!await realSym(s,'wn'))return;
- if(!C.watch.includes(s))C.watch.push(s);$('ws').value='';changed();draw()}
-function fields(){const t=T[$('ak').value];
- $('af').innerHTML=t[2].map((f,j)=>'<label>'+f[0]+' <input class=n inputmode=decimal id=f'+j+' value="'+f[1]+'"></label>').join('')||'<span class=dim>No settings needed.</span>';
- $('ah').textContent=t[5];$('as').style.display=t[4]?'none':''}
-async function addAlert(){const t=T[$('ak').value],x=Object.assign({s:t[4]||$('as').value.trim().toUpperCase(),k:t[1],a:0,b:0},t[3]);
- if(!t[4]&&!okSym(x.s))return alert('Ticker like NVDA, or BTC/USD for crypto');
- for(let j=0;j<t[2].length;j++){const v=parseFloat($('f'+j).value);if(!(v>0))return alert(t[2][j][0]+' must be more than 0');x[t[2][j][2]]=v}
- if(!t[4]&&!await realSym(x.s))return;
- C.alerts.push(x);$('as').value='';changed();draw()}
 async function send(path,body){
  const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-TB':'1'},body:JSON.stringify(body)});
  const t=await r.text();
  if(!r.ok)throw new Error(t);return t}
 async function save(){const conn=connFields();if(conn===null)return;const acc=accFields();
  $('sv').disabled=true;$('msg').className='dim';$('msg').textContent='Saving...';
- const body={lots:C.lots.map(({s,q,p,t,e,n,x})=>x?{s,q,p,t,e,n:n||0,x:1}:{s,q,p,t,e,n:n||0}),watch:C.watch,alerts:C.alerts.map(({s,k,a,b})=>({s,k,a,b}))};if(conn)body.conn=conn;if(acc)body.acc=acc;
+ const body={lots:C.lots.map(({s,q,p,t,e,n,x})=>x?{s,q,p,t,e,n:n||0,x:1}:{s,q,p,t,e,n:n||0})};if(conn)body.conn=conn;if(acc)body.acc=acc;
  try{await send('/config',body);
   if(conn&&conn.npin){if(conn.npin=='-')delete localStorage.tbpin;else localStorage.tbpin=conn.npin}
   $('cp').value=$('ct').value=$('cpin').value='';KS.forEach(k=>$('k_'+k).value='');accClear();
@@ -486,47 +390,39 @@ const UIG=[
  ['Screens & switching',[['show','Screens','show'],['autoSwitch','Start in rotating mode at power-on','b'],['pageSec','Seconds per page','n',[3,120,1]],
   ['resumeMin','Rotating mode, when you touch the screen','s',mins([0,1,2,5,10,30],'Stop rotating').map(([v,t])=>[v,v?'Rotate again after '+t:t])],
   ['rowPct','$ and % on each holding','s',['What you made on it in the timeframe (1D, 1W...)','One share\'s price move, like Coinbase (1D: 24 h for coins, since yesterday\'s close for stocks)']],
-  ['rowSpark','Mini chart on each row (STOCKS, CRYPTO, WATCH): the price over the timeframe shown','b',0,'Drawn from prices the box already keeps (nothing extra is downloaded). A row with none yet shows a dashed line; WATCH-only tickers have no 1W / 1M / 1Y history.'],
+  ['rowSpark','Mini chart on each row (STOCKS, CRYPTO): the price over the timeframe shown','b',0,'Drawn from prices the box already keeps (nothing extra is downloaded). A row with none yet shows a dashed line.'],
   ['pfBar','Split bar on the front pages (PORTFOLIO, STOCKS, CRYPTO)','b',0,'PORTFOLIO: stocks against crypto (when you own both). STOCKS / CRYPTO: each holding\'s share, one part each, biggest first (when you own 2 or more).'],
   ['chartGains','Front charts: the line shows only what you made or lost (buys and sells don\'t move it)','b',0,'On: a buy is no jump up and a sell no drop; the line ends where the $ / % above it says (the big total is still everything you own). Off: the line is what you owned, so buying more steps it up.'],
   ['tradeMarks','Front charts: buys and sells marked on the line, the amount under each','b']]],
  ['Animations',[['aSlide','Screen map glides to the new page','b'],['aDraw','Charts draw themselves in','b'],['aBlip','Blip on a chart when it gets new data','b'],
   ['aTimer','Page square fills up until it switches','b'],['aRoll','Totals roll to new numbers','b'],['aFlash','Price change: the row\'s arrow bumps up or down','b'],
-  ['aBells','Bells ring on alerts that went off','b'],['aPopup','Alert pop-up drops in and flashes','b'],
+  ['aBells','Bell rings on the alert pop-up','b'],['aPopup','Alert pop-up drops in and flashes','b'],
   ['aPress','Touch screen: the row you tap lights up before it opens','b'],
   ['aMarket','Market open / close moment','b'],['aConfetti','Confetti on a big day','b'],['bigDayPct','Big day = stocks up (%)','n',[0.1,50,0.1]],
   ['mascot','The robot (lives in the top bar, takes notes around the screen)','b'],['botCol','The robot','s',['Dark','Classic (grey, mint face)']],['aSpin','Loading ring in the top bar','b']],
   '<button onclick="allAnim(1)">All on</button><button onclick="allAnim(0)">All off</button>'],
  ['Alerts',[['popup','Pop-up on the screen','b'],['popupSec','Pop-up seconds','n',[3,120,1]],['phone','Notifications','b'],
-  ['notifyChanges','Notify me when settings change','b','','Says what changed: buys, watchlist, alerts, connections, display (display changes come as one message when you leave this page, or a minute after your last one).'],
-  ['revStocks','Daily stocks review','b','','Weekdays around 4:20 pm ET, after the close alerts are checked (not on holidays): your stocks\' value and day, each holding, since bought, split check and alerts that went off.'],
+  ['pfStocks','Stocks moved today (%)','n',[0,50,0.1],'0 = off. Your stocks\' total, up or down, against yesterday\'s close (today\'s buys count from what you paid).'],
+  ['pfCrypto','Crypto moved in 24 h (%)','n',[0,50,0.1],'0 = off. Your coins\' total, up or down, over the last 24 hours.'],
+  ['pfAll','Whole portfolio moved today (%)','n',[0,50,0.1],'0 = off. Stocks and crypto together, up or down.'],
+  ['notifyChanges','Notify me when settings change','b','','Says what changed: buys, connections, display (display changes come as one message when you leave this page, or a minute after your last one).'],
+  ['revStocks','Daily stocks review','b','','Weekdays around 4:20 pm ET (not on holidays): your stocks\' value and day, each holding, since bought and split check.'],
   ['revCrypto','Daily crypto review','b','','Every day around 00:20 UTC (7:20 pm EST / 8:20 pm EDT), just after the crypto day ends: the same for your coins over the last 24 hours.'],
   ['tradeNote','New buy / sell','b','','A notification for every buy or sell: ones you add here (sent once the box has restarted) and new trades a connected account syncs (within 15 min). A file import sends one summary.']]],
  ['Sounds',[['beeper','Sounds','b'],['sndDev','Sound from','s',['Speaker (MAX98357A amp on D2 / D3 / D4)','Passive buzzer on D6 (plays the notes)','Active buzzer on D6 (beeps only)']],
-  ['vol','Volume (speaker)','n',[1,10,1]],['sAlerts','When an alert goes off','b'],['sMarket','Market open (bell) / close','b'],
+  ['vol','Volume (speaker)','n',[1,10,1]],['sAlerts','When a portfolio alert goes off','b'],['sMarket','Market open (bell) / close','b'],
   ['sHigh','Big day / new profit high','b'],['quietNight','No sounds at night','b','','Night = the hours under Screen. Sounds only play while the screen is on.']],
   '<span class=dim>Try:</span> <button onclick="trySound(0)">Alert &#9650;</button><button onclick="trySound(1)">Alert &#9660;</button><button onclick="trySound(2)">Open</button><button onclick="trySound(3)">Close</button><button onclick="trySound(4)">High</button><button onclick="trySound(5)">Rebalance</button>'],
 ];
 // Rows drawn into their own spots further down (Split watches, Data & connections: next to their keys),
 // the same kind of rows as above and saved the same way.
 const PLACE={g_split:[['splits','','splits']],
- g_gecko:[['xGecko','Use CoinGecko (no key): coins Coinbase doesn\'t list, rank, all-time high','b']],
+ g_gecko:[['xGecko','Use CoinGecko (no key): prices for coins Coinbase doesn\'t list','b']],
  g_alpaca:[['xAlpaca','Use Alpaca as backup stock prices when Finnhub fails','b'],['xApHist','Stock history from Alpaca (charts, the price when you bought, ticker checks): the whole market','b']],
- g_xfree:[['xCoin','Coin details: 24 h high, low and volume (Coinbase)','b'],['xFng','Crypto Fear &amp; Greed index (alternative.me)','b'],
-  ['xFx','Daily exchange rate for your currency (ECB, frankfurter.dev)','b'],['xName','Company and coin names (Finnhub, Coinbase)','b'],
-  ['xHoliday','Market holidays and early closes (Finnhub)','b'],['xStatus','PRE / AH on the WATCH screen (Finnhub market status)','b'],
-  ['xEarn','Earnings dates on a stock\'s details (Finnhub)','b'],['xEarnNote','Notify me the evening before earnings','b'],
-  ['x52','52-week range and P/E (Finnhub)','b'],['xNews','Top headline for stocks you own (Finnhub)','b'],['xNewsNote','Notify me when a stock I own has a new headline','b']],
- g_xdiv:[['xDiv','Dividends: ex / pay date, yield (free; with the Alpaca keys for every US ticker)','b'],['xDivNote','Notify me on dividend pay day (about how much you get)','b']],
- g_xstock:[['xNasdaq','Free daily history from Nasdaq.com (1M / 1Y charts, close alerts: when Alpaca has none)','b'],['xShort','Short interest (Nasdaq-listed stocks, twice a month)','b'],
-  ['xEtfCost','ETF yearly fee, and about what it costs you','b'],['xSec','SEC filings: newest 8-K (big news) and insider Form 4s (sec.gov)','b'],['xSecNote','Notify me when a stock you own files an 8-K','b'],
-  ['xRec','Analyst ratings and the last earnings surprise (Finnhub)','b'],['xInsider','Insider buys / sells, 90 days, stocks you own (Finnhub)','b'],
-  ['xReddit','Reddit mentions, stocks and coins (ApeWisdom)','b'],['xRedNote','Notify me when one of yours is suddenly all over Reddit','b']],
- g_xmkt:[['xCurve','Treasury yield curve: 3-month, 10-year, 10y minus 2y (treasury.gov)','b'],['xVix','VIX: expected stock market swings (Cboe)','b'],
-  ['xBls','Inflation (CPI), unemployment and jobs added (bls.gov)','b'],['xBlsNote','Notify me when new CPI / jobs numbers are out','b']],
- g_xcoin:[['xCgGlobal','Crypto market: Bitcoin share, total size, trending coins (CoinGecko, no key needed)','b'],['xMempool','Bitcoin network fee and block height (mempool.space)','b'],
-  ['xDvol','DVOL: the yearly swing BTC / ETH options expect (Deribit)','b'],['xFunding','Perpetual funding rates BTC / ETH (OKX)','b'],['xFundNote','Notify me when funding is extreme (a crowded trade)','b']],
- g_port:[['xBacktest','Backtest every alert on the last year (alert list here, alert page, Serial)','b'],['xBench','You vs the S&amp;P 500 (stocks) and vs Bitcoin (coins): the same $ on the same days','b'],
+ g_xfree:[['xFx','Daily exchange rate for your currency (ECB, frankfurter.dev)','b'],['xName','Company and coin names (Finnhub, Coinbase)','b'],
+  ['xHoliday','Market holidays and early closes (Finnhub)','b'],['xStatus','Market status: pre-market / after-hours on the clock ring and the market page (Finnhub)','b'],
+  ['xNasdaq','Free daily history from Nasdaq.com (1M / 1Y charts: when Alpaca has none)','b']],
+ g_port:[['xBench','You vs the S&amp;P 500 (stocks) and vs Bitcoin (coins): the same $ on the same days','b'],
   ['xRisk','Risk of what you own now, over the last year: return, swings, worst drop, beta, Sharpe','b'],['xCorr','Warn when two holdings move almost alike (0.85+)','b'],
   ['goal','Goal: total value in $ (0 = none)','n',[0,100000000,100],'Shows how far along you are, and when you get there at the pace of your last 90 days of buys (gains not counted).'],
   ['planAmt','Buy plan: $ each time (0 = none)','n',[0,1000000,1]],['planDays','Buy plan: every N days','n',[0,90,1],'The market page counts down to the next buy; a notification on the day (then weekly while late).'],
@@ -599,8 +495,8 @@ function uiRow([k,label,kind,o,help]){
   r.querySelector('input').onchange=e=>{const v=e.target.value.trim().toUpperCase();if(!okSym(v)){alert('Ticker like VOO');e.target.value=U[k];return}e.target.value=v;U[k]=v;uiSave()}}
  else if(kind=='rate'){r=el(h+'<input class=n type=number inputmode=decimal min=0 step=any'+(U.cur?'':' disabled')+' value="'+rateNow()+'">');
   r.querySelector('input').onchange=e=>{const v=parseFloat(e.target.value);if(!(v>0&&v<100000)){alert('Enter how much 1 US dollar is in your currency');e.target.value=rateNow();return}U.rate=v;uiSave()}}
- else{r=el(h+['WATCH','STOCKS','CRYPTO','ALERTS'].map((n,i)=>'<label><input type=checkbox data-i='+i+(U.show[i]?' checked':'')+'> '+n+'</label>').join(' '));
-  r.querySelectorAll('input').forEach(x=>x.onchange=()=>{const i=+x.dataset.i;U.show[i]=x.checked;if(!U.show.some(b=>b)){U.show[i]=x.checked=true;return alert('Keep at least one screen')}uiSave()})}
+ else{r=el(h+[[1,'STOCKS'],[2,'CRYPTO']].map(([i,n])=>'<label><input type=checkbox data-i='+i+(U.show[i]?' checked':'')+'> '+n+'</label>').join(' '));
+  r.querySelectorAll('input').forEach(x=>x.onchange=()=>{const i=+x.dataset.i;U.show[i]=x.checked;if(!U.show[1]&&!U.show[2]){U.show[i]=x.checked=true;return alert('Keep at least one screen')}uiSave()})}
  if(!help)return [r];
  const d=document.createElement('div');d.className='row dim';d.id='h_'+k;d.textContent=typeof help=='function'?help():help;return [r,d]}
 function uiDraw(){const R=$('ui');R.innerHTML='';
@@ -615,10 +511,7 @@ function wait(t0){t0=t0||Date.now();setTimeout(async()=>{const a=new AbortContro
 async function load(){try{const r=await fetch('/config',{cache:'no-store'});
  if(r.status==401){$('msg').innerHTML='Locked: this box has a PIN. <button onclick="pinNo=false;load()">Enter PIN</button>';return}
  C=await r.json();
- C.alerts.forEach((x,i)=>{x.st=C.status[i];x.bt=(C.bt||[])[i]||''});
- $('ak').innerHTML=T.map((t,i)=>'<option value='+i+'>'+t[0]+'</option>').join('');fields();
- $('as').oninput=()=>{if($('ak').value==3&&$('as').value.includes('/'))$('f1').value=2};
- $('ls').oninput=()=>{lookup('ls','ln');const c=$('ls').value.includes('/');if(!lzTyped)nowFill();else $('lz').textContent=c?'UTC':'Eastern time'};$('ws').oninput=()=>lookup('ws','wn');
+ $('ls').oninput=()=>{lookup('ls','ln');const c=$('ls').value.includes('/');if(!lzTyped)nowFill();else $('lz').textContent=c?'UTC':'Eastern time'}
  const nowFill=()=>{const n=Math.floor(Date.now()/1000),s=$('ls').value.trim().toUpperCase();$('ld').value=dayOf(n,s);$('lh').value=timeOf(n,s).slice(0,5);$('lz').textContent=s.includes('/')?'UTC':'Eastern time'};
  let lzTyped=false;$('ld').oninput=$('lh').oninput=()=>lzTyped=true;nowFill();draw();$('msg').textContent='';drawConn();drawAcc();rlDraw();fwDraw();homeTip();U=C.ui;uiDraw();
  if(AWAY)document.querySelectorAll('input,select,textarea').forEach(e=>{e.readOnly=true;e.tabIndex=-1});
@@ -637,7 +530,7 @@ function leaving(){                       // leaving the page: display changes g
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')leaving()});
 addEventListener('pagehide',leaving);
 // ---- Tabs (no reload; the address remembers the tab, so a reload or a restart comes back to it)
-const TABS=['screen','own','alerts','settings'];let cur='';
+const TABS=['screen','own','settings'];let cur='';
 function tab(t){if(!TABS.includes(t)||(AWAY&&t=='settings'))t='screen';cur=t;
  TABS.forEach(x=>{$('t_'+x).style.display=x==t?'':'none';document.querySelector('[data-t='+x+']').className=x==t?'on':''});
  $('savehint').style.display=$('bar').style.display=t=='screen'?'none':'';document.body.classList.toggle('scr',t=='screen');if(t=='screen')setTimeout(crisp,0);
