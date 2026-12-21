@@ -1,8 +1,8 @@
 {
- "build": 1182,
- "name": "11.82",
- "notes": "The start menu taps At home or Away for you",
- "size": 1653040,
- "sha256": "5845751c463b9a3b099559fdcef9d16db7a1960aae3b58e94491ee69245db968",
- "sig": "MEUCICT3cI9/CUysOjmZT1Mo6FWIkJRTVwVY9c0Aa8LHRCkfAiEA7dR49/YxmiOB1L8TL/YczZnr+D1LYLSKx5Ownppv9A4="
+ "build": 1183,
+ "name": "11.83",
+ "notes": "Fixes: no false alert at the open, moved and staked coins counted right, typed trades safer, Wi-Fi and PIN lock-outs, live prices and notifications.",
+ "size": 1692800,
+ "sha256": "fc9605aaebec485950f7a2b342af71217f9743ebce1fd8b8341040859f68b18f",
+ "sig": "MEYCIQDeB3WblsZBliBJsNxaKOdXLG3wikMVjNhXSG71EiMzCAIhAP16fzl50ZmHL5cEOXngdQQNdKpLIxhCdIfhE3P6GTH9"
 }

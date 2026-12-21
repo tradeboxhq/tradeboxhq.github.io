@@ -76,7 +76,7 @@ label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#
 <div class=row><label class=grow>Notification topic (ntfy)<br><input id=ct maxlength=64 autocapitalize=none autocomplete=off style="width:100%"></label></div>
 <div class=row><label class=grow>Web page PIN (4-12 digits: needed to see or change anything here)<br><input id=cpin type=password inputmode=numeric maxlength=12 autocomplete=new-password style="width:100%"></label></div>
 <div class="row bad" id=pinw></div>
-<div class="row dim">For notifications, install the ntfy app on any device, make up a long random topic name and subscribe to it there. If the box can't join the Wi-Fi you enter, it opens its own Wi-Fi called TradeBox-Setup: join it (its password is on the box's screen) and go to 192.168.4.1/manage. Each browser remembers the PIN: Lock (top right) makes it forget. Forgot the PIN? Unplug the box and plug it back in 5 times in a row, each time within 5 s of it starting.</div>
+<div class="row dim">For notifications, install the ntfy app on any device, make up a long random topic name and subscribe to it there. If the box can't join the Wi-Fi you enter, it opens its own Wi-Fi called TradeBox-Setup: join it (its password: <b id=suw>shown here at home</b>, keep it somewhere) and go to 192.168.4.1/manage. If a new Wi-Fi doesn't work, the box goes back to the one before by itself after a few minutes. Each browser remembers the PIN: Lock (top right) makes it forget. Forgot the PIN? Unplug the box and plug it back in 5 times in a row, each time within 5 s of it starting.</div>
 <div class=row><button onclick="testNotify()">Send a test notification</button></div>
 <div class="row dim" id=cm></div>
 </div>
@@ -106,7 +106,7 @@ label.u{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;color:#
 <div class="row dim">Updates are signed: the box only installs ones from Trade Box. Your settings, keys and holdings stay. If an update doesn't start properly, the box goes back to the version before by itself. Turn automatic updates on or off under Display &amp; buttons &gt; Software updates (at the top of Settings).</div></div>
 <h2>Handing it over</h2>
 <div class=card><div class=row><button onclick="eraseAll()">Erase everything</button><span class="dim grow">Wi-Fi, API keys, topic, buys, display settings and saved extra data all go. The box restarts into TradeBox-Setup, ready for a new owner.</span></div></div>
-<p class=dim id=foot></p><p><button onclick="resetAll()">Reset to the lists in the code</button></p></section>
+<p class=dim id=foot></p><p><button onclick="resetAll()">Delete all typed buys and sells</button> <button id=undel style="display:none" onclick="resetAll(1)"></button></p></section>
 <div id=bar><button class=go id=sv onclick="save()">Save &amp; restart</button><span id=msg class=dim>loading...</span></div>
 <script>
 const $=i=>document.getElementById(i);
@@ -114,12 +114,12 @@ const $=i=>document.getElementById(i);
 const AWAY=location.protocol!='http:'||location.hostname=='localhost';   // (localhost: testing on a computer)
 // A saved icon can keep an old copy of the away page for a while: ask the web for the page each time, and if it's
 // a newer one (make_viewer.py writes the build into PAGE_V), reload once so the new copy shows.
-const PAGE_V=1182243;
+const PAGE_V=1183454;
 if(AWAY&&location.protocol=='https:')fetch(location.pathname,{cache:'no-cache'}).then(r=>r.text()).then(t=>{const v=(t.match(/PAGE_V=(\d+)/)||[])[1];
  if(v&&+v!=PAGE_V&&sessionStorage.tbpv!=v){sessionStorage.tbpv=v;location.reload()}}).catch(()=>{});
 if(AWAY)(function(){
  const m=location.hash.match(/^#pair=([\w-]+)/);
- if(m){try{const j=JSON.parse(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')));if(j.h&&j.k&&j.i)localStorage.tbrelay=JSON.stringify(j)}catch(e){}}
+ if(m){try{const j=JSON.parse(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')));if(j.h&&j.k&&j.i){const t=JSON.stringify(j);if(localStorage.tbrelay!=t&&!/[?&]in=1/.test(location.search))sessionStorage.tbNew=1;localStorage.tbrelay=t}}catch(e){}}
  else if(localStorage.tbrelay)history.replaceState(null,'',location.pathname+'#pair='+btoa(localStorage.tbrelay).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''));
  document.body.classList.add('away');
  const bn=document.createElement('div');bn.id='away';$('tabs').after(bn);
@@ -191,7 +191,7 @@ if(AWAY)(function(){
      else if((t&0xF0)==0x30){const tl=(p[0]<<8)|p[1],tp=new TextDecoder().decode(p.slice(2,2+tl)),d=p.slice(2+tl+((t&6)?2:0));if(tp!=T('h')||d.length<28)continue;
       crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12),additionalData:E.encode(tp)},k,d.slice(12)).then(async x=>{const j=JSON.parse(new TextDecoder().decode(x)),ip=await ipP;
        end(ip&&j.ip?(ip==j.ip?'home':'away'):null)}).catch(()=>end(null))}}}}).catch(()=>end(null))});
- window.awayOpen=open})();   // (connects once Away is picked on the start menu: not while you sit on the menu)
+ let opened=false;window.awayOpen=()=>{if(!opened){opened=true;open()}}})();   // (connects once Away is picked on the start menu: not while you sit on the menu)
 // ---- On tradebox.local: point to the away page, the one to save (tradebox.local only works on the home Wi-Fi)
 function homeTip(){if(AWAY)return;let b=$('away');const app=INAPP,r=C.relay||{};
  const show=r.host?(app||!localStorage.tbpaired):app;
@@ -211,8 +211,9 @@ async function fwCheck(){$('fwr').textContent='Checking...';try{const r=await fe
  $('fwr').innerHTML='<b>v'+esc(j.name)+' is out:</b> '+esc(j.notes)+' <button onclick="fwInstall()">Install now</button>'}catch(e){$('fwr').textContent='The box didn\'t answer. Try again.'}}
 async function fwInstall(){if(!confirm('Install the update now? The screen shows the progress, then the box restarts (about a minute). Your settings stay.'))return;
  await fetch('/update/install',{method:'POST',headers:{'X-TB':'1'}});$('fwr').textContent='Installing: the box restarts in about a minute. Reload this page after that.'}
-async function rlSave(){const r=await fetch('/relay',{method:'POST',headers:{'Content-Type':'application/json','X-TB':'1'},body:JSON.stringify({host:$('rh').value.trim(),user:$('ru').value.trim(),pass:$('rp').value})});
- const t=await r.text();if(!r.ok)return alert(t);$('rs').textContent=t;$('rp').value='';setTimeout(load,6000)}
+async function rlSave(){const h=$('rh').value.trim(),u=$('ru').value.trim(),pw=$('rp').value,r=await fetch('/relay',{method:'POST',headers:{'Content-Type':'application/json','X-TB':'1'},body:JSON.stringify({host:h,user:u,pass:pw})});
+ const t=await r.text();if(!r.ok)return alert(t);$('rs').textContent=t;if($('rp').value==pw)$('rp').value='';C.relay=Object.assign(C.relay||{},{host:h,user:u});$('rpair').style.display=h?'':'none';if($('rh').value.trim()==h)$('rh').value=h;if($('ru').value.trim()==u)$('ru').value=u;
+ setTimeout(async()=>{if(!hold())return load();try{const r=await fetch('/config',{cache:'no-store'});if(!r.ok)return;const c=(await r.json()).relay||{},a=$('rh').value,b=$('ru').value,w=$('rp').value;C.relay=c;rlDraw();if(a.trim()!=h)$('rh').value=a;if(b.trim()!=u)$('ru').value=b;$('rp').value=w}catch(e){}},6000)}
 const INAPP=navigator.standalone||matchMedia('(display-mode: standalone)').matches;   // opened from a Home Screen icon
 const INAPP_HOW='Open Safari (not this icon), go to tradebox.local, then Settings > View from anywhere > Set up this device. Save the page that opens (Share > Add to Home Screen).';
 async function rlPair(here){if(here&&INAPP)return alert('From an icon, the page would open in a pop-up that disappears. '+INAPP_HOW);
@@ -230,15 +231,27 @@ const _f=window.fetch.bind(window);let pinNo=false,pinP=null;
 function pinAsk(wrong){if(pinP)return pinP;pinP=new Promise(res=>{const d=document.createElement('div');d.id='pinbox';
  d.innerHTML='<form><div class=pt>&#128274; Trade Box PIN</div><div class=dim>'+(wrong?'That PIN was wrong. Try again.':'This box is locked. Enter its PIN.')+'</div>'+
   '<input type=password inputmode=numeric autocomplete=current-password maxlength=12><div><button class=go>Unlock</button> <button type=button>Cancel</button></div>'+
-  '<div class=dim>Forgot it? Hold the box\'s button while plugging it in.</div></form>';
+  '<div class=dim>Forgot it? Unplug the box and plug it back in 5 times in a row, each time within 5 s of it starting.</div></form>';
  document.body.append(d);const f=d.querySelector('form'),i=d.querySelector('input');setTimeout(()=>i.focus(),50);
  const done=v=>{d.remove();pinP=null;res(v)};f.onsubmit=e=>{e.preventDefault();done(i.value.trim())};f.querySelector('[type=button]').onclick=()=>done(null)});return pinP}
 window.fetch=async(u,o)=>{o=Object.assign({},o);let r;
  for(let i=0;i<4;i++){const used=localStorage.tbpin||'';o.headers=Object.assign({},o.headers,{'X-PIN':used});r=await _f(u,o);
   if(r.status!=401)return r;if((localStorage.tbpin||'')!=used)continue;if(pinNo)return r;
-  const p=await pinAsk(!!used);if(p===null){pinNo=true;return r}localStorage.tbpin=p}
+  if(used)delete localStorage.tbpin;   // refused: not kept, so an open page doesn't go on sending it
+  for(let bad=!!used;;){const p=await pinAsk(bad);if(p===null){pinNo=true;return r}
+   let t=null;try{t=await _f('/config?boot',{cache:'no-store',headers:{'X-PIN':p}})}catch(e){}
+   if(t&&t.status==401){bad=true;continue}
+   if(t&&t.status==429){pinNo=true;return t}
+   if(t)localStorage.tbpin=p;break}}
  return r};
-let C=null,dirty=false;
+let C=null,dirty=false,waiting=false;
+// Something typed that isn't in the box yet (added, or still in the boxes): the page never replaces it by itself.
+const rlTyped=()=>C&&!AWAY&&($('rp').value||$('rh').value!=((C.relay||{}).host||'')||$('ru').value!=((C.relay||{}).user||''));
+const hold=()=>dirty||waiting||uiPending||['ls','lq','lp'].some(i=>$(i).value)||rlTyped()||($('lots').contains(document.activeElement)&&document.activeElement.tagName=='INPUT');
+// A typed number: 1250.5, 1,250.50 and $1,250.50 are fine. Empty = 0, anything else = NaN (then numBad says so)
+const num=v=>{v=String(v||'').replace(/[$\s]/g,'');if(!v)return 0;if(!/\d/.test(v)||!/^(\d{1,3}(,\d{3})+|\d*)(\.\d*)?(e-?\d+)?$/i.test(v))return NaN;return +v.replace(/,/g,'')};
+let U0={},uiPending=false;
+const numBad=()=>alert('That is not a number the box can read. Write it like 1250.50 or 1,250.50 (a dot for the cents).');
 const nm=s=>s.split('/')[0];
 const money=v=>'$'+(+v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 // Buy times are in the market's own time: stocks New York (Eastern) time, coins UTC (the box's clock setting doesn't matter)
@@ -321,23 +334,24 @@ function draw(){
    const nd=mt+(!l.t?'<span class=bad style="font-size:13px">no date: '+(l.n?'counts from '+new Date(l.n*1000).toLocaleDateString():'counts from when you save')+'</span>':'');
    const r=el('<span class='+(l.x?'lsl':'lby')+' style="width:34px">'+(l.x?'sell':'buy')+'</span><label class=u><input class=n inputmode=decimal title=shares placeholder="'+(l.q>0?'':'shares soon')+'" value="'+(l.q>0?+l.q.toFixed(8):'')+'">shares</label><label class=u><input class=n inputmode=decimal title="'+(l.x?'$ you got':'$ paid')+'" placeholder="'+ph+'" value="'+(l.p||'')+'">'+(l.x?'$ you got':'$ paid')+'</label><label class=u><input class=d type=date title="day you '+(l.x?'sold':'bought')+'" value="'+dayOf(l.t,l.s)+'">day</label><label class=u><input class=h maxlength=8 placeholder="hh:mm" title="time you '+(l.x?'sold':'bought')+' (24-hour)" value="'+timeOf(l.t,l.s).slice(0,5)+'">time</label><button class=x title=delete>&times;</button>'+nd);
    const [q,pd,dd,hh]=r.querySelectorAll('input'),x=r.querySelector('button.x');
-   q.onchange=()=>{const v=parseFloat(q.value);if(v>0||(!l.x&&l.p>0&&!q.value)){l.q=v>0?v:0;l.e=0;changed()}else q.value=l.q||''};
-   pd.onchange=()=>{const v=parseFloat(pd.value);if(!(v>0)&&!(l.q>0)){pd.value=l.p;return alert('Keep the shares or the $ amount')}l.p=v>0?v:0;if(!(l.q>0))l.e=0;changed()};
+   q.onchange=()=>{const v=num(q.value),was=l.q>0?+l.q.toFixed(8):'';if(isNaN(v)){q.value=was;return numBad()}if(v>0||(!l.x&&l.p>0&&!q.value)){l.q=v;l.e=0;q.value=v||'';changed()}else q.value=was};
+   pd.onchange=()=>{const v=num(pd.value);if(isNaN(v)){pd.value=l.p||'';return numBad()}if(!(v>0)&&!(l.q>0)){pd.value=l.p;return alert('Keep the shares or the $ amount')}l.p=v;pd.value=v||'';if(!(l.q>0))l.e=0;changed()};
    dd.onchange=hh.onchange=()=>{if(!okTime(hh)){hh.value=timeOf(l.t,l.s).slice(0,5);return alert('Time: 24-hour clock, like 16:14')}l.t=fromParts(dd.value,hms(hh.value),l.s);l.e=0;changed()};
    x.onclick=()=>{C.lots.splice(i,1);changed();draw()};
    L.append(r)});
   if(syn.length){const show=syn.slice().sort((a,b)=>(b.t||b.n)-(a.t||a.n));const box=document.createElement('div');
-   show.forEach((l,j)=>{const w=l.t?dayOf(l.t,s)+' '+timeOf(l.t,s).slice(0,5):'moved '+(l.x?'out':'in')+(l.n?' (first seen '+new Date(l.n*1000).toLocaleDateString()+')':'');
-    const r=el('<span class='+(l.x?'lsl':'lby')+' style="width:34px">'+(l.x?'sell':'buy')+'</span><span>'+(+l.q.toFixed(8))+'</span><span class=dim>'+(l.p?money(l.p):'$ unknown')+'</span><span class=dim>'+w+' &middot; '+accName(l.src)+'</span>');
+   show.forEach((l,j)=>{const w=l.t?dayOf(l.t,s)+' '+timeOf(l.t,s).slice(0,5):l.n?'first seen '+new Date(l.n*1000).toLocaleDateString():'';
+    const r=el((l.m?'<span class=dim>moved '+(l.x?'out':'in')+'</span>':'<span class='+(l.x?'lsl':'lby')+' style="width:34px">'+(l.x?'sell':'buy')+'</span>')+'<span>'+(+l.q.toFixed(8))+'</span><span class=dim>'+(l.p?money(l.p):'$ unknown')+'</span><span class=dim>'+w+' &middot; '+accName(l.src)+'</span>');
     if(j>=5)r.style.display='none';box.append(r)});
    L.append(box);
    if(syn.length>5){const m=el('<button>Show all '+syn.length+' from '+accName(syn[0].src)+'</button>');m.firstChild.onclick=()=>{box.querySelectorAll('.row').forEach(x=>x.style.display='');m.remove()};L.append(m)}}
  });
  foot();
 }
-function foot(){$('foot').textContent='Room for '+C.max.lots+' buys and sells.'}
+function foot(){$('undel').style.display=C.old?'':'none';$('undel').textContent='Bring back the '+C.old+' deleted';$('foot').textContent='Room for '+C.max.lots+' buys and sells.'}
 function lxSet(){const x=$('lx').value=='1';$('lw').textContent=x?'sold':'bought';$('lp').placeholder=x?'$ you got':'or $ (USD)'}
-async function addLot(){const s=$('ls').value.trim().toUpperCase(),q=parseFloat($('lq').value),p=parseFloat($('lp').value),t=fromParts($('ld').value,hms($('lh').value),s),x=$('lx').value=='1';
+async function addLot(){const s=$('ls').value.trim().toUpperCase(),q=num($('lq').value),p=num($('lp').value),t=fromParts($('ld').value,hms($('lh').value),s),x=$('lx').value=='1';
+ if(isNaN(q)||isNaN(p))return numBad();
  if(!okTime($('lh')))return alert('Time: 24-hour clock, like 16:14 (4:14 pm also works)');
  if(!okSym(s))return alert('Ticker like VOO, or BTC/USD for crypto');
  if(x){const own=owned()[s]||0;
@@ -345,26 +359,49 @@ async function addLot(){const s=$('ls').value.trim().toUpperCase(),q=parseFloat(
   if(!(q>0))return alert('Enter how many you sold (shares or coins)');
   if(!C.lots.some(l=>l.s==s&&!(l.q>0))&&q>own*(1+1e-6))return alert('That is more than you have ('+(+own.toFixed(8))+'). Sell all = '+(+own.toFixed(8)));
   if(!(p>0)&&!t&&!confirm('With no $ and no date, what you made on the sell can\'t be shown. Add anyway?'))return;
-  C.lots.push({s,q,p:p>0?p:0,t,e:0,n:0,x:1});$('ls').value=$('lq').value=$('lp').value='';changed();draw();return}
+  C.lots.push({s,q,p:p>0?p:0,t,e:0,n:0,x:1});$('ls').value=$('lq').value=$('lp').value='';lzTyped=false;nowFill();changed();draw();return}
  if(!(q>0)&&!(p>0))return alert('Enter the shares or the $ amount (one is enough)');
  if(!(p>0)&&!t&&!confirm('With no $ and no date, profit/loss for '+nm(s)+" can't be shown. Add anyway?"))return;
  if(!await realSym(s,'ln'))return;
- C.lots.push({s,q:q>0?q:0,p:p>0?p:0,t,e:0,n:0});$('ls').value=$('lq').value=$('lp').value='';changed();draw()}
+ C.lots.push({s,q:q>0?q:0,p:p>0?p:0,t,e:0,n:0});$('ls').value=$('lq').value=$('lp').value='';lzTyped=false;nowFill();changed();draw()}
 async function send(path,body){
  const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-TB':'1'},body:JSON.stringify(body)});
  const t=await r.text();
  if(!r.ok)throw new Error(t);return t}
+// The list as the box had it (B). If another device changed it since, Save puts what was changed here on top of theirs.
+let B=[],SENT=null;const copy=o=>JSON.parse(JSON.stringify(o));
+const lotKeys=a=>a.map(l=>({s:l.s,q:l.q,p:l.p,t:l.t,x:l.x?1:0}));
+// (the box sends amounts back rounded to about 6 digits; a buy typed by $ only gets its shares from the box)
+const near=(a,b)=>Math.abs(a-b)<=1e-6+2e-6*Math.abs(a),lotSame=(l,b)=>l.s==b.s&&l.t==b.t&&(l.x?1:0)==(b.x?1:0)&&near(l.p,b.p)&&near(l.q,b.q);
+const lotAt=(a,b)=>{const i=a.findIndex(l=>lotSame(l,b));return i>=0||b.q>0?i:a.findIndex(l=>lotSame(Object.assign({},l,{q:0}),b))};
+function lotsMerge(now){const left=now.slice(),mine=C.lots.slice(),gone=[],add=now.slice();let clash=false;
+ B.forEach(b=>{let i=lotAt(add,b);if(i>=0)add.splice(i,1);i=lotAt(mine,b);if(i>=0)mine.splice(i,1);else gone.push(b)});
+ gone.forEach(b=>{const i=lotAt(left,b);if(i<0)clash=clash||add.some(l=>l.s==b.s)||mine.length>0;else left.splice(i,1)});
+ const rest=mine.filter(l=>{const i=lotAt(add,l);if(i<0)return true;add.splice(i,1);return false});   // (there already: a lost answer)
+ return {lots:left.concat(rest),clash:clash&&(rest.length>0||add.length>0)}}
 async function save(){const conn=connFields();if(conn===null)return;const acc=accFields();
  $('sv').disabled=true;$('msg').className='dim';$('msg').textContent='Saving...';
- const body={lots:C.lots.map(({s,q,p,t,e,n,x})=>x?{s,q,p,t,e,n:n||0,x:1}:{s,q,p,t,e,n:n||0})};if(conn)body.conn=conn;if(acc)body.acc=acc;
- try{await send('/config',body);
+ try{const r=await fetch('/config',{cache:'no-store'});if(!r.ok)throw new Error(await r.text());
+  const j=await r.json();if(j.rev!==C.rev){
+   // a Save whose answer was lost got there: what was sent is what the box has
+   if(SENT){const a=j.lots.slice();if(a.length==SENT.length&&SENT.every(b=>{const i=lotAt(a,b);if(i<0)return false;a.splice(i,1);return true}))B=SENT}SENT=null;
+   const m=lotsMerge(j.lots);C.lots=m.lots;C.rev=j.rev;C.boot=j.boot;C.sync=j.sync;C.matched=j.matched;B=lotKeys(j.lots);draw();
+   if(m.clash){$('msg').className='bad';$('msg').textContent='Another device changed the same trade. Check the list, then press Save again.';$('sv').disabled=false;return}}}
+ catch(e){$('msg').className='bad';$('msg').textContent='Not saved: '+e.message;$('sv').disabled=false;return}
+ const body={rev:C.rev,lots:C.lots.map(({s,q,p,t,e,n,x})=>x?{s,q,p,t,e,n:n||0,x:1}:{s,q,p,t,e,n:n||0})};if(conn)body.conn=conn;if(acc)body.acc=acc;
+ try{SENT=lotKeys(body.lots);await send('/config',body);SENT=null;if(conn)C.conn.ssid=conn.ssid;
   if(conn&&conn.npin){if(conn.npin=='-')delete localStorage.tbpin;else localStorage.tbpin=conn.npin}
   $('cp').value=$('ct').value=$('cpin').value='';KS.forEach(k=>$('k_'+k).value='');accClear();
-  dirty=false;$('msg').textContent='Saved. The box is restarting...';wait()}
+  dirty=false;B=lotKeys(body.lots);C.rev=null;$('msg').textContent='Saved. The box is restarting...';wait()}
  catch(e){$('msg').className='bad';$('msg').textContent='Not saved: '+e.message;$('sv').disabled=false}}
-async function resetAll(){if(!confirm('Replace all your settings with the lists written in the code?'))return;
- try{$('msg').textContent=await send('/reset',{});dirty=false;wait()}catch(e){$('msg').className='bad';$('msg').textContent=e.message}}
-function drawConn(){const c=C.conn;$('cs').value=c.ssid;$('ct').value='';$('cpin').value='';
+async function resetAll(undo){const n=B.length;
+ if(!undo){if(!n)return alert('There are no typed buys or sells to delete.');
+  const w=prompt('Delete all '+n+' buys and sells you typed? Coinbase trades, settings and keys stay. The box keeps one copy, so you can bring them back.\n\nType DELETE to go on.');if(w===null)return;
+  if(w.trim().toUpperCase()!='DELETE')return alert('Nothing was deleted.')}
+ else if(hold())return alert('Save or take out what you typed first.');
+ else if(!confirm('Bring back the '+C.old+' deleted buys and sells?'))return;
+ try{$('msg').textContent=await send('/reset',undo?{undo:true}:{confirm:'DELETE'});dirty=false;wait()}catch(e){$('msg').className='bad';$('msg').textContent=e.message}}
+function drawConn(){const c=C.conn;if(c.su)$('suw').textContent=c.su;$('cs').value=c.ssid;$('ct').value='';$('cpin').value='';
  $('cpin').placeholder=C.pin?'set (type a new one to change it, - to remove it)':'not set';
  $('pinw').textContent=C.pin?'':'No PIN yet: anyone on your Wi-Fi can open this page, see what you own and change settings.';
  $('cp').placeholder='\u2022'.repeat(c.pw||0);
@@ -421,8 +458,8 @@ const UIG=[
   ['pfCrypto','Crypto moved in 24 h (%)','n',[0,50,0.1],'0 = off. Your coins\' total, up or down, over the last 24 hours.'],
   ['pfAll','Whole portfolio moved today (%)','n',[0,50,0.1],'0 = off. Stocks and crypto together, up or down.'],
   ['notifyChanges','Notify me when settings change','b','','Says what changed: buys, connections, display (display changes come as one message when you leave this page, or a minute after your last one).'],
-  ['revStocks','Daily stocks review','b','','Weekdays around 4:20 pm ET (not on holidays): your stocks\' value and day, each holding, since bought and split check.'],
-  ['revCrypto','Daily crypto review','b','','Every day around 00:20 UTC (7:20 pm EST / 8:20 pm EDT), just after the crypto day ends: the same for your coins over the last 24 hours.'],
+  ['revStocks','Daily stocks review','b','','Weekdays around 4:30 pm ET (not on holidays): your stocks\' value and day, each holding, since bought and split check.'],
+  ['revCrypto','Daily crypto review','b','','Every day around 00:30 UTC (7:30 pm EST / 8:30 pm EDT), just after the crypto day ends: the same for your coins over the last 24 hours.'],
   ['tradeNote','New buy / sell','b','','A notification for every buy or sell: ones you add here (sent once the box has restarted) and new trades a connected account syncs (within 15 min). A file import sends one summary.']]],
  ['Sounds',[['beeper','Sounds','b'],['sndDev','Sound from','s',['Speaker (MAX98357A amp on D2 / D3 / D4)','Passive buzzer on D6 (plays the notes)','Active buzzer on D6 (beeps only)']],
   ['vol','Volume (speaker)','n',[1,10,1]],['sAlerts','When a portfolio alert goes off','b'],['sMarket','Market open (bell) / close','b'],
@@ -488,11 +525,12 @@ function splitRows(){const o=owned(),syms=Object.keys(o),rows=[];
  rows.push(a);
  const h=el('Pick any of your stocks or coins (or a mix) and the split you want, like 70/30 or 50/30/20. When one is off its target by more than the amount, the box plays the rebalance sound, puts a ! on STOCKS or CRYPTO and sends one notification, then waits until it is back in range.');
  h.className='row dim';rows.push(h);return rows}
-let uiSent=false,uiPending=false;
+let uiSent=false;
+const uiDiff=()=>{const d={};for(const k in U)if(JSON.stringify(U[k])!=JSON.stringify(U0[k]))d[k]=U[k];return copy(d)};   // only what was changed on this page
 function uiSave(){clearTimeout(ut);uiPending=false;const se=splitErr();
  if(se){$('um').className='bad';$('um').textContent='Not saved: '+se;return}
  $('um').className='dim';$('um').textContent='Saving...';uiPending=true;
- ut=setTimeout(async()=>{uiPending=false;try{uiSent=true;await send('/prefs',{ui:U});
+ ut=setTimeout(async()=>{uiPending=false;try{uiSent=true;const d=uiDiff();await send('/prefs',{ui:d});Object.assign(U0,d);
   const h=$('h_rate');if(h)h.textContent=fxText();$('um').textContent='Saved.'}
  catch(e){$('um').className='bad';$('um').textContent='Not saved: '+e.message}},400)}
 async function trySound(i){$('um').className='dim';try{$('um').textContent=await send('/testsound',{s:i})}catch(e){$('um').className='bad';$('um').textContent=e.message}}
@@ -520,15 +558,21 @@ function uiDraw(){const R=$('ui');R.innerHTML='';
  for(const g in PLACE){const p=$(g);p.innerHTML='';PLACE[g].forEach(it=>p.append(...uiRow(it)))}foot()}
 // After a save the box restarts: ask every 3 s (each try gives up after 3 s, so one lost request can't stall it)
 // and reload once the box answers with a new start (boot id); after 2 minutes say so instead of waiting forever.
-function wait(t0){t0=t0||Date.now();setTimeout(async()=>{const a=new AbortController(),k=setTimeout(()=>a.abort(),3000);
- try{const r=await fetch('/config?boot',{cache:'no-store',signal:a.signal});if(r.ok){const j=await r.json();if(j.boot!==C.boot){location.reload();return}}}catch(e){}
- clearTimeout(k);if(Date.now()-t0>120000){$('msg').className='bad';$('msg').textContent='The box is taking long to come back. Reload this page in a moment.';return}wait(t0)},3000)}
-async function load(){try{const r=await fetch('/config',{cache:'no-store'});
+function wait(t0){t0=t0||Date.now();waiting=true;setTimeout(async()=>{const a=new AbortController(),k=setTimeout(()=>a.abort(),3000);
+ try{const r=await fetch('/config?boot',{cache:'no-store',signal:a.signal});if(r.ok){const j=await r.json();if(j.boot!==C.boot){waiting=false;if(!hold()){location.reload();return}
+   clearTimeout(k);const n=await(await fetch('/config',{cache:'no-store'})).json();C.boot=n.boot;C.old=n.old;
+   if(!dirty&&!($('lots').contains(document.activeElement)&&document.activeElement.tagName=='INPUT')){C.lots=n.lots;C.rev=n.rev;C.sync=n.sync;C.matched=n.matched;B=lotKeys(n.lots);draw()}
+   const o=!dirty&&!['ls','lq','lp'].some(i=>$(i).value)&&rlTyped();foot();$('sv').disabled=false;$('msg').className='bad';
+   $('msg').textContent=o?'Saved. The relay login you typed is not saved yet: press Save relay.':'Saved. What you typed since is not saved yet.';return}}}catch(e){}
+ clearTimeout(k);if(Date.now()-t0>120000){waiting=false;$('sv').disabled=false;$('msg').className='bad';$('msg').textContent='The box is taking long to come back. Reload this page in a moment.';return}wait(t0)},3000)}
+let lzTyped=false;   // the date or time in the Add line was typed (not filled in with now)
+const nowFill=()=>{const n=Math.floor(Date.now()/1000),s=$('ls').value.trim().toUpperCase();$('ld').value=dayOf(n,s);$('lh').value=timeOf(n,s).slice(0,5);$('lz').textContent=s.includes('/')?'UTC':'Eastern time'};
+async function load(){if(C&&hold())return;try{const r=await fetch('/config',{cache:'no-store'});
  if(r.status==401){$('msg').innerHTML='Locked: this box has a PIN. <button onclick="pinNo=false;load()">Enter PIN</button>';return}
- C=await r.json();
+ if(!r.ok){$('msg').className='bad';$('msg').textContent=await r.text();setTimeout(load,20000);return}
+ const j=await r.json();if(C&&hold())return;C=j;   // (typed something meanwhile: it stays)
  $('ls').oninput=()=>{lookup('ls','ln');const c=$('ls').value.includes('/');if(!lzTyped)nowFill();else $('lz').textContent=c?'UTC':'Eastern time'}
- const nowFill=()=>{const n=Math.floor(Date.now()/1000),s=$('ls').value.trim().toUpperCase();$('ld').value=dayOf(n,s);$('lh').value=timeOf(n,s).slice(0,5);$('lz').textContent=s.includes('/')?'UTC':'Eastern time'};
- let lzTyped=false;$('ld').oninput=$('lh').oninput=()=>lzTyped=true;nowFill();draw();$('msg').textContent='';drawConn();drawAcc();rlDraw();fwDraw();homeTip();U=C.ui;uiDraw();
+ $('ld').oninput=$('lh').oninput=()=>lzTyped=true;if(!lzTyped)nowFill();B=lotKeys(C.lots);draw();$('msg').textContent='';drawConn();drawAcc();rlDraw();fwDraw();homeTip();U=C.ui;U0=copy(U);uiDraw();
  if(AWAY)document.querySelectorAll('input,select,textarea').forEach(e=>{e.readOnly=true;e.tabIndex=-1});
  ['cs','cp','ct','cpin'].concat(KS.map(k=>'k_'+k)).forEach(i=>$(i).addEventListener('input',changed));
  $('lock').style.display=C.pin?'':'none';
@@ -540,7 +584,7 @@ $('lock').onclick=()=>{if(dirty&&!confirm('You have changes that aren\'t saved. 
 function leaving(){                       // leaving the page: display changes go out as a notification now
  if(uiPending){clearTimeout(ut);uiPending=false;uiSent=false;    // a change from the last moment: save it on the way out
   fetch('/prefs',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','X-TB':'1'},
-   body:JSON.stringify({ui:U,done:true})}).catch(()=>{})}
+   body:JSON.stringify({ui:uiDiff(),done:true})}).catch(()=>{})}
  else if(uiSent){uiSent=false;fetch('/prefsdone',{method:'POST',keepalive:true}).catch(()=>{})}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')leaving()});
 addEventListener('pagehide',leaving);
@@ -572,11 +616,12 @@ function crisp(){const s=CV.clientWidth*(window.devicePixelRatio||1)/CV.width;CV
 addEventListener('resize',crisp);
 const nap=ms=>new Promise(r=>setTimeout(r,ms));
 // Under the screen: live, or why it's black (the box's own screen is off: night, or a long press).
-function liveNote(q){const off=q&&String(q).endsWith('d');$('s').innerHTML=off?'<b>The box\'s screen is off right now</b> (night mode, or a long press on its button). It shows here again when the screen is back on.':'live - '+new Date().toLocaleTimeString()}
+function liveNote(q){const off=q&&String(q).endsWith('d');$('s').innerHTML=off?'<b>The box\'s screen is off right now</b> (night mode, or a long press on the screen). It shows here again when the screen is back on.':'live - '+new Date().toLocaleTimeString()}
 async function live(){if(looping)return;looping=true;
  while(cur=='screen'&&!document.hidden){
   try{const r=await fetch('/fb?s='+encodeURIComponent(fseq||''),{cache:'no-store'});
    const h=r.headers.get('X-Snd');if(h){const[s,id,vol]=h.split(',').map(Number);if(seq>=0&&s!==seq)play(id,vol);seq=s}
+   if(!r.ok&&r.status!=204){const t=await r.text();$('s').textContent=r.status==401?'Locked: this box has a PIN.':t||'The box said no ('+r.status+').';await nap(5000);continue}
    if(r.status==204){liveNote(fseq);await nap(90);continue}
    const d=new Uint8Array(await r.arrayBuffer());
    const q=r.headers.get('X-Seq'),fm=r.headers.get('X-Fmt');
@@ -623,9 +668,9 @@ function play(id,vol){if(!AC||!TU||!TU.t[id])return;const t0=AC.currentTime+0.05
    o.connect(e).connect(AC.destination);o.start(st);o.stop(end+0.02)})}}
 // v11.5: an open page stays current: back in view, it reads the box again (not over changes you haven't saved);
 // and once a minute it checks whether the box restarted (an update), and if so loads the new page.
-if(!AWAY){document.addEventListener('visibilitychange',()=>{if(!document.hidden&&C&&!dirty)load()});
- setInterval(async()=>{if(document.hidden||!C||dirty)return;try{const r=await fetch('/config?boot',{cache:'no-store'});
-  if(r.ok){const j=await r.json();if(j.boot!==undefined&&j.boot!==C.boot)location.reload()}}catch(e){}},60000)}
+if(!AWAY){document.addEventListener('visibilitychange',()=>{if(!document.hidden&&C)load()});
+ setInterval(async()=>{if(document.hidden||!C||hold()||pinP)return;try{const r=await fetch('/config?boot',{cache:'no-store'});
+  if(r.ok){const j=await r.json();if(j.boot!==undefined&&j.boot!==C.boot&&!hold())location.reload()}}catch(e){}},60000)}
 function go(){tab(location.hash.slice(1)||(location.pathname=='/manage'?'settings':'screen'));load()}
 // ---- The start menu (v10.24). The app (the away page) opens on it. At home opens tradebox.local and Away opens
 // the away view (v11.18), each as its own page on top: the menu waits underneath (close that page and you're back
@@ -638,10 +683,14 @@ function go(){tab(location.hash.slice(1)||(location.pathname=='/manage'?'setting
  const tap=(b,f,now)=>{b.onpointerdown=()=>b.classList.add('press');b.onpointercancel=b.onpointerleave=()=>b.classList.remove('press');
   b.onclick=()=>{b.classList.add('press');if(now)f();setTimeout(()=>{b.classList.remove('press');if(!now)f()},130)}};
  tap($('sHome'),()=>{const L='http://tradebox.local/';if(!window.open(L,'_blank'))location.href=L},true);   // (opened right in the tap)
- tap($('sAway'),()=>{const L=location.pathname+'?in=1'+location.hash;if(!window.open(L,'_blank')){m.remove();if(window.awayOpen)awayOpen();go()}},true);   // v11.18: its own page on top, like At home
- let picked=false;m.addEventListener('click',()=>picked=true,true);const W=$('sWhere');
- if(window.awayWhere&&!sessionStorage.tbAuto){W.textContent='Checking where you are...';
+ tap($('sAway'),()=>{const L=location.pathname+'?in=1'+location.hash;if(!window.open(L,'_blank')){m.style.display='none';if(window.awayOpen)awayOpen();if(!cur)go()}},true);   // v11.18: its own page on top, like At home
+ let picked=false;m.addEventListener('click',()=>{picked=true;sessionStorage.removeItem('tbNew')},true);const W=$('sWhere');
+ const pick=()=>{picked=false;W.textContent='Checking where you are...';
   awayWhere().then(v=>{if(picked)return;W.textContent=v=='home'?'You are home':v=='away'?'You are away':'';
-   if(v=='home'){sessionStorage.tbAuto=1;$('sHome').click()}else if(v=='away')$('sAway').click()})}
- else sessionStorage.removeItem('tbAuto')})();
+   if(v=='home'){sessionStorage.tbAuto=1;$('sHome').click()}else if(v=='away')$('sAway').click()})};
+ if(sessionStorage.tbNew&&!INAPP)W.textContent='This device is set up. Save this page now: Share > Add to Home Screen, or a bookmark. Then open it from there.';
+ else if(window.awayWhere&&!sessionStorage.tbAuto)pick();
+ else sessionStorage.removeItem('tbAuto');
+ let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();return}
+  if(m.style.display=='none'&&hidAt&&Date.now()-hidAt>120000){m.style.display='flex';if(window.awayWhere)pick()}})})();
 </script></body></html>
