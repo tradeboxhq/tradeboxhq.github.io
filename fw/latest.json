@@ -1,8 +1,8 @@
 {
- "build": 1183,
- "name": "11.83",
- "notes": "Fixes: no false alert at the open, moved and staked coins counted right, typed trades safer, Wi-Fi and PIN lock-outs, live prices and notifications.",
- "size": 1692800,
- "sha256": "fc9605aaebec485950f7a2b342af71217f9743ebce1fd8b8341040859f68b18f",
- "sig": "MEYCIQDeB3WblsZBliBJsNxaKOdXLG3wikMVjNhXSG71EiMzCAIhAP16fzl50ZmHL5cEOXngdQQNdKpLIxhCdIfhE3P6GTH9"
+ "build": 1184,
+ "name": "11.84",
+ "notes": "Coins that left Coinbase show as a normal sell, and $0.00 leftovers of coins you sold are no longer listed.",
+ "size": 1693136,
+ "sha256": "6a33faecf921d288264a3224899b61a121ed471b879e83432e745eecbbdc2d43",
+ "sig": "MEQCIHg7cMAM7Hnam2sHJ2tYj4ebN3uuamcmzFtmlfBufFr/AiAaNxCj+d5mHo1rzg2R2S8+MsPP1PMlK8/1E+KUqC0zZg=="
 }
