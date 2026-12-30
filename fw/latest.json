@@ -1,8 +1,8 @@
 {
- "build": 1184,
- "name": "11.84",
- "notes": "Coins that left Coinbase show as a normal sell, and $0.00 leftovers of coins you sold are no longer listed.",
- "size": 1693136,
- "sha256": "6a33faecf921d288264a3224899b61a121ed471b879e83432e745eecbbdc2d43",
- "sig": "MEQCIHg7cMAM7Hnam2sHJ2tYj4ebN3uuamcmzFtmlfBufFr/AiAaNxCj+d5mHo1rzg2R2S8+MsPP1PMlK8/1E+KUqC0zZg=="
+ "build": 1185,
+ "name": "11.85",
+ "notes": "The \"Trade Box online\" message now says why the box restarted: power, a crash or a freeze.",
+ "size": 1693568,
+ "sha256": "7ec8db335a9cc7adf70d571833962ccdd588c6a8f7a1cc46a9a7390256863c24",
+ "sig": "MEQCIAzDIbnZR2Q2PB0KuGxZM5y8LLzwCmJaUw3EwfyCWwAAAiA9Qxm6fe6BhfqT2HA+eF9Koo8pMp7Fc1bu6VJuIyn9GA=="
 }
